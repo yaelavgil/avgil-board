@@ -880,6 +880,20 @@ async function delItem(id){
 }
 
 /* ───────── upload ───────── */
+/* מי צילם. נשאל פעם אחת אחרי ההעלאה הראשונה ולא לפניה: באייפון לחיצה
+   על שדה הקובץ חייבת לצאת מתוך המחווה של המשתמש, ומודל באמצע היה שובר
+   את השרשרת והמצלמה לא היתה נפתחת. */
+const whoAmI=()=>{try{return localStorage.getItem('barak_who')||'';}catch(e){return '';}};
+const setWho=v=>{try{localStorage.setItem('barak_who',v);}catch(e){}};
+async function tagBatch(grp,fids,name){
+  name=(name||'').trim(); if(!name)return;
+  setWho(name);
+  for(const fid of fids){
+    await put(FMETA+'/'+grp+'/'+fid+'/by.json',name);
+    const m=(PICS[grp]||[]).find(x=>x.fid===fid); if(m)m.by=name;
+  }
+  toast('תויגו על שם '+name);
+}
 let pickFor=null;
 function pickFiles(id){ pickFor=id; $('#fileIn').value=''; $('#fileIn').click(); }
 $('#fileIn').onchange=async e=>{
@@ -888,7 +902,7 @@ $('#fileIn').onchange=async e=>{
   openOv('<div class="ph"><div class="t">מעלה '+files.length+' תמונות · '+esc(i.id)+'</div></div>'
    +'<div class="pb"><div class="up" id="upl"></div></div>');
   const box=$('#upl');
-  let ok=0; const bad=[];
+  let ok=0; const bad=[]; const got=[];
   for(let n=0;n<files.length;n++){
     const f=files[n];
     const row=document.createElement('div'); row.className='ur';
@@ -910,7 +924,7 @@ $('#fileIn').onchange=async e=>{
     const a=await put(FDATA+'/'+fid+'.json',{data:sh.full});
     if(!a){ row.classList.add('er'); st('הרשת נפלה באמצע — נסי שוב'); bad.push(f.name||'תמונה'); continue; }
     if(sh.thumb) await put(FTHUMB+'/'+fid+'.json',{data:sh.thumb});
-    const meta={fid:fid,name:'',by:'',at:new Date().toISOString(),
+    const meta={fid:fid,name:'',by:whoAmI(),at:new Date().toISOString(),
       type:'image/jpeg',size:f.size||0,task:'barak__'+id};
     await put(FMETA+'/barak__'+id+'/'+fid+'.json',meta);
     (PICS['barak__'+id]=PICS['barak__'+id]||[]).push(meta);
@@ -919,7 +933,19 @@ $('#fileIn').onchange=async e=>{
     row.querySelector('.uf').innerHTML='<input type="text" placeholder="מה רואים בתמונה (לא חובה)" '
       +'onblur="namePic(\''+fid+'\',\'barak__'+id+'\',this.value)">'
       +'<div style="font-size:12px;color:var(--green);font-weight:700">✓ נשמר</div>';
-    ok++;
+    ok++; got.push(fid);
+  }
+  if(ok&&!whoAmI()){
+    const w=document.createElement('div'); w.className='ur';
+    w.style.background='#fffdf6'; w.style.borderColor='#eadfc4';
+    w.innerHTML='<div class="uf"><div style="font-size:12.5px;font-weight:700;color:var(--amber)">'
+     +'מי צילם?</div><input type="text" id="whoIn" placeholder="יעל / רועי" '
+     +'style="margin-top:4px"><div class="un">נשמר בטלפון הזה ויוצמד לכל תמונה. '
+     +'אפשר לדלג.</div></div>';
+    box.appendChild(w);
+    const wi=w.querySelector('#whoIn');
+    wi.onblur=()=>tagBatch('barak__'+id,got,wi.value);
+    wi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();wi.blur();}};
   }
   const f2=document.createElement('div'); f2.className='pf';
   f2.innerHTML='<button class="p" onclick="paneItem(\''+id+'\')">'
@@ -1044,6 +1070,9 @@ $('#bMenu').onclick=ev=>showMenu(ev,[
       if(!v)return;
       if(LOCS.indexOf(v)<0){LOCS.push(v);await put(LOCNODE+'.json',LOCS.filter(l=>LOC0.indexOf(l)<0));}
       toast('נוסף: '+v); render();})},
+  {ic:'🙋',t:'מי אני'+(whoAmI()?' ('+whoAmI()+')':'')+' — לתיוג תמונות',
+   fn:()=>ask('מי מצלם?','יעל / רועי',whoAmI(),v=>{setWho(v);toast(v?'נשמר: '+v:'נוקה');},
+     'נשמר בטלפון הזה בלבד, ומוצמד לכל תמונה שתעלי מכאן והלאה.')},
   {hr:1},
   {ic:'📷',t:'גלריית התמונות',fn:()=>{tab='gal';render();window.scrollTo(0,0);}},
   {ic:'📅',t:'ימי עבודה',fn:()=>{tab='days';render();window.scrollTo(0,0);}},
