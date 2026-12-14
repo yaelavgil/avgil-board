@@ -311,6 +311,23 @@ let PROS=PRO0.slice();
 let LOCS=LOC0.slice();
 let PICS={};         /* group key → [meta] */
 let BOARD=null;      /* items של ong-barak, לכתיבת ״בוצע״ חזרה ללוח */
+/* תמונות שעלו למסד ואין להן שום רשומה ב-filemeta — כלומר אף סעיף
+   לא מצביע עליהן ואף אחד לא רואה אותן. נמצאו 26 כאלה ב-15.12,
+   מ-20.11 ומוקדם יותר, אחרי שהתור המקומי שהחזיק אותן פג. */
+let ORPHANS=[], FIDS=[];
+/* מתי התמונה עלתה. המזהה הוא 'f' + חותמת זמן בבסיס 36 + אקראי,
+   ולכן אפשר לשחזר ממנו תאריך בלי שום רשומה. */
+function fidAt(f){
+  const n=parseInt(String(f).slice(1,-5),36);
+  return (n>16e11&&n<4e12)?n:0;
+}
+const fidDate=f=>{const t=fidAt(f);
+  return t?new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}):'';};
+function recomputeOrphans(){
+  const linked={};
+  Object.keys(PICS).forEach(g=>(PICS[g]||[]).forEach(m=>{if(m&&m.fid)linked[m.fid]=1;}));
+  ORPHANS=FIDS.filter(f=>!linked[f]).sort((a,b)=>fidAt(b)-fidAt(a));
+}
 let proF='', stF='open', groupBy='cat', lackOnly=false, q='';
 let tab='list';
 let openId=null;
@@ -465,10 +482,14 @@ function matchLoc(s){
 }
 
 async function load(){
-  const [items,pros,locs,meta,sv,bt,killed]=await Promise.all([
+  const [items,pros,locs,meta,sv,bt,killed,allFids]=await Promise.all([
     getJSON(INODE+'.json'), getJSON(PRONODE+'.json'), getJSON(LOCNODE+'.json'),
     getJSON(FMETA+'.json'), getJSON(SEEDV+'.json'),
-    getJSON(BNODE+'/items.json'), getJSON(DB+'/board/barak/killedK.json')]);
+    getJSON(BNODE+'/items.json'), getJSON(DB+'/board/barak/killedK.json'),
+    /* shallow מחזיר רק את המפתחות, בלי גוף התמונות — אחרת זו הורדה
+       של עשרות מגהבייט בכל טעינה. */
+    getJSON(FDATA+'.json?shallow=true')]);
+  FIDS=Object.keys(allFids||{});
   BOARD=asArray(bt)||[];
   const bk={}; BOARD.forEach(x=>{if(x&&x.k)bk[x.k]=x;});
 
@@ -478,6 +499,8 @@ async function load(){
     PICS[g]=Object.keys(v).map(k=>v[k]).filter(x=>x&&x.fid)
       .sort((a,b)=>String(a.at||'').localeCompare(String(b.at||'')));
   });
+
+  recomputeOrphans();
 
   ITEMS={};
   Object.keys(items||{}).forEach(k=>{ if(items[k]) ITEMS[k]=normalize(items[k]); });
@@ -688,7 +711,10 @@ function vList(){
   if(!a.length)return '<div class="empty-s">אין סעיפים בסינון הזה.<br>'
     +(proF?'נסי ״הכל״ בשורת בעלי המקצוע.':'נסי ״הכל״ בשורת הסינון.')+'</div>';
   let h='';
-  if(lackOnly)h='<div class="hint">רק סעיפים שחסר בהם כותרת, מיקום, בעל מקצוע או תמונה. '
+  if(ORPHANS.length&&!lackOnly&&!proF&&!q)
+    h+='<button class="ban am" onclick="tab=\'gal\';render();window.scrollTo(0,0)">'
+     +'<b>⚠ '+ORPHANS.length+' תמונות לא שויכו לאף סעיף</b><span>לצירוף ›</span></button>';
+  if(lackOnly)h+='<div class="hint">רק סעיפים שחסר בהם כותרת, מיקום, בעל מקצוע או תמונה. '
    +'אפשר להשלים מהסעיף עצמו, ולצלם ישר מהריבוע המקווקו.</div>';
   grouped(a).forEach(g=>{
     if(g.lbl){const open=g.a.filter(i=>!i.done).length;
@@ -928,6 +954,9 @@ $('#fileIn').onchange=async e=>{
       type:'image/jpeg',size:f.size||0,task:'barak__'+id};
     await put(FMETA+'/barak__'+id+'/'+fid+'.json',meta);
     (PICS['barak__'+id]=PICS['barak__'+id]||[]).push(meta);
+    /* נרשם גם ברשימת הקבצים, כדי שהסרה מסעיף תחזיר אותו לגלריית
+       הלא-משויכות במקום להיעלם עד הטעינה הבאה. */
+    if(FIDS.indexOf(fid)<0)FIDS.push(fid);
     THCACHE[fid]=sh.thumb||sh.full;
     row.querySelector('.ut').innerHTML='<img src="'+(sh.thumb||sh.full)+'" alt="">';
     row.querySelector('.uf').innerHTML='<input type="text" placeholder="מה רואים בתמונה (לא חובה)" '
@@ -969,7 +998,10 @@ async function delPic(id,ix){
     PICS[grp].splice(at,1);
     await fetch(FMETA+'/'+grp+'/'+p.fid+'.json',{method:'DELETE'});
   }
-  paneItem(id); render(); toast('הוסרה');
+  /* התמונה עצמה נשארת במסד — היא רק חוזרת להיות לא משויכת, ולכן
+     תופיע שוב בגלריה ואפשר יהיה לצרף אותה לסעיף הנכון. */
+  recomputeOrphans();
+  paneItem(id); render(); toast('הוסרה — היא ממתינה בגלריה לשיוך מחדש');
 }
 
 /* ───────── lightbox ───────── */
@@ -1002,12 +1034,91 @@ function vGal(){
     const i=ITEMS[k];
     picsOf(i).forEach((p,ix)=>rows.push({i,p,ix}));
   });
-  if(!rows.length)return '<div class="empty-s">עדיין אין תמונות.<br>בסעיף עצמו יש כפתור צילום.</div>';
+  let h=orphanBlock();
+  if(!rows.length)return h+'<div class="empty-s">עדיין אין תמונות משויכות.<br>בסעיף עצמו יש כפתור צילום.</div>';
   rows.sort((a,b)=>String(b.p.at||'').localeCompare(String(a.p.at||'')));
-  return '<div class="gh"><span>📷 כל התמונות</span><i></i><u>'+rows.length+'</u></div>'
+  return h+'<div class="gh"><span>📷 תמונות משויכות</span><i></i><u>'+rows.length+'</u></div>'
    +'<div class="gal">'+rows.map(r=>'<figure onclick="lightbox(\''+r.i.id+'\','+r.ix+')">'
    +'<img loading="lazy" src="" data-thumb="'+r.p.fid+'" alt="">'
    +'<figcaption>'+esc(r.p.name||r.i.title||r.i.id)+'</figcaption></figure>').join('')+'</div>';
+}
+
+/* ───────── תמונות שלא שויכו לאף סעיף ─────────
+   הן כבר במסד. מה שחסר הוא רק רשומה ב-filemeta שמצביעה מסעיף אליהן,
+   ולכן ״צירוף״ כאן הוא כתיבה אחת קטנה ולא העלאה מחדש. */
+function orphanBlock(){
+  if(!ORPHANS.length)return '';
+  return '<div class="gh"><span>⚠ תמונות שלא שויכו לאף סעיף</span><i></i>'
+   +'<u>'+ORPHANS.length+'</u></div>'
+   +'<div class="hint" style="margin:0 0 8px">הן עלו למסד ואף סעיף לא מצביע עליהן, '
+   +'ולכן אף אחד לא ראה אותן עד עכשיו.<br>לחיצה על תמונה פותחת אותה בגדול '
+   +'ומאפשרת לצרף אותה לסעיף.</div>'
+   +'<div class="gal">'+ORPHANS.map(f=>'<figure onclick="orphanPane(\''+f+'\')">'
+   +'<img loading="lazy" src="" data-thumb="'+f+'" alt="">'
+   +'<figcaption>'+(fidDate(f)||'ללא תאריך')+' · לצירוף ›</figcaption></figure>').join('')
+   +'</div>';
+}
+
+let orphanQ='';
+async function orphanPane(fid){
+  openId=null;
+  openOv('<div class="ph">'
+   +'<button class="ib" title="סגירה" aria-label="סגירה" onclick="closeOv()">›</button>'
+   +'<div class="t">תמונה לא משויכת'+(fidDate(fid)?' · '+fidDate(fid):'')+'</div></div>'
+   +'<div class="pb"><div id="opBody"><div class="empty-s">טוען את התמונה…</div></div></div>');
+  const j=await getJSON(FDATA+'/'+fid+'.json');
+  const d=(j&&(j.data||j))||THCACHE[fid]||'';
+  const body=document.getElementById('opBody'); if(!body)return;
+  body.innerHTML='<img src="'+d+'" alt="" style="width:100%;max-height:46vh;object-fit:contain;'
+   +'border-radius:11px;background:var(--soft);border:1px solid var(--line)">'
+   +'<div class="blk"><label>לאיזה סעיף לצרף?</label>'
+   +'<input type="text" id="opQ" placeholder="חיפוש לפי כותרת, מיקום או מזהה" value="'+esc(orphanQ)+'" '
+   +'style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:14px">'
+   +'<div id="opList"></div></div>'
+   +'<button class="addp" onclick="newFromOrphan(\''+fid+'\')">➕ סעיף חדש מהתמונה הזאת</button>';
+  const q=document.getElementById('opQ');
+  q.oninput=()=>{orphanQ=q.value;opList(fid);};
+  opList(fid);
+}
+function opList(fid){
+  const box=document.getElementById('opList'); if(!box)return;
+  const t=orphanQ.trim().toLowerCase();
+  let a=Object.keys(ITEMS).map(k=>ITEMS[k]);
+  if(t)a=a.filter(i=>(i.id+' '+i.title+' '+i.loc+' '+i.pro).toLowerCase().indexOf(t)>=0);
+  else a=a.filter(i=>!i.done);
+  a.sort((x,y)=>natKey(x.id).localeCompare(natKey(y.id),'he'));
+  const show=a.slice(0,40);
+  box.innerHTML = show.length
+   ? '<div class="card" style="margin-top:7px">'+show.map(i=>
+       '<div class="row" style="cursor:pointer" onclick="attachOrphan(\''+fid+'\',\''+i.id+'\')">'
+       +'<div class="bd"><div class="ttl"><span class="sid">'+esc(i.id)+'</span>'
+       +(esc(i.title)||'ללא כותרת')+'</div><div class="mt">'
+       +(i.loc?'<span>📍 '+esc(shortLoc(i.loc))+'</span>':'')
+       +(i.pro?'<span>👷 '+esc(i.pro)+'</span>':'')
+       +(picsOf(i).length?'<span>📷 '+picsOf(i).length+'</span>':'')
+       +'</div></div><div style="align-self:center;color:#b7bfc8">＋</div></div>').join('')
+       +'</div>'+(a.length>40?'<div class="hint">עוד '+(a.length-40)+' — צמצמי בחיפוש</div>':'')
+   : '<div class="hint">אין סעיף שמתאים לחיפוש.</div>';
+}
+async function attachOrphan(fid,id){
+  const meta={fid:fid,name:'',by:whoAmI(),
+    at:new Date(fidAt(fid)||Date.now()).toISOString(),
+    type:'image/jpeg',size:0,task:'barak__'+id};
+  if(!await put(FMETA+'/barak__'+id+'/'+fid+'.json',meta)){
+    toast('⚠️ לא נשמר — אין רשת'); return;
+  }
+  (PICS['barak__'+id]=PICS['barak__'+id]||[]).push(meta);
+  recomputeOrphans();
+  closeOv(); render(); paneItem(id);
+  toast('התמונה צורפה ל-'+id);
+}
+async function newFromOrphan(fid){
+  let id='N1',n=1; while(ITEMS[id]){n++;id='N'+n;}
+  const pre=proF&&proF!=='__none__'?proF:'';
+  ITEMS[id]=normalize({id,origin:'new',title:'',cat:'e',day:'d0',kind:'unknown',
+    hours:0,who:'',pro:pre,loc:'',src:'מתמונה שלא שויכה',desc:'',notes:'',done:false});
+  await saveItem(id);
+  await attachOrphan(fid,id);
 }
 
 /* ───────── days ───────── */
