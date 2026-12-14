@@ -1475,7 +1475,7 @@ function checklistEl(id,onChange){
     const urg=open.filter(i=>(i.lv||2)===1).length;
     const head=el(`<div class="chkhead"><span>פתוח · ${open.length}${urg?` · מתוכם ${urg} דחופים`:''}</span></div>`);
     if(id==='ong-barak')head.appendChild(el(
-      `<a class="docbtn" href="likuyim.html?v=doc">📄 מסמך הליקויים</a>`));
+      `<a class="docbtn" href="likuyim-classic.html?v=doc">📄 מסמך הליקויים</a>`));
     /* מיון הוא פעולה מפורשת, לא התנהגות שמתרחשת מעצמה בכל ציור.
        הוא כותב סדר חדש ודורס את הסידור הידני — ולכן הוא כפתור. */
     const sb=el('<button class="sortbtn" type="button">⇅ מיון לפי דחיפות</button>');
@@ -1904,7 +1904,7 @@ function paintTask(box,t){
      הכפתור; המסמך נוצר אחת לכמה ימים ולכן הוא שבט בשורת הסטטוס,
      במקום שבו שאר הפעולות המשניות כבר יושבות. */
   if(id==='ong-barak'){
-    box.appendChild(el(`<a class="likbtn" href="likuyim.html">📷 צילום ליקויים
+    box.appendChild(el(`<a class="likbtn" href="barak.html">📷 צילום ליקויים
       <small>אצווה אחת, ואז מיקום והסבר לכל תמונה</small></a>`));
   }
   const chk=checklistEl(id,()=>openDetail(id));
