@@ -32,14 +32,6 @@ button{cursor:pointer}
 .t2{font-size:11px;opacity:.8;display:flex;gap:9px;padding-bottom:6px;flex-wrap:wrap}
 .t2 b{font-weight:700;opacity:1}
 
-/* the tradesperson bar — the whole point of the page on a walk-through */
-.pros{position:sticky;top:0;z-index:58;background:var(--head2);display:flex;gap:4px;
- padding:6px 9px;overflow-x:auto;scrollbar-width:none;box-shadow:0 1px 0 rgba(0,0,0,.18)}
-.pros::-webkit-scrollbar{display:none}
-.pros button{flex:0 0 auto;background:var(--head3);color:#cfdae6;border:0;border-radius:999px;
- padding:4px 11px;font-size:12.5px;white-space:nowrap}
-.pros button.on{background:var(--gold);color:var(--ink);font-weight:700}
-.pros button.add{background:transparent;color:#8fa2b7;border:1px dashed #4a5c70;padding:3px 9px}
 
 .tools{position:sticky;top:0;z-index:56;background:var(--bg);border-bottom:1px solid var(--line);
  display:flex;align-items:center;gap:5px;padding:6px 10px;overflow-x:auto;scrollbar-width:none}
@@ -51,6 +43,10 @@ button{cursor:pointer}
 .tools .lk.on{background:var(--amber);border-color:var(--amber);color:#fff}
 .tools select{padding:3px 6px;border-radius:8px;background:var(--soft)}
 .tools .sp{flex:1 1 auto;min-width:4px}
+/* בעל המקצוע הוא הסינון הראשי בסיור, ולכן הוא ראשון ומודגש */
+.tools .pf{border-color:#c9d2db;background:var(--soft);color:var(--ink);font-weight:700;
+ max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools .pf.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 
 main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
 
@@ -60,6 +56,18 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
 .gh:first-child{margin-top:2px}
 .gh i{flex:1 1 auto;height:1px;background:var(--line);font-style:normal}
 .gh u{text-decoration:none;font-weight:400;opacity:.8}
+/* כותרת קטגוריה שאפשר לפתוח ולסגור. בסגור היא נראית ככרטיס, כדי
+   שדף שנפתח ייראה כרשימת קטגוריות ולא כגלילה אחת. */
+.gh.gb{width:100%;background:transparent;border:0;text-align:right;cursor:pointer;
+ font-family:inherit;padding:0 2px}
+.gh.gb .cv{flex:0 0 auto;font-size:10px;opacity:.55;font-weight:400;width:10px}
+.gh.gb.shut{background:var(--card);border:1px solid var(--line);border-radius:11px;
+ padding:11px 11px;margin:7px 0 0;color:var(--ink);font-size:13.5px}
+.gh.gb.shut i{background:transparent}
+.gh.gb.shut u{color:var(--muted);font-size:11.5px}
+.allg{display:flex;justify-content:flex-start;margin:2px 2px 0}
+.allg button{background:transparent;border:0;color:var(--muted);font-size:11.5px;
+ padding:3px 2px;font-family:inherit;cursor:pointer}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .row{display:flex;gap:8px;align-items:flex-start;padding:7px 9px;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
@@ -243,7 +251,6 @@ footer a{color:var(--blue)}
   <div class="t2" id="t2"></div>
 </div>
 
-<div class="pros" id="proBar"></div>
 
 <div class="tools" id="tools"></div>
 
@@ -632,7 +639,7 @@ const dayOf=id=>SEED.days.find(d=>d.id===id);
 
 function grouped(a){
   const keys={};
-  const put1=(k,lbl,ord,i)=>{(keys[k]=keys[k]||{lbl,ord,a:[]}).a.push(i);};
+  const put1=(k,lbl,ord,i)=>{(keys[k]=keys[k]||{key:String(k),lbl,ord,a:[]}).a.push(i);};
   a.forEach(i=>{
     if(groupBy==='cat'){const c=catOf(i.cat);
       put1(i.cat,(c?c.icon+' '+c.name:'אחר'),catIx(i.cat),i);}
@@ -661,7 +668,6 @@ function render(){
     +(left?'<span>נותרו ≈<b>'+fmtH(left)+'</b> שעות</span>':'')
     +'<span>'+Object.keys(PICS).reduce((s,g)=>s+(g.indexOf('barak__')===0||g.indexOf(BTASK+'__')===0?PICS[g].length:0),0)+' תמונות</span>';
 
-  renderPros(all);
   renderTools();
   const app=$('#app');
   if(tab==='gal') app.innerHTML=vGal();
@@ -673,26 +679,56 @@ function render(){
   if(openId&&ITEMS[openId]) paneItem(openId);
 }
 
-function renderPros(all){
+/* בעלי המקצוע נבחרים מתוך פאנל ולא משורת צ׳יפים.
+   בשורה היו 15 צ׳יפים אחרי שכל סעיף קיבל שיוך, בגלילה אופקית שמסתירה
+   את רובם — וכל ספק חדש מחמיר. כאן הכפתור אחד, והרשימה גדלה בפנים. */
+function proCounts(){
   const cnt={__all__:0,__none__:0};
-  all.forEach(i=>{ if(i.done&&stF==='open')return; cnt.__all__++;
+  Object.keys(ITEMS).forEach(k=>{ const i=ITEMS[k];
+    if(i.done&&stF==='open')return; cnt.__all__++;
     const p=(i.pro||'').trim(); if(!p)cnt.__none__++; else cnt[p]=(cnt[p]||0)+1; });
-  let h='<button class="'+(proF===''?'on':'')+'" onclick="setPro(\'\')">הכל · '+cnt.__all__+'</button>';
-  PROS.forEach(p=>{ if(!cnt[p])return;
-    h+='<button class="'+(proF===p?'on':'')+'" onclick="setPro('+JSON.stringify(p).replace(/"/g,'&quot;')+')">'
-      +esc(p)+' · '+cnt[p]+'</button>'; });
-  if(cnt.__none__)h+='<button class="'+(proF==='__none__'?'on':'')+'" onclick="setPro(\'__none__\')">בלי שיוך · '+cnt.__none__+'</button>';
-  h+='<button class="add" title="הוספת בעל מקצוע" onclick="askPro()">＋ בעל מקצוע</button>';
-  $('#proBar').innerHTML=h;
+  return cnt;
 }
-function setPro(p){proF=p;tab='list';render();window.scrollTo(0,0);}
+const proLabel=()=>proF===''?'כל בעלי המקצוע':(proF==='__none__'?'בלי שיוך':proF);
+let proQ='';
+function openProPick(){
+  proQ='';
+  openOv('<div class="ph"><button class="ib" title="סגירה" aria-label="סגירה" '
+   +'onclick="closeOv()">›</button><div class="t">👷 בעל מקצוע</div></div>'
+   +'<div class="pb"><input type="text" id="prQ" placeholder="חיפוש" '
+   +'style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:14px">'
+   +'<div id="prList"></div>'
+   +'<button class="addp" onclick="askPro()">➕ בעל מקצוע חדש…</button></div>',true);
+  const q=document.getElementById('prQ');
+  q.oninput=()=>{proQ=q.value;prList();};
+  prList();
+}
+function prList(){
+  const box=document.getElementById('prList'); if(!box)return;
+  const cnt=proCounts(), t=proQ.trim().toLowerCase();
+  const line=(val,lbl,n)=>'<div class="row" style="cursor:pointer" '
+   +'onclick="setPro('+JSON.stringify(val).replace(/"/g,'&quot;')+')">'
+   +'<div class="bd"><div class="ttl">'+(proF===val?'<span class="sid">✓</span>':'')+esc(lbl)+'</div></div>'
+   +'<div style="align-self:center;color:#8c96a2;font-size:12px">'+n+'</div></div>';
+  let h='';
+  if(!t)h+=line('','כל בעלי המקצוע',cnt.__all__);
+  const list=PROS.filter(p=>cnt[p]&&(!t||p.toLowerCase().indexOf(t)>=0))
+    .sort((a,b)=>cnt[b]-cnt[a]);
+  h+=list.map(p=>line(p,p,cnt[p])).join('');
+  if(cnt.__none__&&!t)h+=line('__none__','בלי שיוך',cnt.__none__);
+  box.innerHTML=h?'<div class="card" style="margin-top:7px">'+h+'</div>'
+   :'<div class="hint">אין בעל מקצוע שמתאים לחיפוש.</div>';
+}
+function setPro(p){proF=p;tab='list';closeOv();render();window.scrollTo(0,0);}
 
 function renderTools(){
   if(tab!=='list'){ $('#tools').innerHTML=
     '<button class="on" onclick="tab=\'list\';render()">‹ חזרה לרשימה</button>'; return; }
   const nLack=Object.keys(ITEMS).map(k=>ITEMS[k]).filter(i=>!i.done&&gaps(i).length).length;
   const G={cat:'קטגוריה',loc:'מיקום',pro:'בעל מקצוע',day:'יום',none:'בלי קיבוץ'};
-  let h='<button class="'+(stF==='open'?'on':'')+'" onclick="setSt(\'open\')">פתוחות</button>'
+  let h='<button class="pf'+(proF?' on':'')+'" onclick="openProPick()" '
+   +'title="סינון לפי בעל מקצוע">👷 '+esc(proLabel())+' ⌄</button>'
+   +'<button class="'+(stF==='open'?'on':'')+'" onclick="setSt(\'open\')">פתוחות</button>'
    +'<button class="'+(stF==='done'?'on':'')+'" onclick="setSt(\'done\')">בוצעו</button>'
    +'<button class="'+(stF==='all'?'on':'')+'" onclick="setSt(\'all\')">הכל</button>'
    +'<select onchange="groupBy=this.value;render()" title="קיבוץ הרשימה">'
@@ -709,20 +745,48 @@ function setSt(s){stF=s;render();}
 function vList(){
   const a=visible();
   if(!a.length)return '<div class="empty-s">אין סעיפים בסינון הזה.<br>'
-    +(proF?'נסי ״הכל״ בשורת בעלי המקצוע.':'נסי ״הכל״ בשורת הסינון.')+'</div>';
+    +(proF?'הסינון הוא על '+esc(proLabel())+' — אפשר להחליף מהכפתור 👷.':'נסי ״הכל״ בשורת הסינון.')+'</div>';
   let h='';
   if(ORPHANS.length&&!lackOnly&&!proF&&!q)
     h+='<button class="ban am" onclick="tab=\'gal\';render();window.scrollTo(0,0)">'
      +'<b>⚠ '+ORPHANS.length+' תמונות לא שויכו לאף סעיף</b><span>לצירוף ›</span></button>';
   if(lackOnly)h+='<div class="hint">רק סעיפים שחסר בהם כותרת, מיקום, בעל מקצוע או תמונה. '
    +'אפשר להשלים מהסעיף עצמו, ולצלם ישר מהריבוע המקווקו.</div>';
-  grouped(a).forEach(g=>{
+  const gs=grouped(a);
+  /* ברירת המחדל היא קבוצות סגורות: 114 סעיפים ברצף הם גלילה אחת ארוכה
+     שאי אפשר לסרוק, ויעל ביקשה לראות קודם את הקטגוריות ולפתוח אחת.
+     חיפוש או סינון מצמצמים ממילא, ואז הכל נפתח — אחרת היא מחפשת ומקבלת
+     כותרות סגורות במקום תוצאות. */
+  const forceOpen = !!q || lackOnly || gs.length<2;
+  if(gs.length>1&&!forceOpen){
+    const shut=gs.filter(g=>isShut(g.key)).length;
+    h+='<div class="allg"><button onclick="setAllG('+(shut?'false':'true')+')">'
+     +(shut?'⌄ לפתוח הכל':'⌃ לסגור הכל')+'</button></div>';
+  }
+  gs.forEach(g=>{
+    const shut = !forceOpen && gs.length>1 && isShut(g.key);
     if(g.lbl){const open=g.a.filter(i=>!i.done).length;
-      h+='<div class="gh"><span>'+esc(g.lbl)+'</span><i></i><u>'+open+' פתוחות · '+g.a.length+'</u></div>';}
-    h+='<div class="card">'+g.a.map(rowHTML).join('')+'</div>';
+      /* ב״פתוחות״ שני המספרים זהים תמיד, ואז ״4 פתוחות · 4״ הוא רעש. */
+      const cnt=open===g.a.length?g.a.length+' פתוחות':open+' מתוך '+g.a.length;
+      h+='<button class="gh gb'+(shut?' shut':'')+'" onclick="togG('+JSON.stringify(g.key).replace(/"/g,'&quot;')+')">'
+       +'<b class="cv">'+(shut?'⌄':'⌃')+'</b><span>'+esc(g.lbl)+'</span><i></i>'
+       +'<u>'+cnt+'</u></button>';}
+    if(!shut)h+='<div class="card">'+g.a.map(rowHTML).join('')+'</div>';
   });
   return h;
 }
+/* הקבוצות הסגורות נשמרות במכשיר: מי שפתח ״איטום ונזילות״ ויצא לצלם
+   חוזר לאותו מצב ולא לדף מאופס. */
+let GOPEN={}; try{GOPEN=JSON.parse(localStorage.getItem('barak_gopen')||'{}');}catch(e){}
+const gKey=k=>groupBy+'::'+k;
+const isShut=k=>GOPEN[gKey(k)]!==1;
+function togG(k){ const g=gKey(k); if(GOPEN[g]===1)delete GOPEN[g]; else GOPEN[g]=1; saveG(); render(); }
+function setAllG(open){
+  if(open)grouped(visible()).forEach(g=>GOPEN[gKey(g.key)]=1);
+  else grouped(visible()).forEach(g=>delete GOPEN[gKey(g.key)]);
+  saveG(); render();
+}
+function saveG(){ try{localStorage.setItem('barak_gopen',JSON.stringify(GOPEN));}catch(e){} }
 
 function rowHTML(i){
   const ps=picsOf(i), g=gaps(i), d=dayOf(i.day);
@@ -737,7 +801,9 @@ function rowHTML(i){
       הוסיף שתי שורות לכל שורה, ועל 114 סעיפים זה דף שאי אפשר לסרוק. */
    +'<div class="mt">'
    +(i.loc?'<span title="'+esc(i.loc)+'">📍 '+esc(shortLoc(i.loc))+'</span>':'')
-   +(i.pro?'<span>👷 <b>'+esc(i.pro)+'</b></span>':'')
+   /* כשמסננים לבעל מקצוע אחד, שמו על כל שורה הוא רעש — הוא כבר כתוב
+      על הכפתור למעלה. */
+   +(i.pro&&i.pro!==proF?'<span>👷 <b>'+esc(i.pro)+'</b></span>':'')
    +'<span class="pill k-'+i.kind+'">'+KSHORT[i.kind]+'</span>'
    +(i.hours?'<span>⏱ '+fmtH(i.hours)+'ש׳</span>':'')
    +((i.notes||'').trim()?'<span title="יש הערות מהשטח">🗒</span>':'')
