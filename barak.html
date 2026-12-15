@@ -237,6 +237,16 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
 .gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--soft)}
 .gal figcaption{font-size:10px;color:var(--muted);padding:4px 5px;line-height:1.35;
  max-height:40px;overflow:hidden}
+/* בחירה מרובה בגלריה */
+.gal figure.pk{position:relative;cursor:pointer}
+.gal figure.pk.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.gal figure.pk .tick{position:absolute;top:6px;inset-inline-end:6px;width:20px;height:20px;
+ border-radius:6px;border:2px solid #fff;background:rgba(0,0,0,.28);display:flex;
+ align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;
+ box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.gal figure.pk.on .tick{background:var(--red);border-color:#fff}
+.selbar.gsb{position:sticky;top:0;z-index:55}
+.selbar.gsb b{font-size:12px}
 
 /* ───── days tab ───── */
 .day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-bottom:8px}
@@ -765,7 +775,11 @@ function setPro(p){proF=p;tab='list';closeOv();render();window.scrollTo(0,0);}
 
 function renderTools(){
   if(tab!=='list'){ $('#tools').innerHTML=
-    '<button class="on" onclick="tab=\'list\';render()">‹ חזרה לרשימה</button>'; return; }
+    '<button class="on" onclick="tab=\'list\';render()">‹ חזרה לרשימה</button>'
+    +(tab==='gal'?'<span class="sp"></span>'
+      +'<button class="'+(gsel?'on':'')+'" title="בחירת כמה תמונות יחד" '
+      +'onclick="toggleGsel()">'+(gsel?'✕ סיום בחירה':'☑ בחירה מרובה')+'</button>':'');
+    return; }
   const nLack=Object.keys(ITEMS).map(k=>ITEMS[k]).filter(i=>!i.done&&gaps(i).length).length;
   const G={cat:'קטגוריה',loc:'מיקום',pro:'בעל מקצוע',day:'יום',none:'בלי קיבוץ'};
   let h='<button class="pf'+(proF?' on':'')+'" onclick="openProPick()" '
@@ -1184,6 +1198,14 @@ async function lightbox(id,ix){
   const i=ITEMS[id]; lbList=picsOf(i); lbIx=ix||0;
   $('#lb').classList.add('on'); await lbShow();
 }
+/* תמונה ששייכת למיקום ולא לסעיף — אין לה רשימה לדפדף בה */
+async function lightboxFid(fid){
+  let m=null;
+  Object.keys(PICS).forEach(g=>{ if(m||g.indexOf(LOCGRP)!==0)return;
+    m=(PICS[g]||[]).find(x=>x&&x.fid===fid)||null; });
+  lbList=[m||{fid,name:''}]; lbIx=0;
+  $('#lb').classList.add('on'); await lbShow();
+}
 async function lbShow(){
   const p=lbList[lbIx]; if(!p)return;
   $('#lb').innerHTML='<div class="cp">טוען…</div>';
@@ -1202,45 +1224,274 @@ async function lbShow(){
 function lbStep(d){lbIx=(lbIx+d+lbList.length)%lbList.length;lbShow();}
 
 /* ───────── gallery ───────── */
+/* ───────── בחירה מרובה בגלריה ─────────
+   אותו דפוס של מצב הבחירה ברשימה: כפתור ☑ הופך לחיצה על פריט לסימון,
+   ואז פועלים על כל מה שנבחר בבת אחת. 24 תמונות לא משויכות הן 24
+   לחיצות נפרדות בלי זה. */
+let gsel=false, GSEL={};
+function toggleGsel(){ gsel=!gsel; GSEL={}; render(); }
+function gpick(fid,ev){ ev&&ev.stopPropagation();
+  if(GSEL[fid])delete GSEL[fid]; else GSEL[fid]=1; render(); }
+const gselN=()=>Object.keys(GSEL).length;
+function gselBar(){
+  const n=gselN();
+  if(!n)return '<div class="selbar gsb"><b>בחרי תמונות — ואז לשייך או למחוק יחד</b>'
+   +'<button class="s" onclick="toggleGsel()">ביטול</button></div>';
+  return '<div class="selbar gsb"><b>'+n+' תמונות נבחרו</b>'
+   +'<button class="s" onclick="bulkToItem()">📌 לסעיף</button>'
+   +'<button class="s" onclick="bulkToLoc()">📍 למיקום</button>'
+   +'<button class="d" onclick="bulkPicDel()">🗑</button>'
+   +'<button class="s" onclick="toggleGsel()">ביטול</button></div>';
+}
+/* figure אחת, שיודעת גם להיבחר וגם להיפתח */
+function fig(fid,cap,onOpen,dim){
+  const on=!!GSEL[fid];
+  return '<figure class="'+(gsel?'pk':'')+(on?' on':'')+'" onclick="'
+   +(gsel?'gpick(\''+fid+'\',event)':onOpen)+'">'
+   +'<img loading="lazy" src="" data-thumb="'+fid+'" alt=""'+(dim?' style="opacity:.55"':'')+'>'
+   +(gsel?'<b class="tick">'+(on?'✓':'')+'</b>':'')
+   +'<figcaption>'+cap+'</figcaption></figure>';
+}
+
 function vGal(){
   const rows=[];
   Object.keys(ITEMS).forEach(k=>{
     const i=ITEMS[k];
     picsOf(i).forEach((p,ix)=>rows.push({i,p,ix}));
   });
-  let h=orphanBlock();
+  let h=gsel?gselBar():'';
+  h+=orphanBlock();
   if(!rows.length)return h+'<div class="empty-s">עדיין אין תמונות משויכות.<br>בסעיף עצמו יש כפתור צילום.</div>';
   rows.sort((a,b)=>String(b.p.at||'').localeCompare(String(a.p.at||'')));
   return h+'<div class="gh"><span>📷 תמונות משויכות</span><i></i><u>'+rows.length+'</u></div>'
-   +'<div class="gal">'+rows.map(r=>'<figure onclick="lightbox(\''+r.i.id+'\','+r.ix+')">'
-   +'<img loading="lazy" src="" data-thumb="'+r.p.fid+'" alt="">'
-   +'<figcaption>'+esc(r.p.name||r.i.title||r.i.id)+'</figcaption></figure>').join('')+'</div>';
+   +'<div class="gal">'+rows.map(r=>fig(r.p.fid,
+      esc(r.p.name||r.i.title||r.i.id),'lightbox(\''+r.i.id+'\','+r.ix+')')).join('')+'</div>';
 }
 
 /* ───────── תמונות שלא שויכו לאף סעיף ─────────
    הן כבר במסד. מה שחסר הוא רק רשומה ב-filemeta שמצביעה מסעיף אליהן,
    ולכן ״צירוף״ כאן הוא כתיבה אחת קטנה ולא העלאה מחדש. */
+/* תמונה יכולה להיות שייכת לחדר בלי להיות שייכת לליקוי מסוים — ״ככה
+   נראה חדר הרחצה״. היא נשמרת תחת קבוצת מיקום ב-filemeta, יוצאת
+   מרשימת הלא-משויכות, ועדיין אפשר לצרף אותה לסעיף אחר כך. */
+const LOCGRP='barakloc__';
+function locGroups(){
+  const out={};
+  Object.keys(PICS).forEach(g=>{
+    if(g.indexOf(LOCGRP)!==0)return;
+    (PICS[g]||[]).forEach(m=>{ if(!m||!m.fid)return;
+      const l=m.loc||'ללא מיקום'; (out[l]=out[l]||[]).push(m); });
+  });
+  return out;
+}
+function unLoc(fid){ /* מוציא תמונה מקבוצת מיקום — לפני שיוך לסעיף */
+  const jobs=[];
+  Object.keys(PICS).forEach(g=>{
+    if(g.indexOf(LOCGRP)!==0)return;
+    const at=(PICS[g]||[]).findIndex(x=>x&&x.fid===fid);
+    if(at<0)return;
+    PICS[g].splice(at,1);
+    jobs.push(fetch(FMETA+'/'+g+'/'+fid+'.json',{method:'DELETE'}));
+  });
+  return Promise.all(jobs);
+}
+
 function orphanBlock(){
   let h='';
   if(ORPHANS.length){
     h+='<div class="gh"><span>⚠ תמונות שלא שויכו לאף סעיף</span><i></i>'
      +'<u>'+ORPHANS.length+'</u></div>'
      +'<div class="hint" style="margin:0 0 8px">הן עלו למסד ואף סעיף לא מצביע עליהן, '
-     +'ולכן אף אחד לא ראה אותן עד עכשיו.<br>לחיצה על תמונה פותחת אותה בגדול — '
-     +'משם אפשר לצרף אותה לסעיף, או לסגור אותה אם אין לה סעיף.</div>'
-     +'<div class="gal">'+ORPHANS.map(f=>'<figure onclick="orphanPane(\''+f+'\')">'
-     +'<img loading="lazy" src="" data-thumb="'+f+'" alt="">'
-     +'<figcaption>'+(fidDate(f)||'ללא תאריך')+' · לצירוף ›</figcaption></figure>').join('')
-     +'</div>';
+     +'ולכן אף אחד לא ראה אותן עד עכשיו.<br>'
+     +(gsel?'לחיצה מסמנת. אפשר לשייך את כל המסומנות לסעיף או למיקום בבת אחת.'
+          :'לחיצה פותחת תמונה אחת. לכמה יחד — הכפתור ☑ למעלה.')+'</div>'
+     +'<div class="gal">'+ORPHANS.map(f=>fig(f,(fidDate(f)||'ללא תאריך')+' · לצירוף ›',
+        'orphanPane(\''+f+'\')')).join('')+'</div>';
+  }
+  const lg=locGroups(), lks=Object.keys(lg);
+  if(lks.length){
+    const tot=lks.reduce((s,k)=>s+lg[k].length,0);
+    h+='<div class="gh"><span>📍 תמונות לפי מיקום</span><i></i><u>'+tot+'</u></div>'
+     +'<div class="hint" style="margin:0 0 8px">תמונות של חדר שאין להן ליקוי מסוים. '
+     +'אפשר לשייך אותן לסעיף בכל רגע.</div>';
+    lks.sort((a,b)=>LOCS.indexOf(a)-LOCS.indexOf(b)).forEach(l=>{
+      h+='<div class="gh" style="margin-top:9px"><span>'+esc(l)+'</span><i></i>'
+       +'<u>'+lg[l].length+'</u></div>'
+       +'<div class="gal">'+lg[l].map(m=>fig(m.fid,esc(m.name||l),
+          'lightboxFid(\''+m.fid+'\')')).join('')+'</div>';
+    });
   }
   if(HIDS.length){
     h+='<div class="allg" style="margin-top:8px"><button onclick="showHid=!showHid;render()">'
      +(showHid?'⌃ לסגור · '+HIDS.length+' מוסתרות':'⌄ להציג '+HIDS.length+' מוסתרות')+'</button></div>';
-    if(showHid)h+='<div class="gal">'+HIDS.map(f=>'<figure onclick="orphanPane(\''+f+'\')">'
-     +'<img loading="lazy" src="" data-thumb="'+f+'" alt="" style="opacity:.55">'
-     +'<figcaption>'+(fidDate(f)||'ללא תאריך')+' · מוסתרת</figcaption></figure>').join('')+'</div>';
+    if(showHid)h+='<div class="gal">'+HIDS.map(f=>fig(f,(fidDate(f)||'ללא תאריך')+' · מוסתרת',
+      'orphanPane(\''+f+'\')',1)).join('')+'</div>';
   }
   return h;
+}
+
+/* ───────── שלוש הפעולות על התמונות שנבחרו ───────── */
+let bulkQ='';
+function bulkToItem(){
+  bulkQ='';
+  openOv('<div class="ph"><button class="ib" title="סגירה" aria-label="סגירה" '
+   +'onclick="closeOv()">›</button><div class="t">📌 '+gselN()+' תמונות → לאיזה סעיף?</div></div>'
+   +'<div class="pb"><input type="text" id="bkQ" placeholder="חיפוש לפי כותרת, מיקום או מזהה" '
+   +'style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:14px">'
+   +'<div id="bkList"></div></div>');
+  const q=document.getElementById('bkQ');
+  q.oninput=()=>{bulkQ=q.value;bkList();};
+  bkList();
+}
+function bkList(){
+  const box=document.getElementById('bkList'); if(!box)return;
+  const t=bulkQ.trim().toLowerCase();
+  let a=Object.keys(ITEMS).map(k=>ITEMS[k]);
+  if(t)a=a.filter(i=>(i.id+' '+i.title+' '+i.loc+' '+i.pro).toLowerCase().indexOf(t)>=0);
+  else a=a.filter(i=>!i.done);
+  a.sort((x,y)=>natKey(x.id).localeCompare(natKey(y.id),'he'));
+  const show=a.slice(0,40);
+  box.innerHTML = show.length
+   ? '<div class="card" style="margin-top:7px">'+show.map(i=>
+      '<div class="row" style="cursor:pointer" onclick="doBulkItem(\''+i.id+'\')">'
+      +'<div class="bd"><div class="ttl"><span class="sid">'+esc(i.id)+'</span>'
+      +(esc(i.title)||'ללא כותרת')+'</div><div class="mt">'
+      +(i.loc?'<span>📍 '+esc(shortLoc(i.loc))+'</span>':'')
+      +(i.pro?'<span>👷 '+esc(i.pro)+'</span>':'')+'</div></div>'
+      +'<div style="align-self:center;color:#b7bfc8">＋</div></div>').join('')+'</div>'
+      +(a.length>40?'<div class="hint">עוד '+(a.length-40)+' — צמצמי בחיפוש</div>':'')
+   : '<div class="hint">אין סעיף שמתאים לחיפוש.</div>';
+}
+async function doBulkItem(id){
+  const fids=Object.keys(GSEL); if(!fids.length)return;
+  closeOv();
+  for(const fid of fids){
+    await unLoc(fid);
+    if((PICS['barak__'+id]||[]).some(m=>m.fid===fid))continue;
+    const meta={fid,name:'',by:whoAmI(),
+      at:new Date(fidAt(fid)||Date.now()).toISOString(),
+      type:'image/jpeg',size:0,task:'barak__'+id};
+    if(await put(FMETA+'/barak__'+id+'/'+fid+'.json',meta))
+      (PICS['barak__'+id]=PICS['barak__'+id]||[]).push(meta);
+  }
+  GSEL={}; recomputeOrphans(); render();
+  toast(fids.length+' תמונות צורפו ל-'+id);
+}
+
+function bulkToLoc(){
+  const n=gselN();
+  openOv('<div class="ph"><button class="ib" title="סגירה" aria-label="סגירה" '
+   +'onclick="closeOv()">›</button><div class="t">📍 '+n+' תמונות → לאיזה מיקום?</div></div>'
+   +'<div class="pb"><div class="hint">התמונות ייצאו מרשימת הלא-משויכות וייכנסו תחת החדר. '
+   +'אפשר לשייך אותן לסעיף מסוים גם אחר כך.</div>'
+   +'<div class="card" style="margin-top:7px">'
+   +LOCS.map(l=>'<div class="row" style="cursor:pointer" onclick="doBulkLoc('
+     +JSON.stringify(l).replace(/"/g,'&quot;')+')"><div class="bd"><div class="ttl">'
+     +esc(l)+'</div></div><div style="align-self:center;color:#b7bfc8">＋</div></div>').join('')
+   +'</div><button class="addp" onclick="askLocNew()">➕ מיקום חדש…</button></div>');
+}
+function askLocNew(){
+  ask('מיקום חדש','למשל: מחסן','',async v=>{
+    if(!v)return;
+    if(LOCS.indexOf(v)<0){LOCS.push(v); await put(LOCNODE+'.json',LOCS.filter(x=>LOC0.indexOf(x)<0));}
+    doBulkLoc(v);
+  });
+}
+async function doBulkLoc(loc){
+  const fids=Object.keys(GSEL); if(!fids.length)return;
+  closeOv();
+  const n=LOCS.indexOf(loc); const g=LOCGRP+(n<0?'x':n);
+  for(const fid of fids){
+    await unLoc(fid);
+    const meta={fid,name:'',by:whoAmI(),
+      at:new Date(fidAt(fid)||Date.now()).toISOString(),
+      type:'image/jpeg',size:0,task:g,loc:loc};
+    if(await put(FMETA+'/'+g+'/'+fid+'.json',meta))
+      (PICS[g]=PICS[g]||[]).push(meta);
+  }
+  GSEL={}; recomputeOrphans(); render();
+  toast(fids.length+' תמונות שויכו ל'+loc);
+}
+
+/* איפה כל תמונה שנבחרה יושבת עכשיו — כדי שהאישור יגיד מה בדיוק קורה */
+function gselWhere(){
+  const out={item:[],loc:[],free:[]};
+  Object.keys(GSEL).forEach(fid=>{
+    let it=null, lc=null;
+    Object.keys(ITEMS).forEach(k=>{ if(!it&&picsOf(ITEMS[k]).some(m=>m.fid===fid))it=ITEMS[k]; });
+    if(!it)Object.keys(PICS).forEach(g=>{ if(g.indexOf(LOCGRP)!==0)return;
+      const m=(PICS[g]||[]).find(x=>x&&x.fid===fid); if(m)lc=m.loc||'ללא מיקום'; });
+    if(it)out.item.push({fid,it}); else if(lc)out.loc.push({fid,lc}); else out.free.push({fid});
+  });
+  return out;
+}
+function bulkPicDel(){
+  const n=gselN(); if(!n)return;
+  const w=gselWhere();
+  const names={};
+  w.item.forEach(x=>{const t=x.it.id+' — '+(x.it.title||'ללא כותרת').slice(0,34);
+    names[t]=(names[t]||0)+1;});
+  let from='';
+  if(w.item.length)from+='<div class="hint"><b>'+w.item.length+' מתוכן מצורפות לסעיפים:</b><br>'
+    +Object.keys(names).slice(0,6).map(t=>'· '+esc(t)+(names[t]>1?' ('+names[t]+')':'')).join('<br>')
+    +(Object.keys(names).length>6?'<br>· ועוד '+(Object.keys(names).length-6)+' סעיפים':'')+'</div>';
+  if(w.loc.length)from+='<div class="hint">'+w.loc.length+' משויכות למיקום בלבד.</div>';
+  if(w.free.length)from+='<div class="hint">'+w.free.length+' לא משויכות לכלום.</div>';
+  openOv('<div class="ph"><div class="t">מה לעשות עם '+n+' התמונות?</div>'
+   +'<button class="ib" title="סגירה" aria-label="סגירה" onclick="closeOv()">✕</button></div>'
+   +'<div class="pb">'+from
+   +'<div class="pfx" style="flex-direction:column">'
+   +(w.item.length||w.loc.length
+     ? '<button class="s" onclick="doBulkDetach()">↩ להסיר מהשיוך — יחזרו לגלריה</button>':'')
+   +(w.free.length||w.loc.length
+     ? '<button class="s" onclick="doBulkHide()">✕ להסתיר מהרשימה</button>':'')
+   +'<button class="d" onclick="doBulkKill()">🗑 למחוק את התמונות לגמרי</button>'
+   +'</div><div class="hint">רק המחיקה אינה הפיכה. השאר משנה רק איפה התמונה יושבת.</div></div>',true);
+}
+async function doBulkDetach(){
+  const w=gselWhere(); closeOv();
+  for(const x of w.item){
+    const i=x.it;
+    for(const grp of [groupOf(i),'barak__'+i.id]){
+      const at=(PICS[grp]||[]).findIndex(m=>m.fid===x.fid);
+      if(at<0)continue;
+      PICS[grp].splice(at,1);
+      await fetch(FMETA+'/'+grp+'/'+x.fid+'.json',{method:'DELETE'});
+    }
+  }
+  for(const x of w.loc) await unLoc(x.fid);
+  const n=w.item.length+w.loc.length;
+  GSEL={}; recomputeOrphans(); render();
+  toast(n+' תמונות חזרו לגלריה');
+}
+async function doBulkHide(){
+  const fids=Object.keys(GSEL); closeOv();
+  for(const fid of fids){ HIDDEN[fid]=Date.now();
+    await put(DB+'/board/barak/hiddenPics/'+fid+'.json',HIDDEN[fid]); }
+  GSEL={}; recomputeOrphans(); render();
+  toast(fids.length+' הוסתרו — אפשר להחזיר מ״מוסתרות״');
+}
+async function doBulkKill(){
+  const fids=Object.keys(GSEL); if(!fids.length)return;
+  if(!confirm('למחוק '+fids.length+' תמונות לגמרי?\n\nהן יימחקו מהמסד ולא ניתן יהיה לשחזר אותן.\nאם את רק לא רוצה לראות אותן — ״להסתיר״ שומר אותן.'))return;
+  const w=gselWhere(); closeOv();
+  for(const x of w.item){ const i=x.it;
+    for(const grp of [groupOf(i),'barak__'+i.id]){
+      const at=(PICS[grp]||[]).findIndex(m=>m.fid===x.fid);
+      if(at<0)continue; PICS[grp].splice(at,1);
+      await fetch(FMETA+'/'+grp+'/'+x.fid+'.json',{method:'DELETE'});
+    } }
+  for(const fid of fids){
+    await unLoc(fid);
+    await fetch(FDATA+'/'+fid+'.json',{method:'DELETE'});
+    await fetch(FTHUMB+'/'+fid+'.json',{method:'DELETE'});
+    if(HIDDEN[fid]){delete HIDDEN[fid];
+      await fetch(DB+'/board/barak/hiddenPics/'+fid+'.json',{method:'DELETE'});}
+    delete THCACHE[fid];
+  }
+  FIDS=FIDS.filter(f=>fids.indexOf(f)<0);
+  GSEL={}; recomputeOrphans(); render();
+  toast(fids.length+' תמונות נמחקו');
 }
 
 let orphanQ='';
