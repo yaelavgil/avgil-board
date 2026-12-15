@@ -65,6 +65,11 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
  padding:11px 11px;margin:7px 0 0;color:var(--ink);font-size:13.5px}
 .gh.gb.shut i{background:transparent}
 .gh.gb.shut u{color:var(--muted);font-size:11.5px}
+/* הפעולות שסוגרות תמונה — משניות, ולכן מתחת ל״סעיף חדש״ ולא לידו */
+.pfx{display:flex;gap:7px;margin-top:9px}
+.pfx button{flex:1 1 0;border-radius:10px;padding:9px;font-size:12.5px;font-family:inherit;
+ border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.pfx .d{border-color:#f0c4bf;color:var(--red)}
 .allg{display:flex;justify-content:flex-start;margin:2px 2px 0}
 .allg button{background:transparent;border:0;color:var(--muted);font-size:11.5px;
  padding:3px 2px;font-family:inherit;cursor:pointer}
@@ -330,10 +335,30 @@ function fidAt(f){
 }
 const fidDate=f=>{const t=fidAt(f);
   return t?new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}):'';};
+/* תמונה שאין לה סעיף מתאים צריכה דרך לצאת מהרשימה, אחרת הרשימה לא
+   מתרוקנת לעולם וזה מסך שנפתח פעמיים ואז נזנח. ״מוסתרת״ היא הברירה:
+   הקובץ נשאר, אפשר להחזיר. מחיקה היא לגמרי ולכן נשאלת בנפרד. */
+let HIDDEN={}, showHid=false;
 function recomputeOrphans(){
   const linked={};
   Object.keys(PICS).forEach(g=>(PICS[g]||[]).forEach(m=>{if(m&&m.fid)linked[m.fid]=1;}));
-  ORPHANS=FIDS.filter(f=>!linked[f]).sort((a,b)=>fidAt(b)-fidAt(a));
+  ORPHANS=FIDS.filter(f=>!linked[f]&&!HIDDEN[f]).sort((a,b)=>fidAt(b)-fidAt(a));
+  HIDS=FIDS.filter(f=>!linked[f]&&HIDDEN[f]).sort((a,b)=>fidAt(b)-fidAt(a));
+}
+let HIDS=[];
+async function hidePic(fid,on){
+  if(on){HIDDEN[fid]=Date.now(); await put(DB+'/board/barak/hiddenPics/'+fid+'.json',HIDDEN[fid]);}
+  else {delete HIDDEN[fid]; await fetch(DB+'/board/barak/hiddenPics/'+fid+'.json',{method:'DELETE'});}
+  recomputeOrphans(); closeOv(); render();
+  toast(on?'הוסתרה — אפשר להחזיר מ״מוסתרות״':'חזרה לרשימה');
+}
+async function killPic(fid){
+  if(!confirm('למחוק את התמונה לגמרי?\n\nהיא תימחק מהמסד ולא ניתן יהיה לשחזר אותה.\nאם את רק לא רוצה לראות אותה — ״להסתיר״ שומר אותה.'))return;
+  await fetch(FDATA+'/'+fid+'.json',{method:'DELETE'});
+  await fetch(FTHUMB+'/'+fid+'.json',{method:'DELETE'});
+  if(HIDDEN[fid]){delete HIDDEN[fid];await fetch(DB+'/board/barak/hiddenPics/'+fid+'.json',{method:'DELETE'});}
+  FIDS=FIDS.filter(f=>f!==fid); delete THCACHE[fid];
+  recomputeOrphans(); closeOv(); render(); toast('נמחקה');
 }
 let proF='', stF='open', groupBy='cat', lackOnly=false, q='';
 let tab='list';
@@ -489,14 +514,16 @@ function matchLoc(s){
 }
 
 async function load(){
-  const [items,pros,locs,meta,sv,bt,killed,allFids]=await Promise.all([
+  const [items,pros,locs,meta,sv,bt,killed,allFids,hid]=await Promise.all([
     getJSON(INODE+'.json'), getJSON(PRONODE+'.json'), getJSON(LOCNODE+'.json'),
     getJSON(FMETA+'.json'), getJSON(SEEDV+'.json'),
     getJSON(BNODE+'/items.json'), getJSON(DB+'/board/barak/killedK.json'),
     /* shallow מחזיר רק את המפתחות, בלי גוף התמונות — אחרת זו הורדה
        של עשרות מגהבייט בכל טעינה. */
-    getJSON(FDATA+'.json?shallow=true')]);
+    getJSON(FDATA+'.json?shallow=true'),
+    getJSON(DB+'/board/barak/hiddenPics.json')]);
   FIDS=Object.keys(allFids||{});
+  HIDDEN=hid||{};
   BOARD=asArray(bt)||[];
   const bk={}; BOARD.forEach(x=>{if(x&&x.k)bk[x.k]=x;});
 
@@ -1113,16 +1140,26 @@ function vGal(){
    הן כבר במסד. מה שחסר הוא רק רשומה ב-filemeta שמצביעה מסעיף אליהן,
    ולכן ״צירוף״ כאן הוא כתיבה אחת קטנה ולא העלאה מחדש. */
 function orphanBlock(){
-  if(!ORPHANS.length)return '';
-  return '<div class="gh"><span>⚠ תמונות שלא שויכו לאף סעיף</span><i></i>'
-   +'<u>'+ORPHANS.length+'</u></div>'
-   +'<div class="hint" style="margin:0 0 8px">הן עלו למסד ואף סעיף לא מצביע עליהן, '
-   +'ולכן אף אחד לא ראה אותן עד עכשיו.<br>לחיצה על תמונה פותחת אותה בגדול '
-   +'ומאפשרת לצרף אותה לסעיף.</div>'
-   +'<div class="gal">'+ORPHANS.map(f=>'<figure onclick="orphanPane(\''+f+'\')">'
-   +'<img loading="lazy" src="" data-thumb="'+f+'" alt="">'
-   +'<figcaption>'+(fidDate(f)||'ללא תאריך')+' · לצירוף ›</figcaption></figure>').join('')
-   +'</div>';
+  let h='';
+  if(ORPHANS.length){
+    h+='<div class="gh"><span>⚠ תמונות שלא שויכו לאף סעיף</span><i></i>'
+     +'<u>'+ORPHANS.length+'</u></div>'
+     +'<div class="hint" style="margin:0 0 8px">הן עלו למסד ואף סעיף לא מצביע עליהן, '
+     +'ולכן אף אחד לא ראה אותן עד עכשיו.<br>לחיצה על תמונה פותחת אותה בגדול — '
+     +'משם אפשר לצרף אותה לסעיף, או לסגור אותה אם אין לה סעיף.</div>'
+     +'<div class="gal">'+ORPHANS.map(f=>'<figure onclick="orphanPane(\''+f+'\')">'
+     +'<img loading="lazy" src="" data-thumb="'+f+'" alt="">'
+     +'<figcaption>'+(fidDate(f)||'ללא תאריך')+' · לצירוף ›</figcaption></figure>').join('')
+     +'</div>';
+  }
+  if(HIDS.length){
+    h+='<div class="allg" style="margin-top:8px"><button onclick="showHid=!showHid;render()">'
+     +(showHid?'⌃ לסגור · '+HIDS.length+' מוסתרות':'⌄ להציג '+HIDS.length+' מוסתרות')+'</button></div>';
+    if(showHid)h+='<div class="gal">'+HIDS.map(f=>'<figure onclick="orphanPane(\''+f+'\')">'
+     +'<img loading="lazy" src="" data-thumb="'+f+'" alt="" style="opacity:.55">'
+     +'<figcaption>'+(fidDate(f)||'ללא תאריך')+' · מוסתרת</figcaption></figure>').join('')+'</div>';
+  }
+  return h;
 }
 
 let orphanQ='';
@@ -1141,7 +1178,14 @@ async function orphanPane(fid){
    +'<input type="text" id="opQ" placeholder="חיפוש לפי כותרת, מיקום או מזהה" value="'+esc(orphanQ)+'" '
    +'style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:14px">'
    +'<div id="opList"></div></div>'
-   +'<button class="addp" onclick="newFromOrphan(\''+fid+'\')">➕ סעיף חדש מהתמונה הזאת</button>';
+   +'<button class="addp" onclick="newFromOrphan(\''+fid+'\')">➕ סעיף חדש מהתמונה הזאת</button>'
+   +(HIDDEN[fid]
+     ? '<div class="pfx"><button class="s" onclick="hidePic(\''+fid+'\',false)">↩ להחזיר לרשימה</button>'
+       +'<button class="d" onclick="killPic(\''+fid+'\')">🗑 למחוק לגמרי</button></div>'
+     : '<div class="pfx"><button class="s" onclick="hidePic(\''+fid+'\',true)">✕ אין לה סעיף — להסתיר</button>'
+       +'<button class="d" onclick="killPic(\''+fid+'\')">🗑 למחוק לגמרי</button></div>')
+   +'<div class="hint">״להסתיר״ מוציא אותה מהרשימה והקובץ נשאר — אפשר להחזיר בכל רגע.<br>'
+   +'״למחוק״ מוחק את התמונה מהמסד ואי אפשר לשחזר.</div>';
   const q=document.getElementById('opQ');
   q.oninput=()=>{orphanQ=q.value;opList(fid);};
   opList(fid);
