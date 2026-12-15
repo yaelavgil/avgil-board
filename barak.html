@@ -70,6 +70,21 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
 .pfx button{flex:1 1 0;border-radius:10px;padding:9px;font-size:12.5px;font-family:inherit;
  border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
 .pfx .d{border-color:#f0c4bf;color:var(--red)}
+/* מצב בחירה למחיקה מרובה */
+.selbar{display:flex;align-items:center;gap:7px;background:var(--redbg);border:1px solid #f0c4bf;
+ border-radius:11px;padding:8px 11px;margin:2px 0 8px}
+.selbar b{flex:1 1 auto;font-size:12.5px;color:var(--red)}
+.selbar button{flex:0 0 auto;border-radius:9px;padding:5px 11px;font-size:12px;font-family:inherit;
+ border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.selbar .d{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.row.sel{background:var(--redbg)}
+/* תיבת הבחירה גוברת על העיגול הירוק של ״בוצע״, אחרת סעיף שבוצע
+   נראה כאילו הוא כבר מסומן למחיקה. */
+.ck.pick,.done .ck.pick{border-radius:6px;background:transparent;border-color:#c3cad2}
+.ck.pick::after{content:""}
+.ck.pick.on,.done .ck.pick.on{background:var(--red);border-color:var(--red)}
+.ck.pick.on::after,.done .ck.pick.on::after{content:"✓";color:#fff;font-size:13px;font-weight:800;
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .allg{display:flex;justify-content:flex-start;margin:2px 2px 0}
 .allg button{background:transparent;border:0;color:var(--muted);font-size:11.5px;
  padding:3px 2px;font-family:inherit;cursor:pointer}
@@ -764,17 +779,48 @@ function renderTools(){
   if(nLack)h+='<button class="lk '+(lackOnly?'on':'')+'" onclick="lackOnly=!lackOnly;render()" '
    +'title="סעיפים שחסר בהם כותרת, מיקום, בעל מקצוע או תמונה">⚠ '+nLack+'</button>';
   h+='<span class="sp"></span>'
+   +'<button class="'+(selMode?'on':'')+'" title="בחירת כמה סעיפים למחיקה" '
+   +'onclick="toggleSel()">'+(selMode?'✕ סיום בחירה':'☑')+'</button>'
    +'<button title="חיפוש בכל הסעיפים" onclick="askSearch()">'+(q?'🔍 '+esc(q.slice(0,12)):'🔍')+'</button>';
   $('#tools').innerHTML=h;
 }
 function setSt(s){stF=s;render();}
+
+/* מחיקה של כמה סעיפים בבת אחת. 114 סעיפים הגיעו משלושה מקורות, ולפתוח
+   כל אחד בנפרד כדי להוציא כפילות או פריט שלא שייך זו עבודה שלא ייעשו. */
+let selMode=false, SEL={};
+function toggleSel(){ selMode=!selMode; SEL={}; render(); }
+function selOne(id,ev){ ev&&ev.stopPropagation();
+  if(SEL[id])delete SEL[id]; else SEL[id]=1; render(); }
+function selBar(){
+  const n=Object.keys(SEL).length;
+  return '<div class="selbar"><b>'+(n?n+' נבחרו':'בחרי סעיפים למחיקה')+'</b>'
+   +(n?'<button class="d" onclick="delMany()">🗑 למחוק '+n+'</button>':'')
+   +'<button class="s" onclick="toggleSel()">ביטול</button></div>';
+}
+async function delMany(){
+  const ids=Object.keys(SEL); if(!ids.length)return;
+  const names=ids.slice(0,8).map(k=>ITEMS[k]?ITEMS[k].id+' — '+(ITEMS[k].title||'ללא כותרת').slice(0,40):k);
+  if(!confirm('למחוק '+ids.length+' סעיפים?\n\n'+names.join('\n')
+    +(ids.length>8?'\n…ועוד '+(ids.length-8):'')
+    +'\n\nלא ניתן לשחזר. התמונות עצמן נשארות בגלריה.'))return;
+  for(const id of ids){
+    const i=ITEMS[id]; if(!i)continue;
+    delete ITEMS[id];
+    await fetch(INODE+'/'+id+'.json',{method:'DELETE'});
+    if(i.srcK) await put(DB+'/board/barak/killedK/'+i.srcK+'.json',true);
+  }
+  SEL={}; selMode=false; recomputeOrphans(); render();
+  toast('נמחקו '+ids.length+' סעיפים');
+}
 
 function vList(){
   const a=visible();
   if(!a.length)return '<div class="empty-s">אין סעיפים בסינון הזה.<br>'
     +(proF?'הסינון הוא על '+esc(proLabel())+' — אפשר להחליף מהכפתור 👷.':'נסי ״הכל״ בשורת הסינון.')+'</div>';
   let h='';
-  if(ORPHANS.length&&!lackOnly&&!proF&&!q)
+  if(selMode)h+=selBar();
+  if(ORPHANS.length&&!lackOnly&&!proF&&!q&&!selMode)
     h+='<button class="ban am" onclick="tab=\'gal\';render();window.scrollTo(0,0)">'
      +'<b>⚠ '+ORPHANS.length+' תמונות לא שויכו לאף סעיף</b><span>לצירוף ›</span></button>';
   if(lackOnly)h+='<div class="hint">רק סעיפים שחסר בהם כותרת, מיקום, בעל מקצוע או תמונה. '
@@ -817,9 +863,13 @@ function saveG(){ try{localStorage.setItem('barak_gopen',JSON.stringify(GOPEN));
 
 function rowHTML(i){
   const ps=picsOf(i), g=gaps(i), d=dayOf(i.day);
-  let h='<div class="row'+(i.done?' done':'')+(g.length&&!i.done?' lack':'')+'">'
-   +'<button class="ck" title="סימון שבוצע" aria-label="סימון שבוצע" onclick="toggle(\''+i.id+'\',event)"></button>'
-   +'<div class="bd" onclick="paneItem(\''+i.id+'\')">'
+  let h='<div class="row'+(i.done?' done':'')+(g.length&&!i.done?' lack':'')
+   +(selMode&&SEL[i.id]?' sel':'')+'">'
+   +(selMode
+     ? '<button class="ck pick'+(SEL[i.id]?' on':'')+'" title="בחירה" aria-label="בחירה" '
+       +'onclick="selOne(\''+i.id+'\',event)"></button>'
+     : '<button class="ck" title="סימון שבוצע" aria-label="סימון שבוצע" onclick="toggle(\''+i.id+'\',event)"></button>')
+   +'<div class="bd" onclick="'+(selMode?'selOne(\''+i.id+'\',event)':'paneItem(\''+i.id+'\')')+'">'
    +'<div class="ttl"><span class="sid">'+esc(i.id)+'</span>'
      +(esc(i.title)||'<span style="color:var(--red)">ללא כותרת</span>')+'</div>'
    /* שורת הנתונים מוגבלת לארבעה — מיקום, בעל מקצוע, סוג, זמן.
@@ -917,11 +967,14 @@ function paneItem(id){
    +(ps.length?'<div class="pics">'+ps.map((p,ix)=>
       '<div class="pic"><img loading="lazy" src="" data-thumb="'+p.fid+'" alt="" '
       +'onclick="lightbox(\''+id+'\','+ix+')">'
-      +'<button class="x" title="הסרת התמונה" aria-label="הסרת התמונה" onclick="delPic(\''+id+'\','+ix+')">✕</button>'
+      +'<button class="x" title="הסרה או מחיקה" aria-label="הסרה או מחיקה" onclick="picAsk(\''+id+'\','+ix+')">✕</button>'
       +(p.name?'<div class="cp">'+esc(p.name)+'</div>':'')+'</div>').join('')+'</div>':'')
    +'<button class="addp cam" onclick="pickFiles(\''+id+'\')">📷 צילום או העלאת תמונות</button></div>';
   if(i.who)h+='<div class="src">בחומר המקורי רשום: '+esc(i.who)+'</div>';
   if(i.src)h+='<div class="src">מקור: '+esc(i.src)+'</div>';
+  /* מחיקה היתה רק בתפריט ⋯ ואי אפשר היה למצוא אותה. סעיף שלא היה
+     צריך להיכנס לרשימה הוא לא סעיף שמסמנים ״בוצע״. */
+  h+='<div class="pfx"><button class="d" onclick="delItem(\''+id+'\')">🗑 מחיקת הסעיף</button></div>';
   h+='</div>';
   openOv(h);
   setTimeout(fillThumbs,0);
@@ -1081,9 +1134,37 @@ async function namePic(fid,grp,name){
   m.name=(name||'').trim();
   await put(FMETA+'/'+grp+'/'+fid+'/name.json',m.name);
 }
+/* ✕ על תמונה בסעיף שואל מה לעשות איתה, כי ״להסיר״ ו״למחוק״ הם שני
+   דברים שונים ורק אחד מהם הפיך. */
+function picAsk(id,ix){
+  const i=ITEMS[id]; const p=picsOf(i)[ix]; if(!p)return;
+  openOv('<div class="ph"><div class="t">מה לעשות עם התמונה?</div>'
+   +'<button class="ib" title="סגירה" aria-label="סגירה" onclick="paneItem(\''+id+'\')">✕</button></div>'
+   +'<div class="pb"><img src="'+(THCACHE[p.fid]||'')+'" alt="" style="width:100%;max-height:34vh;'
+   +'object-fit:contain;border-radius:11px;background:var(--soft);border:1px solid var(--line)">'
+   +'<div class="pfx" style="flex-direction:column">'
+   +'<button class="s" onclick="delPic(\''+id+'\','+ix+')">↩ להסיר מהסעיף — תחזור לגלריה</button>'
+   +'<button class="d" onclick="killPicFrom(\''+id+'\','+ix+')">🗑 למחוק את התמונה לגמרי</button>'
+   +'</div><div class="hint">״להסיר״ מנתק אותה מהסעיף והיא ממתינה בגלריה לשיוך אחר.<br>'
+   +'״למחוק״ מוחק אותה מהמסד ואי אפשר לשחזר.</div></div>',true);
+}
+async function killPicFrom(id,ix){
+  const i=ITEMS[id]; const p=picsOf(i)[ix]; if(!p)return;
+  if(!confirm('למחוק את התמונה לגמרי?\n\nהיא תימחק מהמסד ולא ניתן יהיה לשחזר אותה.'))return;
+  for(const grp of [groupOf(i),'barak__'+i.id]){
+    if(!PICS[grp])continue;
+    const at=PICS[grp].findIndex(x=>x.fid===p.fid);
+    if(at<0)continue;
+    PICS[grp].splice(at,1);
+    await fetch(FMETA+'/'+grp+'/'+p.fid+'.json',{method:'DELETE'});
+  }
+  await fetch(FDATA+'/'+p.fid+'.json',{method:'DELETE'});
+  await fetch(FTHUMB+'/'+p.fid+'.json',{method:'DELETE'});
+  FIDS=FIDS.filter(f=>f!==p.fid); delete THCACHE[p.fid];
+  recomputeOrphans(); paneItem(id); render(); toast('נמחקה');
+}
 async function delPic(id,ix){
   const i=ITEMS[id]; const ps=picsOf(i); const p=ps[ix]; if(!p)return;
-  if(!confirm('להסיר את התמונה מהסעיף הזה?'))return;
   for(const grp of [groupOf(i),'barak__'+i.id]){
     if(!PICS[grp])continue;
     const at=PICS[grp].findIndex(x=>x.fid===p.fid);
