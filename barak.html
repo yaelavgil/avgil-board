@@ -31,6 +31,13 @@ button{cursor:pointer}
 .prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
 .t2{font-size:11px;opacity:.8;display:flex;gap:9px;padding-bottom:6px;flex-wrap:wrap}
 .t2 b{font-weight:700;opacity:1}
+/* התמונות שחסר להן שיוך — כפתור קבוע בראש הדף, בכל מסך ובכל סינון.
+   קודם זה היה באנר שנעלם ברגע שסיננת לבעל מקצוע, ואז אי אפשר היה
+   למצוא את המסך בכלל. */
+.t2 .orb{flex:0 0 auto;background:var(--gold);color:var(--ink);border:0;
+ border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;opacity:1;
+ font-family:inherit;line-height:1.5}
+.t2 .orb:active{filter:brightness(.92)}
 
 
 .tools{position:sticky;top:0;z-index:56;background:var(--bg);border-bottom:1px solid var(--line);
@@ -248,6 +255,42 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
 .selbar.gsb{position:sticky;top:0;z-index:55}
 .selbar.gsb b{font-size:12px}
 
+/* ───── רשימת החוסרים: שורה לכל תמונה, עריכה במקום ───── */
+.olist{display:flex;flex-direction:column;gap:7px}
+.orow{display:flex;gap:9px;background:var(--card);border:1px solid var(--line);
+ border-radius:12px;padding:8px}
+.orow.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.orow.rdy{border-color:#bfe0cd;background:var(--greenbg)}
+.oth{flex:0 0 auto;width:74px;height:74px;padding:0;border:1px solid var(--line);
+ border-radius:9px;overflow:hidden;background:var(--soft);position:relative}
+.oth img{width:100%;height:100%;object-fit:cover;display:block}
+.oth .tick{position:absolute;top:4px;inset-inline-end:4px;width:19px;height:19px;
+ border-radius:50%;background:#fff;border:1px solid var(--line);font-size:11px;
+ display:flex;align-items:center;justify-content:center}
+.orow.on .oth .tick{background:var(--red);color:#fff;border-color:#fff}
+.oth .dt{position:absolute;bottom:0;inset-inline:0;background:rgba(28,39,51,.62);
+ color:#fff;font-size:9.5px;font-weight:400;padding:1px 0;text-align:center}
+.obd{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+.oti{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;
+ font-size:13.5px;background:var(--card)}
+.osl{display:flex;gap:5px}
+.osl select{flex:1 1 0;min-width:0;border:1px solid var(--line);border-radius:8px;
+ padding:5px 6px;font-size:12px;background:var(--card)}
+.oac{display:flex;align-items:center;gap:5px}
+.oac i{font-style:normal;font-size:11px;white-space:nowrap;overflow:hidden;
+ text-overflow:ellipsis;flex:1 1 auto;min-width:0}
+.oac .mis{color:var(--red)}
+.oac .rdy{color:var(--green);font-weight:700}
+.oac button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);
+ border-radius:8px;padding:4px 8px;font-size:11.5px}
+.oac .ok{font-weight:700;min-width:36px;font-size:13px}
+.oac .ok.hot{background:var(--green);border-color:var(--green);color:#fff}
+.pdall{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:54;
+ margin:9px 0 2px}
+.pdall button{width:100%;border:1px solid var(--green);background:var(--green);color:#fff;
+ border-radius:11px;padding:10px;font-size:14px;font-weight:700;
+ box-shadow:0 4px 14px rgba(30,122,74,.28)}
+
 /* ───── days tab ───── */
 .day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-bottom:8px}
 .day.urg{border-color:#e9b7b0;background:var(--redbg)}
@@ -321,13 +364,16 @@ const PRONODE= DB+'/board/barak/pros';
 const SEEDV  = DB+'/board/barak/seedV';
 const LOCNODE= DB+'/board/locs';
 const FDATA  = DB+'/board/files', FTHUMB=DB+'/board/thumbs', FMETA=DB+'/board/filemeta';
+/* תיוק של תמונה שאינה שייכת לסעיף מסוים: קטגוריה, מיקום וכותרת.
+   רשומה אחת לכל תמונה, ולכן אין כפילות ואין קבוצות מקבילות. */
+const PMNODE = DB+'/board/barak/picmeta';
 /* הרשימה החיה של רועי. ממשיכים לקרוא ממנה בכל טעינה — מיזוג לפי k,
    ולכן אפשר להריץ אותו שוב ושוב, ופריט שרועי הוסיף אחרי הטעינה הקודמת
    נכנס בטעינה הבאה ולא נמחק אף פעם. */
 const BTASK='ong-barak';
 const BNODE=DB+'/board/tasks/'+BTASK;
 
-const SEED={"seedV":3,"built":"2026-12-15","cats":[{"id":"a","name":"איטום ונזילות","icon":"💧","note":"סעיף בחוזה: ״איטום — מסביב לבית, חדרים רטובים, מרפסת שמש״."},{"id":"b","name":"שליכט חיצוני","icon":"🧱","note":"סעיף בחוזה: ״שליכט צבעוני חיצוני — רשתות, דבק, פיגומים״. הפיגומים בתוך המחיר — לגרור אותם פעמיים זה לשלם פעמיים בזמן."},{"id":"c","name":"צבע ושפכטל","icon":"🎨","note":"סעיף בחוזה: ״צבע פנים כולל שפכטל״. שפכטל צריך לייבש לפני צבע — שני ימים נפרדים."},{"id":"d","name":"המקלחות","icon":"🚿","note":"סעיף בחוזה: ״חיפוי וריצוף מקלחות כולל כניסה״."},{"id":"e","name":"גמר כללי","icon":"🔩","note":"מסגרות, משקופים, בליטות ופירוקים — עבודות קטנות של אותה יד."},{"id":"f","name":"מטבח","icon":"🍳","note":"חיפוי פישבון, כיור וכיריים."},{"id":"g","name":"חשמל — קרלוס","icon":"⚡","note":"כל החשמל — ההצעה המקורית ועוד תוספת שסוכמה בנפרד. קרלוס."},{"id":"h","name":"אינסטלציה","icon":"🚰","note":"סעיף בחוזה: ״אינסטלציה — לפי מפרט״."},{"id":"i","name":"אלומיניום — מחמוד","icon":"🪟","note":"תוספת מחוץ להצעה המקורית. הרשתות בתוך המפרט — ״רשתות שקופות״."},{"id":"z","name":"לא ברק — ספקים","icon":"🚫","note":"לא בחוזה של ברק, והוא לא שולט בזמנים שלהם. אי אפשר לשבץ אותם ליום של ברק."}],"days":[{"id":"d1","name":"יום האיטום","urgent":true,"why":"זה לא גמר, זו תקלה פעילה. כל גשם נוסף מגדיל את הנזק ואת העלות.","blockers":[{"t":"חלון מזג אוויר יבש","w":"—"},{"t":"אין תיעוד שברק בכלל עודכן על הנזילות","w":"יעל/רועי"}]},{"id":"d2","name":"יום השליכט החיצוני","urgent":false,"why":"זה היום שדורש פיגומים, והפיגומים בתוך המחיר. לגרור אותם פעמיים זה לשלם פעמיים בזמן.","blockers":[{"t":"אישור הגוון והטקסטורה — NWC 033 / T-120 מול ה-0201 שנאמר ב-26.8","w":"ברק"},{"t":"גשם","w":"—"}]},{"id":"d3","name":"יום השפכטל ותיקוני הטיח","urgent":false,"why":"אותו כלי, אותו חומר, וכל הבית.","blockers":[{"t":"Q5 — אין הכנה לדלת פנימית לממ״ד","w":"ברק"}]},{"id":"d4","name":"יום הצבע","urgent":false,"why":"לא אותו יום כמו השפכטל — שפכטל צריך לייבש לפני צבע. חייב יום הפרדה אחד לפחות מיום 3. זה הדבר היחיד בתוכנית שאי אפשר לדחוס.","blockers":[{"t":"הגוונים מספר הבית + דגימת צבע במקום, כפי שכתוב על גיליון הגוונים עצמו","w":"יעל"}]},{"id":"d5","name":"יום המקלחות","urgent":false,"why":"אותו אזור, אותה קרמיקה, ואותו אינסטלטור ברגע שהוא כבר שם.","blockers":[{"t":"Q8 — שני מאריכי האינטרפוץ הוזמנו ולא הגיעו. לוודא שהם בבית לפני שקובעים את היום","w":"גל, א.א קרמיקה"}]},{"id":"d6","name":"יום הגמר הקטן","urgent":false,"why":"כולן עבודות קטנות של אותה יד — חיתוך, ליטוש, הדבקה, פירוק. אין טעם לפזר אותן על חמישה ביקורים.","blockers":[{"t":"תריס המזגן (E1) — הסעיף היחיד כאן בלי מקור מחיר","w":"ברק"}]},{"id":"d7","name":"יום חיפוי המטבח","urgent":false,"why":"עבודת קרמיקה אחת, אזור אחד.","blockers":[{"t":"להזמין השלמת קרמיקה מגל — זמן האספקה לא תלוי בכלום, אז להזמין עכשיו ולא ביום ההתקנה","w":"גל, א.א קרמיקה"}]},{"id":"d9","name":"יום החשמל","urgent":false,"why":"זה קרלוס, וכל ביקור שלו שעולה לנקודה אחת הוא ביקור מבוזבז.","blockers":[{"t":"Q17 — 220V או 12V בגינה המערבית","w":"ברק"},{"t":"24 גופי תאורה חסרים ומעלי אקספרס לא הוזמן כלום — אפשר להתקין רק מה שקיים","w":"יעל"},{"t":"Q28 — אין מנדף ואין שאיבה (״חוסם גמר״)","w":"רעות + נופר"},{"t":"עיבוי השיש ל-16 מ״מ — מה שהותקן הוא 12 מ״מ","w":"השיש"},{"t":"Q27 — אין שקע לעבודה על משטח האי","w":"ברק + רעות"}]},{"id":"d10","name":"יום האינסטלציה","urgent":false,"why":"אחרי יום החשמל — מחמם המים תלוי בשקע מ-G5.","blockers":[]},{"id":"d11","name":"יום האלומיניום","urgent":false,"why":"מחמוד. ביקור אחד שסוגר את כל הפתחים.","blockers":[{"t":"רשת חלון המדרגות — היחיד בתוכנית בלי רשת, ״יש לאפשר פתיחת כנף מלאה״. לסגור איך מתקינים בלי לחסום","w":"מחמוד"}]},{"id":"d0","name":"ללא יום","urgent":false,"why":"פריטים שלא שובצו ליום, או שאינם של ברק.","blockers":[]}],"items":[{"id":"A1","cat":"a","day":"d1","title":"נזילות בכל שטח הפרגולה","kind":"warranty","hours":6,"who":"ברק","pro":"ברק","src":"צ׳אט 30.11.2026, 22:53","desc":"מים בתוך הפרגולה. המקור לפי רועי (1.12, 7:49) הוא הגג ולא סגירת החורף.","notes":"","loc":"פרגולה","done":false,"origin":"artifact"},{"id":"A2","cat":"a","day":"d1","title":"שלולית בחדר השינה","kind":"warranty","hours":3,"who":"ברק","pro":"ברק","src":"צ׳אט 1.12.2026, 7:49","desc":"איתור המקור ואיטום.","notes":"","loc":"קומה עליונה - חדר הורים","done":false,"origin":"artifact"},{"id":"A3","cat":"a","day":"d1","title":"טפטוף בחדר הארונות","kind":"warranty","hours":2,"who":"ברק","pro":"ברק","src":"צ׳אט 1.12.2026, 12:28","desc":"⚠️ לא אומת. רועי: ״יש מצב ש…״, ובהמשך ״לא יודע בוודאות שזה מנזילה… אולי מהחלון״.","notes":"","loc":"חדר ארונות","done":false,"origin":"artifact"},{"id":"A4","cat":"a","day":"d1","title":"איטומים ביסודות","kind":"contract","hours":4,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"ליד המדרגות · מתחת לחלון הילדים · קיר הממ״ד.","notes":"","loc":"היקף הבית","done":false,"origin":"artifact","linkK":["bb5"]},{"id":"A5","cat":"a","day":"d1","title":"בלטה משוחררת בקצה הפרגולה","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10 · ספר הבית","desc":"","notes":"","loc":"פרגולה","done":false,"origin":"artifact","linkK":["bb10"]},{"id":"E11","cat":"a","day":"d1","title":"כתם בטון ביציאה לפרגולה","kind":"warranty","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"פרגולה","done":false,"origin":"artifact","linkK":["bb7"]},{"id":"B1","cat":"b","day":"d2","title":"שליכט — המרפסת העליונה","kind":"contract","hours":3,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10, §השלמות שליכט","desc":"","notes":"","loc":"קומה עליונה - מרפסת","done":false,"origin":"artifact","linkK":["bb8"]},{"id":"B2","cat":"b","day":"d2","title":"שליכט — מעל הכניסה","kind":"contract","hours":2,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - כניסה","done":false,"origin":"artifact"},{"id":"B3","cat":"b","day":"d2","title":"שליכט — היסודות","kind":"contract","hours":4,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"היקף הבית.","notes":"","loc":"היקף הבית","done":false,"origin":"artifact"},{"id":"B4","cat":"b","day":"d2","title":"שליכט — בסיס חלון המקלחת הכללית","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"origin":"artifact"},{"id":"B5","cat":"b","day":"d2","title":"שליכט — ההכנה לתריס בחלון המדרגות, מבחוץ","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"מדרגות","done":false,"origin":"artifact"},{"id":"B6","cat":"b","day":"d2","title":"שליכט — משקוף דלת הכניסה","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - כניסה","done":false,"origin":"artifact","linkK":["bb9"]},{"id":"B7","cat":"b","day":"d2","title":"שליכט — הרצועה הנמוכה מעל הבטון ליד הכניסה, לכיוון השיחים","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - כניסה","done":false,"origin":"artifact"},{"id":"B8","cat":"b","day":"d2","title":"שליכט — בסיס הדלת האחורית מבחוץ, מאחורי הפתיחה","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"צד צפוני (גינה אחורית)","done":false,"origin":"artifact"},{"id":"C1","cat":"c","day":"d3","title":"תיקון שפכטל — רום המדרגה הראשונה","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"מדרגות","done":false,"origin":"artifact","linkK":["bb20"]},{"id":"C2","cat":"c","day":"d3","title":"תיקון שפכטל — מעל משקוף המקלחת הכללית","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"origin":"artifact"},{"id":"C3","cat":"c","day":"d3","title":"תיקון שפכטל — גריל המזגן בסלון","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - סלון","done":false,"origin":"artifact"},{"id":"C4","cat":"c","day":"d3","title":"תיקון שפכטל — מתחת למדרגות","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה מתחת למדרגות","done":false,"origin":"artifact"},{"id":"C5","cat":"c","day":"d3","title":"תיקון שפכטל — חיבור הקורות לקיר בחדר ההורים","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר הורים","done":false,"origin":"artifact"},{"id":"C9","cat":"c","day":"d3","title":"הקיר שנפתח ליד המקרר","kind":"contract","hours":3,"who":"ברק","pro":"ברק","src":"צ׳אט 17.11.2026","desc":"נשבר ב-17.11 לצורך תשתית — סגירה, שפכטל וצבע.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"origin":"artifact"},{"id":"C6","cat":"c","day":"d4","title":"פס הקיר מאחורי דלת הממ״ד — לא נצבע כלל","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"origin":"artifact","linkK":["bb15"]},{"id":"C7","cat":"c","day":"d4","title":"צביעת הקורות בקומה העליונה","kind":"contract","hours":4,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - פינת משפחה","done":false,"origin":"artifact","linkK":["bb19"]},{"id":"C8","cat":"c","day":"d4","title":"המקלחת הכללית — אין שם צבע בכלל","kind":"contract","hours":3,"who":"ברק","pro":"ברק","src":"צ׳אט 1.12.2026, 15:19","desc":"רועי: ״גם זה לא אזור שיש לנו בו כבר צבע״.","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"origin":"artifact"},{"id":"C11","cat":"c","day":"d3","title":"חור פתוח בין המשקוף לפאנל — פינה שמאלית תחתונה של פתח הממ״ד","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"יעל, 4.12.2026 (צילום)","desc":"פער שלא מולא ולא נסגר בין קצה המשקוף התחתון לפאנל. ❓ לברר של מי הגמר סביב פתח הממ״ד — ברק או לב (ספק דלתות וחלונות הממ״ד).","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"origin":"artifact"},{"id":"C12","cat":"c","day":"d4","title":"משקוף פתח הממ״ד — כתמים ושפשופים לכל אורך הצד השמאלי","kind":"contract","hours":2.5,"who":"ברק","pro":"ברק","src":"יעל, 4.12.2026 (צילום)","desc":"כתמים אפורים/שחורים ושפשופים לאורך כל הצד השמאלי, וגמר גס בחלק התחתון. דורש שפכטל, שיוף וצבע לכל אורך המשקוף. 📌 קשור ל-C6 (פס הקיר מאחורי דלת הממ״ד שלא נצבע) — אותו אזור, אותו ביקור.","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"origin":"artifact","linkK":["b-mamad"]},{"id":"C13","cat":"c","day":"d4","title":"קורת העץ הגולמית החשופה מעל פתח הממ״ד","kind":"unknown","hours":1,"who":"ברק","pro":"ברק","src":"יעל, 4.12.2026 (צילום)","desc":"קורת עץ לא צבועה מעל המשקוף הלבן. ❓ לשאול אם היא אמורה להישאר חשופה (כמו הקורות בקומה העליונה) או להיצבע — זו החלטה של נופר, לא תקלה.","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"origin":"artifact"},{"id":"E13","cat":"e","day":"d6","title":"סף פתח הממ״ד — רצועת מלט גסה חשופה","kind":"unknown","hours":2,"who":"❓ ברק / יעקב (פרקט)","pro":"ברק","src":"יעל, 4.12.2026 (צילום)","desc":"רצועת מלט/טיח גסה לרוחב כל הסף, עם חורים ושאריות. אין פרקט ואין פרופיל מעבר. ❓ לברר אם הסף הוא של ברק (״מפתן כניסה לממ״ד״ בצ׳ק ליסט — E3) או של יעקב הפרקט, שהשאיר ממילא פרופילי מעבר בשאר הבית.","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"origin":"artifact"},{"id":"D1","cat":"d","day":"d5","title":"ללכלוכים וטפטופים על הקרמיקה בכל המקלחות","kind":"warranty","hours":3,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"רצפה וקירות.","notes":"","loc":"","done":false,"origin":"artifact","linkK":["bb6"]},{"id":"D2","cat":"d","day":"d3","title":"פתח פתוח בתקרת הגבס במקלחת ההורים — לסגור","kind":"contract","hours":2,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"origin":"artifact","linkK":["bb0"]},{"id":"D3","cat":"d","day":"d5","title":"קופסת ביקורת בלי מכסה ליד האסלה במקלחת ההורים","kind":"contract","hours":0.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"origin":"artifact"},{"id":"D4","cat":"d","day":"d5","title":"מלבן הניקוז במקלחת ההורים — הריצוף לא נכון","kind":"warranty","hours":3,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"origin":"artifact","linkK":["b-drain1"]},{"id":"D5","cat":"d","day":"d5","title":"אין ריצוף בניקוז מקלחת האורחים","kind":"contract","hours":2,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה אורחים","done":false,"origin":"artifact","linkK":["b-drain3"]},{"id":"D6","cat":"d","day":"d5","title":"אסלה רופפת במקלחת הכללית","kind":"warranty","hours":1,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"origin":"artifact"},{"id":"D7","cat":"d","day":"d5","title":"רעש בסגירת הדוש בהורים · צינור ארוך בדוש","kind":"warranty","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"origin":"artifact","linkK":["b-hammer"]},{"id":"D8","cat":"d","day":"d5","title":"אינטרפוץ מקלחת האורחים","kind":"contract","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10 · Q8","desc":"🚧 חוסם: שני מאריכי האינטרפוץ הוזמנו מגל ועדיין לא הגיעו.","notes":"","loc":"קומה תחתונה - חדר רחצה אורחים","done":false,"origin":"artifact"},{"id":"E1","cat":"e","day":"d6","title":"תריס המזגן","kind":"unknown","hours":3,"who":"ברק","pro":"ברק","src":"צ׳אט 23.11.2026, 15:56","desc":"יעל: ״ברק צריך לעשות״. לא מצאתי לו סעיף — לא בהצעה המקורית ולא ב-14 שורות התוספות. בצילום נראה הפתח הפתוח מעל קיר הבריקים.","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"E2","cat":"e","day":"d3","title":"משקוף בין חדר השינה לחדר הארונות","kind":"contract","hours":2,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר הורים","done":false,"origin":"artifact","linkK":["bb13"]},{"id":"E3","cat":"e","day":"d3","title":"מפתן הכניסה לממ״ד + משקוף הממ״ד","kind":"contract","hours":3,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10 · Q5","desc":"בצ׳ק ליסט: ״לחדש איכשהו?״. 🚧 חוסם: Q5 — אין הכנה לדלת פנימית לממ״ד.","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"origin":"artifact","linkK":["bb14"]},{"id":"E4","cat":"e","day":"d3","title":"לפרק את ארון החשמל הישן","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"origin":"artifact","linkK":["bb1"]},{"id":"E5","cat":"e","day":"d6","title":"מוט ברזל מכופף יוצא מהרצפה באי","kind":"warranty","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"origin":"artifact","linkK":["bb18"]},{"id":"E6","cat":"e","day":"d6","title":"מוט מזדקר מהיסודות, מאחורי החלון הישן מתחת לחלון המדרגות","kind":"warranty","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"היקף הבית","done":false,"origin":"artifact","linkK":["bb11"]},{"id":"E7","cat":"e","day":"d6","title":"משהו מזדקר לכיוון החניה","kind":"unknown","hours":0.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"בצ׳ק ליסט בסימן שאלה: ״לפרוז׳קטור / מצלמה?״","notes":"","loc":"חנייה","done":false,"origin":"artifact","linkK":["bb12"]},{"id":"E8","cat":"e","day":"d6","title":"בליטת מדה בין המקרר לאי","kind":"warranty","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"origin":"artifact","linkK":["bb17"]},{"id":"E9","cat":"e","day":"d6","title":"הדבקת האמבטיה למקום","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"origin":"artifact","linkK":["bb2"]},{"id":"E10","cat":"e","day":"d6","title":"פס השיש בויטרינה — לנקות, ואולי לחפות","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - סלון","done":false,"origin":"artifact","linkK":["bb16"]},{"id":"E12","cat":"e","day":"d6","title":"צ׳יפ שבור בקרמיקה ליד הדלת האחורית במטבח","kind":"warranty","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"origin":"artifact"},{"id":"F1","cat":"f","day":"d7","title":"השלמת חיפוי הפישבון במטבח","kind":"contract","hours":6,"who":"ברק","pro":"ברק","src":"צ׳אט 15.11.2026","desc":"הוכרע 15.11: לעצור משמאל למתגים, להמשיך לקיר שליד בגובה 50 ס״מ, ולסגור מלמעלה בפס אלומיניום לבן. ספייסרים 2 מ״מ. אחרי החיפוי — להחליט רובה לבנה או אפורה (נופר, 17.11; ורועי אמר 19.11 ״לבנה, עדין יותר״).","notes":"","loc":"קומה תחתונה - מטבח","done":false,"origin":"artifact"},{"id":"F2","cat":"f","day":"d7","title":"החומר לפישבון — לספור, למדוד ולהזמין","kind":"extra","hours":0,"who":"גל, א.א קרמיקה","pro":"גל, א.א קרמיקה","src":"מקור-אמת §1ג","desc":"זמן האספקה לא תלוי בשום דבר אחר. להזמין עכשיו, לא ביום ההתקנה.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"origin":"artifact"},{"id":"F4","cat":"f","day":"d9","title":"התקנת הכיור והכיריים","kind":"contract","hours":4,"who":"ברק + קרלוס","pro":"ברק","src":"צ׳אט 16.11.2026","desc":"🔴 לפני כן: לוודא עיבוי שיש ל-≥16 מ״מ (הותקן 12 מ״מ) · שקע תלת-פאזי · Q28 מנדף.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"origin":"artifact"},{"id":"F3","cat":"f","day":"d0","title":"חיפוי קיר הטלוויזיה — בריקים","kind":"extra","hours":0,"who":"המתקין של הבריקים","pro":"","src":"צ׳אט 18–19.11.2026","desc":"✅ בוצע 19.11.2026. רועי, 18.11: ״המתקין של הבריקים מגיע ב-7:00״; 19.11: ״80% מהקיר מוכן״, ואז ״בנה קונסטרוקציה מעץ כדי לשים את האבנים שלמעלה״. בצילום של 23.11 הקיר גמור והקמין עליו. ⚠️ Q30/Q31 במקור-אמת עדיין פתוחות — אבל הן שאלת תמחור, לא שאלת ביצוע.","notes":"","loc":"","done":true,"origin":"artifact"},{"id":"G1","cat":"g","day":"d9","title":"גופי תאורה שלא דולקים, בעיקר ליד הדלת","kind":"contract","hours":2,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"🔴 מסומן דחוף.","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"G2","cat":"g","day":"d9","title":"שקע תלת-פאזי לכיריים","kind":"contract","hours":3,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"🔴 דחוף. נדרש גם חור בדופן המטבח.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"origin":"artifact"},{"id":"G3","cat":"g","day":"d9","title":"כבל חשמל יוצא מהעמוד בארון הכניסה — חי או מת?","kind":"contract","hours":1.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"הארון נסגר עם הכול בפנים.","notes":"","loc":"קומה תחתונה - כניסה","done":false,"origin":"artifact"},{"id":"G4","cat":"g","day":"d9","title":"שקע + USB לאי · שקעים ומתג בפינת הקפה · שקע למנגל","kind":"contract","hours":4,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס · Q27","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"origin":"artifact"},{"id":"G5","cat":"g","day":"d9","title":"שקע חשמל ותקשורת למחמם המים","kind":"contract","hours":1.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"G6","cat":"g","day":"d9","title":"חשמל בפרגולה בצד העמודים · מתגי התנורים","kind":"contract","hours":3,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"להחליף את מתגי התנורים בפרגולה · המתגים בחוץ הפוכים שמאל-ימין.","notes":"","loc":"פרגולה","done":false,"origin":"artifact"},{"id":"G7","cat":"g","day":"d9","title":"חשמל לשער הכניסה","kind":"contract","hours":2,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"צד דרומי (גינה קדמית)","done":false,"origin":"artifact"},{"id":"G8","cat":"g","day":"d9","title":"מתג תריס חשמלי הפוך למעלה-למטה","kind":"warranty","hours":0.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"G9","cat":"g","day":"d9","title":"מקלחת הורים — מתג אחד לכל הנורות במקום שניים","kind":"warranty","hours":1.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"origin":"artifact"},{"id":"G10","cat":"g","day":"d9","title":"שקעי טלוויזיה ותקשורת נמוכים מדי בחדר האורחים","kind":"warranty","hours":2,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"קומה תחתונה - חדר אורחים","done":false,"origin":"artifact","linkK":["h06"]},{"id":"G11","cat":"g","day":"d9","title":"שקע חוץ רופף בחזית המזרחית ליד הפינג-פונג","kind":"warranty","hours":0.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"G12","cat":"g","day":"d9","title":"חשמל בפינה הפריזאית — לבדיקה","kind":"contract","hours":1,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"G13","cat":"g","day":"d9","title":"חיתוך חשמל בחדר הארונות לכיוון המקלחת, לחימום רצפתי","kind":"unknown","hours":1.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"צ׳ק ליסט 11.10","desc":"החימום הרצפתי אינו ספק של ברק.","notes":"","loc":"חדר ארונות","done":false,"origin":"artifact"},{"id":"H1","cat":"h","day":"d10","title":"ברז ¾ מאחורי המקרר","kind":"contract","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"origin":"artifact"},{"id":"H2","cat":"h","day":"d10","title":"ברז ¾ לתמי 4 למעלה","kind":"contract","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"H3","cat":"h","day":"d10","title":"ברז גינה למרפסת","kind":"contract","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"H4","cat":"h","day":"d10","title":"בכל הברזים לוודא חם בשמאל וקר בימין","kind":"warranty","hours":2,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"H5","cat":"h","day":"d10","title":"ברז פריסטנדינג רופף","kind":"warranty","hours":1,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"H6","cat":"h","day":"d10","title":"לחץ מים גבוה מדי בברז חדר האורחים","kind":"warranty","hours":1,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר אורחים","done":false,"origin":"artifact","linkK":["b-press"]},{"id":"I1","cat":"i","day":"d11","title":"רשתות בכל החלונות","kind":"contract","hours":6,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"ספר הבית 24.11","desc":"כולל הממ״ד והמדרגות. ✅ נבדק 24.11: מעולם לא היתה רשת באף חלון — זה סעיף אספקה שלא בוצע, לא נזק ולא אובדן.","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"I2","cat":"i","day":"d11","title":"חלון המקלחת הכללית עקום ונפתח לא חלק","kind":"warranty","hours":2,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"origin":"artifact"},{"id":"I3","cat":"i","day":"d11","title":"ידית לדלת הכניסה","kind":"contract","hours":1,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - כניסה","done":false,"origin":"artifact"},{"id":"I4","cat":"i","day":"d11","title":"רשת הויטרינה — אצבעות נתקעות במסגרת · מחזיר רשת","kind":"warranty","hours":2,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - סלון","done":false,"origin":"artifact"},{"id":"I5","cat":"i","day":"d11","title":"תופסנים לדלת המרפסת ולדלת המטבח","kind":"contract","hours":1.5,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"I6","cat":"i","day":"d11","title":"פרפריות בכל הדלתות","kind":"contract","hours":2,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"Z1","cat":"z","day":"d0","title":"טרלידור — מעקה המרפסת","kind":"unknown","hours":0,"who":"טרלידור","pro":"טרלידור","src":"מקור-אמת","desc":"התקנה 3.1.2027. 🔴 חוסם טופס 4.","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"Z2","cat":"z","day":"d0","title":"דניאל / מסגריית אלון — מעקה המדרגות","kind":"unknown","hours":0,"who":"דניאל, מסגריית אלון","pro":"דניאל, מסגריית אלון","src":"צ׳אט 2.12.2026","desc":"✅ הותקן 2.12.2026. יעל שאלה אותו גם על החלון במטבח ועל המדף הקטן מתחת למנורה בקצה המדרגות — יש לו הצעת מחיר, והיא לא בדף הזה.","notes":"","loc":"מדרגות","done":true,"origin":"artifact"},{"id":"Z3","cat":"z","day":"d0","title":"פורמג׳ו — ביקור יחיד אחרי הפרקט","kind":"unknown","hours":0,"who":"פורמג׳ו","pro":"פורמג׳ו","src":"מקור-אמת §1ג","desc":"צוקל, צדדים ושאר החזיתות · וגם צבע החזיתות. ⏳ תלוי בפרקט.","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"Z4","cat":"z","day":"d0","title":"יעקב — סיום הפרקט","kind":"unknown","hours":0,"who":"יעקב (מטעם גל)","pro":"יעקב (מטעם גל)","src":"צ׳אט 29–30.11.2026","desc":"היה 29.11 — הבן והעובד הוותיק. 🔴 ב-30.11 יעל: ״שוב אין לנו רצפה על חצי מטבח״ — נזילה מהמקרר שחובר לא טוב. פלוס: פנלים חסרים, פרקט למטבח, רווח ליציאה לויטרינה.","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"Z5","cat":"z","day":"d0","title":"גל, א.א קרמיקה — השלמת קרמיקה + 2 מאריכי אינטרפוץ","kind":"unknown","hours":0,"who":"גל, א.א קרמיקה","pro":"גל, א.א קרמיקה","src":"Q8","desc":"🔴 חוסם את יום המקלחות ואת יום חיפוי המטבח.","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"Z6","cat":"z","day":"d0","title":"השיש — עיבוי ל-16 מ״מ לכיריים","kind":"unknown","hours":0,"who":"ספק השיש","pro":"ספק השיש","src":"ספר הבית §בטיחות 3","desc":"🔴 נמדד 26.10, הותקן 12.11 בעובי 12 מ״מ. הכיריים דורשות ≥16. אם העיבוי לא נעשה במעבדה — אי אפשר להשלים באתר.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"origin":"artifact"},{"id":"Z7","cat":"z","day":"d0","title":"רפאל — ארונות הרחצה והמראות","kind":"unknown","hours":0,"who":"רפאל (נגר, ברקן)","pro":"רפאל (נגר, ברקן)","src":"Q10 · Q11","desc":"🔴 Q10 — הגוון הכחול לארון הילדים לא נסגר · Q11 — גוון הקוריאן ופרופיל המקלחון.","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"Z8","cat":"z","day":"d0","title":"גולן סנאדו — ארון מתחת למדרגות + ארון החשמל","kind":"unknown","hours":0,"who":"גולן סנאדו","pro":"גולן סנאדו","src":"Q18","desc":"🔴 הגוון לא הוכרע.","notes":"","loc":"קומה תחתונה מתחת למדרגות","done":false,"origin":"artifact"},{"id":"Z9","cat":"z","day":"d0","title":"אבישב — הבקר למזגן במטבח","kind":"unknown","hours":0,"who":"אבישב (דרך ברק/פוקס)","pro":"אבישב (דרך ברק/פוקס)","src":"צ׳ק ליסט 11.10","desc":"תריס המזגן עצמו הוא של ברק — ראה E1.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"origin":"artifact","linkK":["bb3"]},{"id":"Z10","cat":"z","day":"d0","title":"הקמין — הארובה","kind":"unknown","hours":0,"who":"מוקד חום / דורון","pro":"מוקד חום / דורון","src":"ספר הבית","desc":"✅ הקמין הותקן 23.11.2026. 🔴 פתוח: יעל ביקשה ארובה שחורה ולא כסופה — לא בוצע/לא אומת.","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"Z11","cat":"z","day":"d0","title":"הגנן / עיזאת — מערכת השקיה ומחשב השקיה","kind":"unknown","hours":0,"who":"עיזאת","pro":"גנן עיזאת","src":"ספר הבית","desc":"לחצר ולמרפסת העליונה. 🔴 אין שום תיעוד של ביצוע.","notes":"","loc":"","done":false,"origin":"artifact"},{"id":"Z12","cat":"z","day":"d0","title":"פינוי מהשטח","kind":"unknown","hours":0,"who":"❓","pro":"","src":"צ׳ק ליסט 11.10","desc":"אמבטיה זרוקה ברחוב · שער ישן · בנג׳ט בחזית · מסגרת מתכת. ❓ לשאול את ברק אם זה בתוך ״הריסה כולל פינוי למכולות״.","notes":"","loc":"","done":false,"origin":"artifact"}],"pros":["ברק","חשמלאי קרלוס","חשמלאי עומרי","גנן עיזאת","מחמוד — אלומיניום","טרלידור","דניאל, מסגריית אלון","פורמג׳ו","יעקב (מטעם גל)","גל, א.א קרמיקה","ספק השיש","רפאל (נגר, ברקן)","גולן סנאדו","אבישב (דרך ברק/פוקס)","מוקד חום / דורון"]};
+const SEED={"seedV":3,"built":"2026-12-15","cats":[{"id":"a","name":"איטום ונזילות","icon":"💧","note":"סעיף בחוזה: ״איטום — מסביב לבית, חדרים רטובים, מרפסת שמש״."},{"id":"b","name":"שליכט חיצוני","icon":"🧱","note":"סעיף בחוזה: ״שליכט צבעוני חיצוני — רשתות, דבק, פיגומים״. הפיגומים בתוך המחיר — לגרור אותם פעמיים זה לשלם פעמיים בזמן."},{"id":"c","name":"צבע ושפכטל","icon":"🎨","note":"סעיף בחוזה: ״צבע פנים כולל שפכטל״. שפכטל צריך לייבש לפני צבע — שני ימים נפרדים."},{"id":"d","name":"המקלחות","icon":"🚿","note":"סעיף בחוזה: ״חיפוי וריצוף מקלחות כולל כניסה״."},{"id":"e","name":"גמר כללי","icon":"🔩","note":"מסגרות, משקופים, בליטות ופירוקים — עבודות קטנות של אותה יד."},{"id":"f","name":"מטבח","icon":"🍳","note":"חיפוי פישבון, כיור וכיריים."},{"id":"g","name":"חשמל — קרלוס","icon":"⚡","note":"כל החשמל — ההצעה המקורית ועוד תוספת שסוכמה בנפרד. קרלוס."},{"id":"h","name":"אינסטלציה","icon":"🚰","note":"סעיף בחוזה: ״אינסטלציה — לפי מפרט״."},{"id":"i","name":"אלומיניום — מחמוד","icon":"🪟","note":"תוספת מחוץ להצעה המקורית. הרשתות בתוך המפרט — ״רשתות שקופות״."},{"id":"z","name":"לא ברק — ספקים","icon":"🚫","note":"לא בחוזה של ברק, והוא לא שולט בזמנים שלהם. אי אפשר לשבץ אותם ליום של ברק."}],"days":[{"id":"d1","name":"יום האיטום","urgent":true,"why":"זה לא גמר, זו תקלה פעילה. כל גשם נוסף מגדיל את הנזק ואת העלות.","blockers":[{"t":"חלון מזג אוויר יבש","w":"—"},{"t":"אין תיעוד שברק בכלל עודכן על הנזילות","w":"יעל/רועי"}]},{"id":"d2","name":"יום השליכט החיצוני","urgent":false,"why":"זה היום שדורש פיגומים, והפיגומים בתוך המחיר. לגרור אותם פעמיים זה לשלם פעמיים בזמן.","blockers":[{"t":"אישור הגוון והטקסטורה — NWC 033 / T-120 מול ה-0201 שנאמר ב-26.8","w":"ברק"},{"t":"גשם","w":"—"}]},{"id":"d3","name":"יום השפכטל ותיקוני הטיח","urgent":false,"why":"אותו כלי, אותו חומר, וכל הבית.","blockers":[{"t":"Q5 — אין הכנה לדלת פנימית לממ״ד","w":"ברק"}]},{"id":"d4","name":"יום הצבע","urgent":false,"why":"לא אותו יום כמו השפכטל — שפכטל צריך לייבש לפני צבע. חייב יום הפרדה אחד לפחות מיום 3. זה הדבר היחיד בתוכנית שאי אפשר לדחוס.","blockers":[{"t":"הגוונים מספר הבית + דגימת צבע במקום, כפי שכתוב על גיליון הגוונים עצמו","w":"יעל"}]},{"id":"d5","name":"יום המקלחות","urgent":false,"why":"אותו אזור, אותה קרמיקה, ואותו אינסטלטור ברגע שהוא כבר שם.","blockers":[{"t":"Q8 — שני מאריכי האינטרפוץ הוזמנו ולא הגיעו. לוודא שהם בבית לפני שקובעים את היום","w":"גל, א.א קרמיקה"}]},{"id":"d6","name":"יום הגמר הקטן","urgent":false,"why":"כולן עבודות קטנות של אותה יד — חיתוך, ליטוש, הדבקה, פירוק. אין טעם לפזר אותן על חמישה ביקורים.","blockers":[{"t":"תריס המזגן (E1) — הסעיף היחיד כאן בלי מקור מחיר","w":"ברק"}]},{"id":"d7","name":"יום חיפוי המטבח","urgent":false,"why":"עבודת קרמיקה אחת, אזור אחד.","blockers":[{"t":"להזמין השלמת קרמיקה מגל — זמן האספקה לא תלוי בכלום, אז להזמין עכשיו ולא ביום ההתקנה","w":"גל, א.א קרמיקה"}]},{"id":"d9","name":"יום החשמל","urgent":false,"why":"זה קרלוס, וכל ביקור שלו שעולה לנקודה אחת הוא ביקור מבוזבז.","blockers":[{"t":"Q17 — 220V או 12V בגינה המערבית","w":"ברק"},{"t":"24 גופי תאורה חסרים ומעלי אקספרס לא הוזמן כלום — אפשר להתקין רק מה שקיים","w":"יעל"},{"t":"Q28 — אין מנדף ואין שאיבה (״חוסם גמר״)","w":"רעות + נופר"},{"t":"עיבוי השיש ל-16 מ״מ — מה שהותקן הוא 12 מ״מ","w":"השיש"},{"t":"Q27 — אין שקע לעבודה על משטח האי","w":"ברק + רעות"}]},{"id":"d10","name":"יום האינסטלציה","urgent":false,"why":"אחרי יום החשמל — מחמם המים תלוי בשקע מ-G5.","blockers":[]},{"id":"d11","name":"יום האלומיניום","urgent":false,"why":"מחמוד. ביקור אחד שסוגר את כל הפתחים.","blockers":[{"t":"רשת חלון המדרגות — היחיד בתוכנית בלי רשת, ״יש לאפשר פתיחת כנף מלאה״. לסגור איך מתקינים בלי לחסום","w":"מחמוד"}]},{"id":"d0","name":"ללא יום","urgent":false,"why":"פריטים שלא שובצו ליום, או שאינם של ברק.","blockers":[]}],"items":[{"id":"A1","cat":"a","day":"d1","title":"נזילות בכל שטח הפרגולה","kind":"warranty","hours":6,"who":"ברק","pro":"ברק","src":"צ׳אט 30.11.2026, 22:53","desc":"מים בתוך הפרגולה. המקור לפי רועי (1.12, 7:49) הוא הגג ולא סגירת החורף.","notes":"","loc":"פרגולה","done":false,"pics":[{"seedPath":"barak-files/a1-pergola-leak.jpg","name":"הפרגולה בלילה הגשום — יעל, 30.11 22:53"}],"origin":"artifact"},{"id":"A2","cat":"a","day":"d1","title":"שלולית בחדר השינה","kind":"warranty","hours":3,"who":"ברק","pro":"ברק","src":"צ׳אט 1.12.2026, 7:49","desc":"איתור המקור ואיטום.","notes":"","loc":"קומה עליונה - חדר הורים","done":false,"pics":[],"origin":"artifact"},{"id":"A3","cat":"a","day":"d1","title":"טפטוף בחדר הארונות","kind":"warranty","hours":2,"who":"ברק","pro":"ברק","src":"צ׳אט 1.12.2026, 12:28","desc":"⚠️ לא אומת. רועי: ״יש מצב ש…״, ובהמשך ״לא יודע בוודאות שזה מנזילה… אולי מהחלון״.","notes":"","loc":"חדר ארונות","done":false,"pics":[],"origin":"artifact"},{"id":"A4","cat":"a","day":"d1","title":"איטומים ביסודות","kind":"contract","hours":4,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"ליד המדרגות · מתחת לחלון הילדים · קיר הממ״ד.","notes":"","loc":"היקף הבית","done":false,"pics":[],"origin":"artifact"},{"id":"A5","cat":"a","day":"d1","title":"בלטה משוחררת בקצה הפרגולה","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10 · ספר הבית","desc":"","notes":"","loc":"פרגולה","done":false,"pics":[],"origin":"artifact"},{"id":"E11","cat":"a","day":"d1","title":"כתם בטון ביציאה לפרגולה","kind":"warranty","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"פרגולה","done":false,"pics":[],"origin":"artifact"},{"id":"B1","cat":"b","day":"d2","title":"שליכט — המרפסת העליונה","kind":"contract","hours":3,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10, §השלמות שליכט","desc":"","notes":"","loc":"קומה עליונה - מרפסת","done":false,"pics":[],"origin":"artifact"},{"id":"B2","cat":"b","day":"d2","title":"שליכט — מעל הכניסה","kind":"contract","hours":2,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - כניסה","done":false,"pics":[],"origin":"artifact"},{"id":"B3","cat":"b","day":"d2","title":"שליכט — היסודות","kind":"contract","hours":4,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"היקף הבית.","notes":"","loc":"היקף הבית","done":false,"pics":[],"origin":"artifact"},{"id":"B4","cat":"b","day":"d2","title":"שליכט — בסיס חלון המקלחת הכללית","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"pics":[],"origin":"artifact"},{"id":"B5","cat":"b","day":"d2","title":"שליכט — ההכנה לתריס בחלון המדרגות, מבחוץ","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"מדרגות","done":false,"pics":[],"origin":"artifact"},{"id":"B6","cat":"b","day":"d2","title":"שליכט — משקוף דלת הכניסה","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - כניסה","done":false,"pics":[],"origin":"artifact"},{"id":"B7","cat":"b","day":"d2","title":"שליכט — הרצועה הנמוכה מעל הבטון ליד הכניסה, לכיוון השיחים","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - כניסה","done":false,"pics":[],"origin":"artifact"},{"id":"B8","cat":"b","day":"d2","title":"שליכט — בסיס הדלת האחורית מבחוץ, מאחורי הפתיחה","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"צד צפוני (גינה אחורית)","done":false,"pics":[],"origin":"artifact"},{"id":"C1","cat":"c","day":"d3","title":"תיקון שפכטל — רום המדרגה הראשונה","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"מדרגות","done":false,"pics":[],"origin":"artifact"},{"id":"C2","cat":"c","day":"d3","title":"תיקון שפכטל — מעל משקוף המקלחת הכללית","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"pics":[],"origin":"artifact"},{"id":"C3","cat":"c","day":"d3","title":"תיקון שפכטל — גריל המזגן בסלון","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - סלון","done":false,"pics":[],"origin":"artifact"},{"id":"C4","cat":"c","day":"d3","title":"תיקון שפכטל — מתחת למדרגות","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה מתחת למדרגות","done":false,"pics":[],"origin":"artifact"},{"id":"C5","cat":"c","day":"d3","title":"תיקון שפכטל — חיבור הקורות לקיר בחדר ההורים","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר הורים","done":false,"pics":[],"origin":"artifact"},{"id":"C9","cat":"c","day":"d3","title":"הקיר שנפתח ליד המקרר","kind":"contract","hours":3,"who":"ברק","pro":"ברק","src":"צ׳אט 17.11.2026","desc":"נשבר ב-17.11 לצורך תשתית — סגירה, שפכטל וצבע.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"C6","cat":"c","day":"d4","title":"פס הקיר מאחורי דלת הממ״ד — לא נצבע כלל","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"pics":[],"origin":"artifact"},{"id":"C7","cat":"c","day":"d4","title":"צביעת הקורות בקומה העליונה","kind":"contract","hours":4,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - פינת משפחה","done":false,"pics":[],"origin":"artifact"},{"id":"C8","cat":"c","day":"d4","title":"המקלחת הכללית — אין שם צבע בכלל","kind":"contract","hours":3,"who":"ברק","pro":"ברק","src":"צ׳אט 1.12.2026, 15:19","desc":"רועי: ״גם זה לא אזור שיש לנו בו כבר צבע״.","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"pics":[],"origin":"artifact"},{"id":"C11","cat":"c","day":"d3","title":"חור פתוח בין המשקוף לפאנל — פינה שמאלית תחתונה של פתח הממ״ד","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"יעל, 4.12.2026 (צילום)","desc":"פער שלא מולא ולא נסגר בין קצה המשקוף התחתון לפאנל. ❓ לברר של מי הגמר סביב פתח הממ״ד — ברק או לב (ספק דלתות וחלונות הממ״ד).","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"pics":[{"seedPath":"barak-files/mmd-door-frame.jpg","name":"פתח הממ״ד מכיוון הסלון — יעל, 4.12"}],"origin":"artifact"},{"id":"C12","cat":"c","day":"d4","title":"משקוף פתח הממ״ד — כתמים ושפשופים לכל אורך הצד השמאלי","kind":"contract","hours":2.5,"who":"ברק","pro":"ברק","src":"יעל, 4.12.2026 (צילום)","desc":"כתמים אפורים/שחורים ושפשופים לאורך כל הצד השמאלי, וגמר גס בחלק התחתון. דורש שפכטל, שיוף וצבע לכל אורך המשקוף. 📌 קשור ל-C6 (פס הקיר מאחורי דלת הממ״ד שלא נצבע) — אותו אזור, אותו ביקור.","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"pics":[],"origin":"artifact"},{"id":"C13","cat":"c","day":"d4","title":"קורת העץ הגולמית החשופה מעל פתח הממ״ד","kind":"unknown","hours":1,"who":"ברק","pro":"ברק","src":"יעל, 4.12.2026 (צילום)","desc":"קורת עץ לא צבועה מעל המשקוף הלבן. ❓ לשאול אם היא אמורה להישאר חשופה (כמו הקורות בקומה העליונה) או להיצבע — זו החלטה של נופר, לא תקלה.","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"pics":[],"origin":"artifact"},{"id":"E13","cat":"e","day":"d6","title":"סף פתח הממ״ד — רצועת מלט גסה חשופה","kind":"unknown","hours":2,"who":"❓ ברק / יעקב (פרקט)","pro":"ברק","src":"יעל, 4.12.2026 (צילום)","desc":"רצועת מלט/טיח גסה לרוחב כל הסף, עם חורים ושאריות. אין פרקט ואין פרופיל מעבר. ❓ לברר אם הסף הוא של ברק (״מפתן כניסה לממ״ד״ בצ׳ק ליסט — E3) או של יעקב הפרקט, שהשאיר ממילא פרופילי מעבר בשאר הבית.","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"pics":[],"origin":"artifact"},{"id":"D1","cat":"d","day":"d5","title":"ללכלוכים וטפטופים על הקרמיקה בכל המקלחות","kind":"warranty","hours":3,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"רצפה וקירות.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"D2","cat":"d","day":"d3","title":"פתח פתוח בתקרת הגבס במקלחת ההורים — לסגור","kind":"contract","hours":2,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"pics":[],"origin":"artifact"},{"id":"D3","cat":"d","day":"d5","title":"קופסת ביקורת בלי מכסה ליד האסלה במקלחת ההורים","kind":"contract","hours":0.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"pics":[],"origin":"artifact"},{"id":"D4","cat":"d","day":"d5","title":"מלבן הניקוז במקלחת ההורים — הריצוף לא נכון","kind":"warranty","hours":3,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"pics":[],"origin":"artifact"},{"id":"D5","cat":"d","day":"d5","title":"אין ריצוף בניקוז מקלחת האורחים","kind":"contract","hours":2,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה אורחים","done":false,"pics":[],"origin":"artifact"},{"id":"D6","cat":"d","day":"d5","title":"אסלה רופפת במקלחת הכללית","kind":"warranty","hours":1,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"pics":[],"origin":"artifact"},{"id":"D7","cat":"d","day":"d5","title":"רעש בסגירת הדוש בהורים · צינור ארוך בדוש","kind":"warranty","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"pics":[],"origin":"artifact"},{"id":"D8","cat":"d","day":"d5","title":"אינטרפוץ מקלחת האורחים","kind":"contract","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10 · Q8","desc":"🚧 חוסם: שני מאריכי האינטרפוץ הוזמנו מגל ועדיין לא הגיעו.","notes":"","loc":"קומה תחתונה - חדר רחצה אורחים","done":false,"pics":[],"origin":"artifact"},{"id":"E1","cat":"e","day":"d6","title":"תריס המזגן","kind":"unknown","hours":3,"who":"ברק","pro":"ברק","src":"צ׳אט 23.11.2026, 15:56","desc":"יעל: ״ברק צריך לעשות״. לא מצאתי לו סעיף — לא בהצעה המקורית ולא ב-14 שורות התוספות. בצילום נראה הפתח הפתוח מעל קיר הבריקים.","notes":"","loc":"","done":false,"pics":[{"seedPath":"barak-files/e1-ac-opening.jpg","name":"הפתח מעל קיר הבריקים — רועי, 23.11 15:42"}],"origin":"artifact"},{"id":"E2","cat":"e","day":"d3","title":"משקוף בין חדר השינה לחדר הארונות","kind":"contract","hours":2,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר הורים","done":false,"pics":[],"origin":"artifact"},{"id":"E3","cat":"e","day":"d3","title":"מפתן הכניסה לממ״ד + משקוף הממ״ד","kind":"contract","hours":3,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10 · Q5","desc":"בצ׳ק ליסט: ״לחדש איכשהו?״. 🚧 חוסם: Q5 — אין הכנה לדלת פנימית לממ״ד.","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"pics":[],"origin":"artifact"},{"id":"E4","cat":"e","day":"d3","title":"לפרק את ארון החשמל הישן","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"E5","cat":"e","day":"d6","title":"מוט ברזל מכופף יוצא מהרצפה באי","kind":"warranty","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"E6","cat":"e","day":"d6","title":"מוט מזדקר מהיסודות, מאחורי החלון הישן מתחת לחלון המדרגות","kind":"warranty","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"היקף הבית","done":false,"pics":[],"origin":"artifact"},{"id":"E7","cat":"e","day":"d6","title":"משהו מזדקר לכיוון החניה","kind":"unknown","hours":0.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"בצ׳ק ליסט בסימן שאלה: ״לפרוז׳קטור / מצלמה?״","notes":"","loc":"חנייה","done":false,"pics":[],"origin":"artifact"},{"id":"E8","cat":"e","day":"d6","title":"בליטת מדה בין המקרר לאי","kind":"warranty","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"E9","cat":"e","day":"d6","title":"הדבקת האמבטיה למקום","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"E10","cat":"e","day":"d6","title":"פס השיש בויטרינה — לנקות, ואולי לחפות","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - סלון","done":false,"pics":[],"origin":"artifact"},{"id":"E12","cat":"e","day":"d6","title":"צ׳יפ שבור בקרמיקה ליד הדלת האחורית במטבח","kind":"warranty","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"F1","cat":"f","day":"d7","title":"השלמת חיפוי הפישבון במטבח","kind":"contract","hours":6,"who":"ברק","pro":"ברק","src":"צ׳אט 15.11.2026","desc":"הוכרע 15.11: לעצור משמאל למתגים, להמשיך לקיר שליד בגובה 50 ס״מ, ולסגור מלמעלה בפס אלומיניום לבן. ספייסרים 2 מ״מ. אחרי החיפוי — להחליט רובה לבנה או אפורה (נופר, 17.11; ורועי אמר 19.11 ״לבנה, עדין יותר״).","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[{"seedPath":"barak-files/f1-switches.jpg","name":"החיפוי סביב המתגים — רועי, 15.11 15:22"},{"seedPath":"barak-files/f1-wall.jpg","name":"הקיר שבשאלה ״הריצוף ממשיך?״ — רועי, 15.11 15:23"}],"origin":"artifact"},{"id":"F2","cat":"f","day":"d7","title":"החומר לפישבון — לספור, למדוד ולהזמין","kind":"extra","hours":0,"who":"גל, א.א קרמיקה","pro":"","src":"מקור-אמת §1ג","desc":"זמן האספקה לא תלוי בשום דבר אחר. להזמין עכשיו, לא ביום ההתקנה.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"F4","cat":"f","day":"d9","title":"התקנת הכיור והכיריים","kind":"contract","hours":4,"who":"ברק + קרלוס","pro":"ברק","src":"צ׳אט 16.11.2026","desc":"🔴 לפני כן: לוודא עיבוי שיש ל-≥16 מ״מ (הותקן 12 מ״מ) · שקע תלת-פאזי · Q28 מנדף.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"F3","cat":"f","day":"d0","title":"חיפוי קיר הטלוויזיה — בריקים","kind":"extra","hours":0,"who":"המתקין של הבריקים","pro":"","src":"צ׳אט 18–19.11.2026","desc":"✅ בוצע 19.11.2026. רועי, 18.11: ״המתקין של הבריקים מגיע ב-7:00״; 19.11: ״80% מהקיר מוכן״, ואז ״בנה קונסטרוקציה מעץ כדי לשים את האבנים שלמעלה״. בצילום של 23.11 הקיר גמור והקמין עליו. ⚠️ Q30/Q31 במקור-אמת עדיין פתוחות — אבל הן שאלת תמחור, לא שאלת ביצוע.","notes":"","loc":"","done":true,"pics":[{"seedPath":"barak-files/e1-ac-opening.jpg","name":"הקיר הגמור עם הקמין — 23.11"}],"origin":"artifact"},{"id":"G1","cat":"g","day":"d9","title":"גופי תאורה שלא דולקים, בעיקר ליד הדלת","kind":"contract","hours":2,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"🔴 מסומן דחוף.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"G2","cat":"g","day":"d9","title":"שקע תלת-פאזי לכיריים","kind":"contract","hours":3,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"🔴 דחוף. נדרש גם חור בדופן המטבח.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"G3","cat":"g","day":"d9","title":"כבל חשמל יוצא מהעמוד בארון הכניסה — חי או מת?","kind":"contract","hours":1.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"הארון נסגר עם הכול בפנים.","notes":"","loc":"קומה תחתונה - כניסה","done":false,"pics":[],"origin":"artifact"},{"id":"G4","cat":"g","day":"d9","title":"שקע + USB לאי · שקעים ומתג בפינת הקפה · שקע למנגל","kind":"contract","hours":4,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס · Q27","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"G5","cat":"g","day":"d9","title":"שקע חשמל ותקשורת למחמם המים","kind":"contract","hours":1.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"G6","cat":"g","day":"d9","title":"חשמל בפרגולה בצד העמודים · מתגי התנורים","kind":"contract","hours":3,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"להחליף את מתגי התנורים בפרגולה · המתגים בחוץ הפוכים שמאל-ימין.","notes":"","loc":"פרגולה","done":false,"pics":[],"origin":"artifact"},{"id":"G7","cat":"g","day":"d9","title":"חשמל לשער הכניסה","kind":"contract","hours":2,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"צד דרומי (גינה קדמית)","done":false,"pics":[],"origin":"artifact"},{"id":"G8","cat":"g","day":"d9","title":"מתג תריס חשמלי הפוך למעלה-למטה","kind":"warranty","hours":0.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"G9","cat":"g","day":"d9","title":"מקלחת הורים — מתג אחד לכל הנורות במקום שניים","kind":"warranty","hours":1.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"pics":[],"origin":"artifact"},{"id":"G10","cat":"g","day":"d9","title":"שקעי טלוויזיה ותקשורת נמוכים מדי בחדר האורחים","kind":"warranty","hours":2,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"קומה תחתונה - חדר אורחים","done":false,"pics":[],"origin":"artifact"},{"id":"G11","cat":"g","day":"d9","title":"שקע חוץ רופף בחזית המזרחית ליד הפינג-פונג","kind":"warranty","hours":0.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"G12","cat":"g","day":"d9","title":"חשמל בפינה הפריזאית — לבדיקה","kind":"contract","hours":1,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"G13","cat":"g","day":"d9","title":"חיתוך חשמל בחדר הארונות לכיוון המקלחת, לחימום רצפתי","kind":"unknown","hours":1.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"צ׳ק ליסט 11.10","desc":"החימום הרצפתי אינו ספק של ברק.","notes":"","loc":"חדר ארונות","done":false,"pics":[],"origin":"artifact"},{"id":"H1","cat":"h","day":"d10","title":"ברז ¾ מאחורי המקרר","kind":"contract","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"H2","cat":"h","day":"d10","title":"ברז ¾ לתמי 4 למעלה","kind":"contract","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"H3","cat":"h","day":"d10","title":"ברז גינה למרפסת","kind":"contract","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"H4","cat":"h","day":"d10","title":"בכל הברזים לוודא חם בשמאל וקר בימין","kind":"warranty","hours":2,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"H5","cat":"h","day":"d10","title":"ברז פריסטנדינג רופף","kind":"warranty","hours":1,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"H6","cat":"h","day":"d10","title":"לחץ מים גבוה מדי בברז חדר האורחים","kind":"warranty","hours":1,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר אורחים","done":false,"pics":[],"origin":"artifact"},{"id":"I1","cat":"i","day":"d11","title":"רשתות בכל החלונות","kind":"contract","hours":6,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"ספר הבית 24.11","desc":"כולל הממ״ד והמדרגות. ✅ נבדק 24.11: מעולם לא היתה רשת באף חלון — זה סעיף אספקה שלא בוצע, לא נזק ולא אובדן.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"I2","cat":"i","day":"d11","title":"חלון המקלחת הכללית עקום ונפתח לא חלק","kind":"warranty","hours":2,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"pics":[],"origin":"artifact"},{"id":"I3","cat":"i","day":"d11","title":"ידית לדלת הכניסה","kind":"contract","hours":1,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - כניסה","done":false,"pics":[],"origin":"artifact"},{"id":"I4","cat":"i","day":"d11","title":"רשת הויטרינה — אצבעות נתקעות במסגרת · מחזיר רשת","kind":"warranty","hours":2,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - סלון","done":false,"pics":[],"origin":"artifact"},{"id":"I5","cat":"i","day":"d11","title":"תופסנים לדלת המרפסת ולדלת המטבח","kind":"contract","hours":1.5,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"I6","cat":"i","day":"d11","title":"פרפריות בכל הדלתות","kind":"contract","hours":2,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z1","cat":"z","day":"d0","title":"טרלידור — מעקה המרפסת","kind":"unknown","hours":0,"who":"טרלידור","pro":"טרלידור","src":"מקור-אמת","desc":"התקנה 3.1.2027. 🔴 חוסם טופס 4.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z2","cat":"z","day":"d0","title":"דניאל / מסגריית אלון — מעקה המדרגות","kind":"unknown","hours":0,"who":"דניאל, מסגריית אלון","pro":"דניאל, מסגריית אלון","src":"צ׳אט 2.12.2026","desc":"✅ הותקן 2.12.2026. יעל שאלה אותו גם על החלון במטבח ועל המדף הקטן מתחת למנורה בקצה המדרגות — יש לו הצעת מחיר, והיא לא בדף הזה.","notes":"","loc":"מדרגות","done":true,"pics":[{"seedPath":"barak-files/z-maake-stairs.jpg","name":"יעל, 2.12 11:01 — ״מתקינים מעקה״"}],"origin":"artifact"},{"id":"Z3","cat":"z","day":"d0","title":"פורמג׳ו — ביקור יחיד אחרי הפרקט","kind":"unknown","hours":0,"who":"פורמג׳ו","pro":"פורמג׳ו","src":"מקור-אמת §1ג","desc":"צוקל, צדדים ושאר החזיתות · וגם צבע החזיתות. ⏳ תלוי בפרקט.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z4","cat":"z","day":"d0","title":"יעקב — סיום הפרקט","kind":"unknown","hours":0,"who":"יעקב (מטעם גל)","pro":"יעקב (מטעם גל)","src":"צ׳אט 29–30.11.2026","desc":"היה 29.11 — הבן והעובד הוותיק. 🔴 ב-30.11 יעל: ״שוב אין לנו רצפה על חצי מטבח״ — נזילה מהמקרר שחובר לא טוב. פלוס: פנלים חסרים, פרקט למטבח, רווח ליציאה לויטרינה.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z5","cat":"z","day":"d0","title":"גל, א.א קרמיקה — השלמת קרמיקה + 2 מאריכי אינטרפוץ","kind":"unknown","hours":0,"who":"גל, א.א קרמיקה","pro":"גל, א.א קרמיקה","src":"Q8","desc":"🔴 חוסם את יום המקלחות ואת יום חיפוי המטבח.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z6","cat":"z","day":"d0","title":"השיש — עיבוי ל-16 מ״מ לכיריים","kind":"unknown","hours":0,"who":"ספק השיש","pro":"ספק השיש","src":"ספר הבית §בטיחות 3","desc":"🔴 נמדד 26.10, הותקן 12.11 בעובי 12 מ״מ. הכיריים דורשות ≥16. אם העיבוי לא נעשה במעבדה — אי אפשר להשלים באתר.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"Z7","cat":"z","day":"d0","title":"רפאל — ארונות הרחצה והמראות","kind":"unknown","hours":0,"who":"רפאל (נגר, ברקן)","pro":"רפאל (נגר, ברקן)","src":"Q10 · Q11","desc":"🔴 Q10 — הגוון הכחול לארון הילדים לא נסגר · Q11 — גוון הקוריאן ופרופיל המקלחון.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z8","cat":"z","day":"d0","title":"גולן סנאדו — ארון מתחת למדרגות + ארון החשמל","kind":"unknown","hours":0,"who":"גולן סנאדו","pro":"גולן סנאדו","src":"Q18","desc":"🔴 הגוון לא הוכרע.","notes":"","loc":"קומה תחתונה מתחת למדרגות","done":false,"pics":[],"origin":"artifact"},{"id":"Z9","cat":"z","day":"d0","title":"אבישב — הבקר למזגן במטבח","kind":"unknown","hours":0,"who":"אבישב (דרך ברק/פוקס)","pro":"אבישב (דרך ברק/פוקס)","src":"צ׳ק ליסט 11.10","desc":"תריס המזגן עצמו הוא של ברק — ראה E1.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"Z10","cat":"z","day":"d0","title":"הקמין — הארובה","kind":"unknown","hours":0,"who":"מוקד חום / דורון","pro":"מוקד חום / דורון","src":"ספר הבית","desc":"✅ הקמין הותקן 23.11.2026. 🔴 פתוח: יעל ביקשה ארובה שחורה ולא כסופה — לא בוצע/לא אומת.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z11","cat":"z","day":"d0","title":"הגנן / עיזאת — מערכת השקיה ומחשב השקיה","kind":"unknown","hours":0,"who":"עיזאת","pro":"גנן עיזאת","src":"ספר הבית","desc":"לחצר ולמרפסת העליונה. 🔴 אין שום תיעוד של ביצוע.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z12","cat":"z","day":"d0","title":"פינוי מהשטח","kind":"unknown","hours":0,"who":"❓","pro":"","src":"צ׳ק ליסט 11.10","desc":"אמבטיה זרוקה ברחוב · שער ישן · בנג׳ט בחזית · מסגרת מתכת. ❓ לשאול את ברק אם זה בתוך ״הריסה כולל פינוי למכולות״.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"}],"pros":["ברק","חשמלאי קרלוס","חשמלאי עומרי","גנן עיזאת","מחמוד — אלומיניום","טרלידור","דניאל, מסגריית אלון","פורמג׳ו","יעקב (מטעם גל)","גל, א.א קרמיקה","ספק השיש","רפאל (נגר, ברקן)","גולן סנאדו","אבישב (דרך ברק/פוקס)","מוקד חום / דורון"]};
 
 const KINDS={contract:'בחוזה',extra:'תוספת',warranty:'אחריות ותיקון',unknown:'טעון אימות'};
 const KSHORT={contract:'בחוזה',extra:'תוספת',warranty:'אחריות',unknown:'לאמת'};
@@ -364,11 +410,20 @@ const fidDate=f=>{const t=fidAt(f);
    מתרוקנת לעולם וזה מסך שנפתח פעמיים ואז נזנח. ״מוסתרת״ היא הברירה:
    הקובץ נשאר, אפשר להחזיר. מחיקה היא לגמרי ולכן נשאלת בנפרד. */
 let HIDDEN={}, showHid=false;
+/* ───────── תיוק תמונה: קטגוריה · מיקום · כותרת ─────────
+   PM = מה שנשמר במסד. PD = מה שהוקלד בשורה ועוד לא אושר.
+   הכלל שיעל קבעה: תמונה יוצאת מרשימת החוסרים רק כשיש לה את שלושתם.
+   חסר אחד מהם — היא נשארת שם, עם מה שכבר הוקלד ועם מה שחסר כתוב עליה. */
+let PM={}, PD={};
+const pmOf=fid=>Object.assign({cat:'',loc:'',title:''},PM[fid]||{},PD[fid]||{});
+const pmFull=v=>!!(v&&v.cat&&v.loc&&String(v.title||'').trim());
+const isFiled=fid=>pmFull(PM[fid]);
 function recomputeOrphans(){
   const linked={};
   Object.keys(PICS).forEach(g=>(PICS[g]||[]).forEach(m=>{if(m&&m.fid)linked[m.fid]=1;}));
-  ORPHANS=FIDS.filter(f=>!linked[f]&&!HIDDEN[f]).sort((a,b)=>fidAt(b)-fidAt(a));
-  HIDS=FIDS.filter(f=>!linked[f]&&HIDDEN[f]).sort((a,b)=>fidAt(b)-fidAt(a));
+  const free=f=>!linked[f]&&!isFiled(f);
+  ORPHANS=FIDS.filter(f=>free(f)&&!HIDDEN[f]).sort((a,b)=>fidAt(b)-fidAt(a));
+  HIDS=FIDS.filter(f=>free(f)&&HIDDEN[f]).sort((a,b)=>fidAt(b)-fidAt(a));
 }
 let HIDS=[];
 async function hidePic(fid,on){
@@ -382,6 +437,7 @@ async function killPic(fid){
   await fetch(FDATA+'/'+fid+'.json',{method:'DELETE'});
   await fetch(FTHUMB+'/'+fid+'.json',{method:'DELETE'});
   if(HIDDEN[fid]){delete HIDDEN[fid];await fetch(DB+'/board/barak/hiddenPics/'+fid+'.json',{method:'DELETE'});}
+  await clearPM(fid);
   FIDS=FIDS.filter(f=>f!==fid); delete THCACHE[fid];
   recomputeOrphans(); closeOv(); render(); toast('נמחקה');
 }
@@ -539,16 +595,19 @@ function matchLoc(s){
 }
 
 async function load(){
-  const [items,pros,locs,meta,sv,bt,killed,allFids,hid]=await Promise.all([
+  const [items,pros,locs,meta,sv,bt,killed,allFids,hid,pm]=await Promise.all([
     getJSON(INODE+'.json'), getJSON(PRONODE+'.json'), getJSON(LOCNODE+'.json'),
     getJSON(FMETA+'.json'), getJSON(SEEDV+'.json'),
     getJSON(BNODE+'/items.json'), getJSON(DB+'/board/barak/killedK.json'),
     /* shallow מחזיר רק את המפתחות, בלי גוף התמונות — אחרת זו הורדה
        של עשרות מגהבייט בכל טעינה. */
     getJSON(FDATA+'.json?shallow=true'),
-    getJSON(DB+'/board/barak/hiddenPics.json')]);
+    getJSON(DB+'/board/barak/hiddenPics.json'),
+    getJSON(PMNODE+'.json')]);
   FIDS=Object.keys(allFids||{});
   HIDDEN=hid||{};
+  PM={}; Object.keys(pm||{}).forEach(f=>{ if(pm[f])PM[f]=pm[f]; });
+  PD={};
   BOARD=asArray(bt)||[];
   const bk={}; BOARD.forEach(x=>{if(x&&x.k)bk[x.k]=x;});
 
@@ -558,6 +617,19 @@ async function load(){
     PICS[g]=Object.keys(v).map(k=>v[k]).filter(x=>x&&x.fid)
       .sort((a,b)=>String(a.at||'').localeCompare(String(b.at||'')));
   });
+  /* גלגול חד-פעמי: קבוצות המיקום הישנות (barakloc__) היו מנגנון שני
+     לאותו דבר. המיקום עובר לרשומת התיוק והקבוצה נמחקת, כדי שיישאר
+     מקור אחד לקטגוריה, למיקום ולכותרת. */
+  for(const g of Object.keys(PICS)){
+    if(g.indexOf('barakloc__')!==0)continue;
+    for(const m of PICS[g]){
+      if(!m||!m.fid)continue;
+      PM[m.fid]=Object.assign({cat:'',title:''},PM[m.fid]||{},{loc:m.loc||''});
+      await put(PMNODE+'/'+m.fid+'.json',PM[m.fid]);
+    }
+    delete PICS[g];
+    await fetch(FMETA+'/'+g+'.json',{method:'DELETE'});
+  }
 
   recomputeOrphans();
 
@@ -718,7 +790,9 @@ function render(){
   const left=mine.filter(i=>!i.done).reduce((s,i)=>s+(+i.hours||0),0);
   $('#t2').innerHTML='<span><b>'+dn+'/'+mine.length+'</b> בוצעו · '+pct+'%</span>'
     +(left?'<span>נותרו ≈<b>'+fmtH(left)+'</b> שעות</span>':'')
-    +'<span>'+Object.keys(PICS).reduce((s,g)=>s+(g.indexOf('barak__')===0||g.indexOf(BTASK+'__')===0?PICS[g].length:0),0)+' תמונות</span>';
+    +'<span>'+Object.keys(PICS).reduce((s,g)=>s+(g.indexOf('barak__')===0||g.indexOf(BTASK+'__')===0?PICS[g].length:0),0)+' תמונות</span>'
+    +(ORPHANS.length?'<button class="orb" onclick="goOrphans()" '
+      +'title="תמונות שחסר להן שיוך">⚠ '+ORPHANS.length+' ללא שיוך ›</button>':'');
 
   renderTools();
   const app=$('#app');
@@ -834,9 +908,9 @@ function vList(){
     +(proF?'הסינון הוא על '+esc(proLabel())+' — אפשר להחליף מהכפתור 👷.':'נסי ״הכל״ בשורת הסינון.')+'</div>';
   let h='';
   if(selMode)h+=selBar();
-  if(ORPHANS.length&&!lackOnly&&!proF&&!q&&!selMode)
-    h+='<button class="ban am" onclick="tab=\'gal\';render();window.scrollTo(0,0)">'
-     +'<b>⚠ '+ORPHANS.length+' תמונות לא שויכו לאף סעיף</b><span>לצירוף ›</span></button>';
+  if(ORPHANS.length&&!selMode)
+    h+='<button class="ban am" onclick="goOrphans()">'
+     +'<b>⚠ '+ORPHANS.length+' תמונות שחסר להן שיוך</b><span>לטיפול ›</span></button>';
   if(lackOnly)h+='<div class="hint">רק סעיפים שחסר בהם כותרת, מיקום, בעל מקצוע או תמונה. '
    +'אפשר להשלים מהסעיף עצמו, ולצלם ישר מהריבוע המקווקו.</div>';
   const gs=grouped(a);
@@ -900,7 +974,7 @@ function rowHTML(i){
    +((i.notes||'').trim()?'<span title="יש הערות מהשטח">🗒</span>':'')
    +'</div></div>';
   if(ps.length)h+='<button class="th" title="פתיחת התמונה" onclick="lightbox(\''+i.id+'\',0)">'
-    +'<img loading="lazy" src="" data-thumb="'+ps[0].fid+'" alt="">'
+    +'<img loading="lazy" data-thumb="'+ps[0].fid+'" alt="">'
     +(ps.length>1?'<span class="n">'+ps.length+'</span>':'')+'</button>';
   else h+='<button class="th empty" title="צילום לסעיף הזה" aria-label="צילום לסעיף הזה" '
     +'onclick="pickFiles(\''+i.id+'\')">＋</button>';
@@ -910,17 +984,60 @@ function rowHTML(i){
 /* הממוזערות נמשכות אחרי הציור, אחת-אחת, כדי שהרשימה תופיע מיד גם
    ברשת חלשה במקום להמתין ל-80 בקשות. */
 const THCACHE={};
+/* 15 מתוך 46 התמונות עלו בלי ממוזערת — הן נשמרו לפני שהדף ידע לייצר
+   אחת. בלעדיה נמשכת התמונה המלאה: 3.6MB לעשר תמונות, בזו אחר זו,
+   ולכן השורות התחתונות נראו שבורות דקות ארוכות. שלוש מסקנות:
+   ① אין src ריק — src ריק הוא אייקון ״תמונה שבורה״ בדפדפן.
+   ② ארבע במקביל ולא אחת-אחת.
+   ③ כשחסרה ממוזערת — מייצרים אותה פעם אחת ושומרים, וכל טעינה
+     הבאה זולה. */
+const THBLANK='data:image/gif;base64,R0lGODlhAQABAIAAAO/v7////yH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==';
+function thumbFrom(dataUrl){
+  return new Promise(res=>{
+    const img=new Image();
+    img.onerror=()=>res(null);
+    img.onload=()=>{
+      try{
+        const s=240/Math.max(img.width,img.height,1);
+        const w=Math.max(1,Math.round(img.width*Math.min(1,s)));
+        const h=Math.max(1,Math.round(img.height*Math.min(1,s)));
+        const c=document.createElement('canvas'); c.width=w; c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        const out=c.toDataURL('image/jpeg',0.6);
+        c.width=c.height=0; img.removeAttribute('src');
+        res(out);
+      }catch(e){res(null);}
+    };
+    img.src=dataUrl;
+  });
+}
+async function thumbOf(fid){
+  if(THCACHE[fid])return THCACHE[fid];
+  const j=await getJSON(FTHUMB+'/'+fid+'.json');
+  let d=j&&(j.data||j);
+  if(!d){
+    const f=await getJSON(FDATA+'/'+fid+'.json');
+    const full=f&&(f.data||f);
+    if(!full)return null;
+    d=await thumbFrom(full)||full;
+    if(d!==full)put(FTHUMB+'/'+fid+'.json',d);   /* פעם אחת, ברקע */
+  }
+  THCACHE[fid]=d; return d;
+}
 async function fillThumbs(){
   const els=[...document.querySelectorAll('img[data-thumb]')];
-  for(const im of els){
-    const fid=im.dataset.thumb; if(!fid)continue;
-    im.removeAttribute('data-thumb');
-    if(THCACHE[fid]){im.src=THCACHE[fid];continue;}
-    let j=await getJSON(FTHUMB+'/'+fid+'.json');
-    let d=j&&(j.data||j);
-    if(!d){const f=await getJSON(FDATA+'/'+fid+'.json'); d=f&&(f.data||f);}
-    if(d){THCACHE[fid]=d; im.src=d;}
-  }
+  els.forEach(im=>{ if(!im.getAttribute('src'))im.src=THBLANK; });
+  const q=els.slice();
+  const worker=async()=>{
+    while(q.length){
+      const im=q.shift(); if(!im)continue;
+      const fid=im.dataset.thumb; if(!fid)continue;
+      im.removeAttribute('data-thumb');
+      const d=await thumbOf(fid);
+      if(d&&im.isConnected)im.src=d;
+    }
+  };
+  await Promise.all([worker(),worker(),worker(),worker()]);
 }
 const _render=render;
 render=function(){_render();setTimeout(fillThumbs,0);};
@@ -979,7 +1096,7 @@ function paneItem(id){
    +'onblur="setField(\''+id+'\',\'notes\',this.value)">'+esc(i.notes)+'</textarea></div>';
   h+='<div class="blk"><label>תמונות'+(ps.length?' · '+ps.length:'')+'</label>'
    +(ps.length?'<div class="pics">'+ps.map((p,ix)=>
-      '<div class="pic"><img loading="lazy" src="" data-thumb="'+p.fid+'" alt="" '
+      '<div class="pic"><img loading="lazy" data-thumb="'+p.fid+'" alt="" '
       +'onclick="lightbox(\''+id+'\','+ix+')">'
       +'<button class="x" title="הסרה או מחיקה" aria-label="הסרה או מחיקה" onclick="picAsk(\''+id+'\','+ix+')">✕</button>'
       +(p.name?'<div class="cp">'+esc(p.name)+'</div>':'')+'</div>').join('')+'</div>':'')
@@ -1174,6 +1291,7 @@ async function killPicFrom(id,ix){
   }
   await fetch(FDATA+'/'+p.fid+'.json',{method:'DELETE'});
   await fetch(FTHUMB+'/'+p.fid+'.json',{method:'DELETE'});
+  await clearPM(p.fid);
   FIDS=FIDS.filter(f=>f!==p.fid); delete THCACHE[p.fid];
   recomputeOrphans(); paneItem(id); render(); toast('נמחקה');
 }
@@ -1198,12 +1316,10 @@ async function lightbox(id,ix){
   const i=ITEMS[id]; lbList=picsOf(i); lbIx=ix||0;
   $('#lb').classList.add('on'); await lbShow();
 }
-/* תמונה ששייכת למיקום ולא לסעיף — אין לה רשימה לדפדף בה */
+/* תמונה שתויקה ואינה שייכת לסעיף — אין לה רשימה לדפדף בה */
 async function lightboxFid(fid){
-  let m=null;
-  Object.keys(PICS).forEach(g=>{ if(m||g.indexOf(LOCGRP)!==0)return;
-    m=(PICS[g]||[]).find(x=>x&&x.fid===fid)||null; });
-  lbList=[m||{fid,name:''}]; lbIx=0;
+  const v=PM[fid]||PD[fid]||{};
+  lbList=[{fid:fid,name:v.title||'',by:v.by||''}]; lbIx=0;
   $('#lb').classList.add('on'); await lbShow();
 }
 async function lbShow(){
@@ -1239,7 +1355,8 @@ function gselBar(){
    +'<button class="s" onclick="toggleGsel()">ביטול</button></div>';
   return '<div class="selbar gsb"><b>'+n+' תמונות נבחרו</b>'
    +'<button class="s" onclick="bulkToItem()">📌 לסעיף</button>'
-   +'<button class="s" onclick="bulkToLoc()">📍 למיקום</button>'
+   +'<button class="s" onclick="bulkToCat()">🗂 קטגוריה</button>'
+   +'<button class="s" onclick="bulkToLoc()">📍 מיקום</button>'
    +'<button class="d" onclick="bulkPicDel()">🗑</button>'
    +'<button class="s" onclick="toggleGsel()">ביטול</button></div>';
 }
@@ -1248,7 +1365,7 @@ function fig(fid,cap,onOpen,dim){
   const on=!!GSEL[fid];
   return '<figure class="'+(gsel?'pk':'')+(on?' on':'')+'" onclick="'
    +(gsel?'gpick(\''+fid+'\',event)':onOpen)+'">'
-   +'<img loading="lazy" src="" data-thumb="'+fid+'" alt=""'+(dim?' style="opacity:.55"':'')+'>'
+   +'<img loading="lazy" data-thumb="'+fid+'" alt=""'+(dim?' style="opacity:.55"':'')+'>'
    +(gsel?'<b class="tick">'+(on?'✓':'')+'</b>':'')
    +'<figcaption>'+cap+'</figcaption></figure>';
 }
@@ -1274,53 +1391,195 @@ function vGal(){
 /* תמונה יכולה להיות שייכת לחדר בלי להיות שייכת לליקוי מסוים — ״ככה
    נראה חדר הרחצה״. היא נשמרת תחת קבוצת מיקום ב-filemeta, יוצאת
    מרשימת הלא-משויכות, ועדיין אפשר לצרף אותה לסעיף אחר כך. */
-const LOCGRP='barakloc__';
-function locGroups(){
-  const out={};
-  Object.keys(PICS).forEach(g=>{
-    if(g.indexOf(LOCGRP)!==0)return;
-    (PICS[g]||[]).forEach(m=>{ if(!m||!m.fid)return;
-      const l=m.loc||'ללא מיקום'; (out[l]=out[l]||[]).push(m); });
-  });
-  return out;
+function clearPM(fid){ /* מבטל את התיוק — לפני שיוך לסעיף, או במחיקה */
+  if(!PM[fid]&&!PD[fid])return Promise.resolve();
+  delete PM[fid]; delete PD[fid];
+  return fetch(PMNODE+'/'+fid+'.json',{method:'DELETE'});
 }
-function unLoc(fid){ /* מוציא תמונה מקבוצת מיקום — לפני שיוך לסעיף */
-  const jobs=[];
-  Object.keys(PICS).forEach(g=>{
-    if(g.indexOf(LOCGRP)!==0)return;
-    const at=(PICS[g]||[]).findIndex(x=>x&&x.fid===fid);
-    if(at<0)return;
-    PICS[g].splice(at,1);
-    jobs.push(fetch(FMETA+'/'+g+'/'+fid+'.json',{method:'DELETE'}));
-  });
-  return Promise.all(jobs);
+const pmTitle=fid=>String((PM[fid]||{}).title||'').trim();
+
+/* ───────── השורה: עריכה במקום ─────────
+   רשת של ריבועים חייבה פתיחה של כל תמונה בנפרד כדי לעשות עליה משהו —
+   24 תמונות הן 24 פתיחות. כאן שורה אחת לכל תמונה: הממוזערת בצד,
+   ולידה הכותרת, הקטגוריה והמיקום — לעריכה ישירה בשורה. */
+function pdSet(fid,k,v){
+  PD[fid]=Object.assign({},PD[fid]||{});
+  PD[fid][k]=v;
+  paintRow(fid); paintAll();
+}
+function pdDirty(fid){
+  const d=PD[fid]; if(!d)return false;
+  const s=PM[fid]||{};
+  return ['cat','loc','title'].some(k=>(k in d)&&String(d[k]||'')!==String(s[k]||''));
+}
+const dirtyFids=()=>ORPHANS.filter(pdDirty);
+function missOf(fid){
+  const v=pmOf(fid), m=[];
+  if(!v.cat)m.push('קטגוריה');
+  if(!v.loc)m.push('מיקום');
+  if(!String(v.title||'').trim())m.push('כותרת');
+  return m;
+}
+function rowStat(fid){
+  const m=missOf(fid);
+  if(m.length)return '<i class="mis">חסר: '+m.join(' · ')+'</i>';
+  return '<i class="rdy">'+(pdDirty(fid)?'מוכנה — ✓ לאישור':'מתויקת')+'</i>';
+}
+function paintRow(fid){
+  const st=document.getElementById('st_'+fid);
+  if(st)st.innerHTML=rowStat(fid);
+  const ok=document.getElementById('ok_'+fid);
+  if(ok)ok.classList.toggle('hot',pdDirty(fid));
+  const row=document.getElementById('or_'+fid);
+  if(row)row.classList.toggle('rdy',!missOf(fid).length);
+}
+function paintAll(){
+  const b=document.getElementById('pdAll'); if(!b)return;
+  const n=dirtyFids().length;
+  b.parentNode.style.display=n?'':'none';
+  b.textContent='✓ לאשר את כל השינויים ('+n+')';
+}
+function locSel(fid,el){
+  if(el.value==='__new'){
+    ask('מיקום חדש','למשל: מחסן','',async v=>{
+      if(v){
+        if(LOCS.indexOf(v)<0){LOCS.push(v);
+          await put(LOCNODE+'.json',LOCS.filter(x=>LOC0.indexOf(x)<0));}
+        PD[fid]=Object.assign({},PD[fid]||{},{loc:v});
+      }
+      render();
+    },'המיקום יצטרף לרשימה ויהיה זמין גם לסעיפים ולתמונות אחרות.');
+    return;
+  }
+  pdSet(fid,'loc',el.value);
+}
+function orphanRow(fid){
+  const v=pmOf(fid), on=!!GSEL[fid];
+  const ready=!missOf(fid).length;
+  return '<div class="orow'+(on?' on':'')+(ready?' rdy':'')+'" id="or_'+fid+'">'
+   +'<button class="oth" title="'+(gsel?'סימון':'פתיחת התמונה')+'" onclick="'
+   +(gsel?'gpick(&#39;'+fid+'&#39;,event)':'lightboxFid(&#39;'+fid+'&#39;)')+'">'
+   +'<img loading="lazy" data-thumb="'+fid+'" alt="">'
+   +(fidDate(fid)?'<b class="dt">'+fidDate(fid)+'</b>':'')
+   +(gsel?'<b class="tick">'+(on?'✓':'')+'</b>':'')+'</button>'
+   +'<div class="obd">'
+   +'<input class="oti" type="text" placeholder="כותרת — מה רואים בתמונה" '
+   +'value="'+esc(v.title)+'" oninput="pdSet(&#39;'+fid+'&#39;,&#39;title&#39;,this.value)">'
+   +'<div class="osl">'
+   +'<select onchange="pdSet(&#39;'+fid+'&#39;,&#39;cat&#39;,this.value)">'
+   +'<option value="">קטגוריה…</option>'
+   +SEED.cats.map(c=>'<option value="'+c.id+'"'+(v.cat===c.id?' selected':'')+'>'
+      +esc(c.icon+' '+c.name)+'</option>').join('')
+   +'</select>'
+   +'<select onchange="locSel(&#39;'+fid+'&#39;,this)">'
+   +'<option value="">מיקום…</option>'
+   +(v.loc&&LOCS.indexOf(v.loc)<0?'<option selected>'+esc(v.loc)+'</option>':'')
+   +LOCS.map(l=>'<option'+(v.loc===l?' selected':'')+'>'+esc(l)+'</option>').join('')
+   +'<option value="__new">➕ מיקום חדש…</option>'
+   +'</select></div>'
+   +'<div class="oac"><span id="st_'+fid+'">'+rowStat(fid)+'</span>'
+   +'<button title="לשייך לסעיף קיים" onclick="orphanPane(&#39;'+fid+'&#39;)">📌 לסעיף</button>'
+   +'<button title="להסתיר או למחוק" onclick="onePic(&#39;'+fid+'&#39;)">⋯</button>'
+   +'<button class="ok'+(pdDirty(fid)?' hot':'')+'" id="ok_'+fid+'" '
+   +'title="אישור השורה הזאת" onclick="savePic(&#39;'+fid+'&#39;)">✓</button>'
+   +'</div></div></div>';
+}
+async function savePic(fid,quiet){
+  const v=pmOf(fid);
+  const rec={cat:v.cat||'',loc:v.loc||'',title:String(v.title||'').trim(),
+    by:whoAmI(),at:new Date().toISOString()};
+  if(!rec.cat&&!rec.loc&&!rec.title){
+    if(!quiet)toast('אין מה לאשר — מלאי לפחות שדה אחד');
+    return false;
+  }
+  if(!await put(PMNODE+'/'+fid+'.json',rec)){
+    if(!quiet)toast('⚠️ לא נשמר — אין רשת');
+    return false;
+  }
+  PM[fid]=rec; delete PD[fid];
+  if(!quiet){
+    const full=pmFull(rec), c=catOf(rec.cat);
+    recomputeOrphans(); render();
+    toast(full?'תויקה · '+((c&&c.name)||'')+' · '+rec.loc
+             :'נשמר. עדיין חסר: '+missOf(fid).join(' · '));
+  }
+  return true;
+}
+async function saveAllPics(){
+  const a=dirtyFids(); if(!a.length)return;
+  let ok=0,bad=0;
+  for(const fid of a){ if(await savePic(fid,true))ok++; else bad++; }
+  recomputeOrphans(); render();
+  toast(ok+' תמונות אושרו'+(bad?' · '+bad+' לא נשמרו':''));
+}
+/* הסתרה ומחיקה של תמונה אחת מתוך השורה */
+function onePic(fid){
+  openOv('<div class="ph"><div class="t">מה לעשות עם התמונה?</div>'
+   +'<button class="ib" title="סגירה" aria-label="סגירה" onclick="closeOv()">✕</button></div>'
+   +'<div class="pb"><div class="pfx" style="flex-direction:column">'
+   +(HIDDEN[fid]
+     ? '<button class="s" onclick="hidePic(&#39;'+fid+'&#39;,false)">↩ להחזיר לרשימה</button>'
+     : '<button class="s" onclick="hidePic(&#39;'+fid+'&#39;,true)">✕ אין לה סעיף — להסתיר</button>')
+   +'<button class="d" onclick="killPic(&#39;'+fid+'&#39;)">🗑 למחוק את התמונה לגמרי</button>'
+   +'</div><div class="hint">״להסתיר״ מוציא אותה מהרשימה והקובץ נשאר — '
+   +'אפשר להחזיר בכל רגע.<br>״למחוק״ מוחק אותה מהמסד ואי אפשר לשחזר.</div></div>',true);
 }
 
+/* התמונות שכבר תויקו — תחת הקטגוריה ותחת המיקום שנקבעו */
+let filedBy='cat';
+function filedBlock(){
+  const a=FIDS.filter(isFiled);
+  if(!a.length)return '';
+  const g={};
+  a.forEach(f=>{
+    const v=PM[f]||{};
+    const k=filedBy==='cat'?(v.cat||'?'):(v.loc||'ללא מיקום');
+    (g[k]=g[k]||[]).push(f);
+  });
+  const ks=Object.keys(g).sort((x,y)=>filedBy==='cat'
+    ? catIx(x)-catIx(y) : LOCS.indexOf(x)-LOCS.indexOf(y));
+  let h='<div class="gh"><span>📂 תמונות מתויקות</span><i></i><u>'+a.length+'</u></div>'
+   +'<div class="allg" style="margin:0 0 6px"><button onclick="filedBy=\''
+   +(filedBy==='cat'?'loc':'cat')+'\';render()">'
+   +(filedBy==='cat'?'⇄ לסדר לפי מיקום':'⇄ לסדר לפי קטגוריה')+'</button></div>';
+  ks.forEach(k=>{
+    const c=filedBy==='cat'?catOf(k):null;
+    h+='<div class="gh" style="margin-top:9px"><span>'
+     +esc(c?c.icon+' '+c.name:k)+'</span><i></i><u>'+g[k].length+'</u></div>'
+     +'<div class="gal">'+g[k].map(f=>{
+        const v=PM[f]||{}, cc=catOf(v.cat);
+        const sub=filedBy==='cat'
+          ? (v.loc?'<br>📍 '+esc(shortLoc(v.loc)):'')
+          : (cc?'<br>'+esc(cc.icon+' '+cc.name):'');
+        return fig(f,esc(v.title||'ללא כותרת')+sub,'lightboxFid(\''+f+'\')');
+      }).join('')+'</div>';
+  });
+  return h;
+}
+
+function goOrphans(){
+  tab='gal'; render();
+  setTimeout(()=>{
+    const h=document.getElementById('orphHead');
+    if(h)h.scrollIntoView({block:'start'}); else window.scrollTo(0,0);
+  },30);
+}
 function orphanBlock(){
   let h='';
   if(ORPHANS.length){
-    h+='<div class="gh"><span>⚠ תמונות שלא שויכו לאף סעיף</span><i></i>'
+    const nd=dirtyFids().length;
+    h+='<div class="gh" id="orphHead"><span>⚠ תמונות שחסר להן שיוך</span><i></i>'
      +'<u>'+ORPHANS.length+'</u></div>'
      +'<div class="hint" style="margin:0 0 8px">הן עלו למסד ואף סעיף לא מצביע עליהן, '
      +'ולכן אף אחד לא ראה אותן עד עכשיו.<br>'
-     +(gsel?'לחיצה מסמנת. אפשר לשייך את כל המסומנות לסעיף או למיקום בבת אחת.'
-          :'לחיצה פותחת תמונה אחת. לכמה יחד — הכפתור ☑ למעלה.')+'</div>'
-     +'<div class="gal">'+ORPHANS.map(f=>fig(f,(fidDate(f)||'ללא תאריך')+' · לצירוף ›',
-        'orphanPane(\''+f+'\')')).join('')+'</div>';
+     +'אפשר למלא כאן כותרת, קטגוריה ומיקום — או לשייך לסעיף קיים ב-📌.<br>'
+     +'<b>תמונה יוצאת מהרשימה כשיש לה את שלושתם</b>, או כשהיא שויכה לסעיף.'
+     +(gsel?'<br>מצב בחירה: לחיצה על התמונה מסמנת אותה.':'')+'</div>'
+     +'<div class="olist">'+ORPHANS.map(orphanRow).join('')+'</div>'
+     +'<div class="pdall"'+(nd?'':' style="display:none"')+'>'
+     +'<button id="pdAll" onclick="saveAllPics()">✓ לאשר את כל השינויים ('+nd+')</button></div>';
   }
-  const lg=locGroups(), lks=Object.keys(lg);
-  if(lks.length){
-    const tot=lks.reduce((s,k)=>s+lg[k].length,0);
-    h+='<div class="gh"><span>📍 תמונות לפי מיקום</span><i></i><u>'+tot+'</u></div>'
-     +'<div class="hint" style="margin:0 0 8px">תמונות של חדר שאין להן ליקוי מסוים. '
-     +'אפשר לשייך אותן לסעיף בכל רגע.</div>';
-    lks.sort((a,b)=>LOCS.indexOf(a)-LOCS.indexOf(b)).forEach(l=>{
-      h+='<div class="gh" style="margin-top:9px"><span>'+esc(l)+'</span><i></i>'
-       +'<u>'+lg[l].length+'</u></div>'
-       +'<div class="gal">'+lg[l].map(m=>fig(m.fid,esc(m.name||l),
-          'lightboxFid(\''+m.fid+'\')')).join('')+'</div>';
-    });
-  }
+  h+=filedBlock();
   if(HIDS.length){
     h+='<div class="allg" style="margin-top:8px"><button onclick="showHid=!showHid;render()">'
      +(showHid?'⌃ לסגור · '+HIDS.length+' מוסתרות':'⌄ להציג '+HIDS.length+' מוסתרות')+'</button></div>';
@@ -1366,9 +1625,10 @@ async function doBulkItem(id){
   const fids=Object.keys(GSEL); if(!fids.length)return;
   closeOv();
   for(const fid of fids){
-    await unLoc(fid);
+    const t=pmTitle(fid);
+    await clearPM(fid);
     if((PICS['barak__'+id]||[]).some(m=>m.fid===fid))continue;
-    const meta={fid,name:'',by:whoAmI(),
+    const meta={fid,name:t,by:whoAmI(),
       at:new Date(fidAt(fid)||Date.now()).toISOString(),
       type:'image/jpeg',size:0,task:'barak__'+id};
     if(await put(FMETA+'/barak__'+id+'/'+fid+'.json',meta))
@@ -1382,14 +1642,27 @@ function bulkToLoc(){
   const n=gselN();
   openOv('<div class="ph"><button class="ib" title="סגירה" aria-label="סגירה" '
    +'onclick="closeOv()">›</button><div class="t">📍 '+n+' תמונות → לאיזה מיקום?</div></div>'
-   +'<div class="pb"><div class="hint">התמונות ייצאו מרשימת הלא-משויכות וייכנסו תחת החדר. '
-   +'אפשר לשייך אותן לסעיף מסוים גם אחר כך.</div>'
+   +'<div class="pb"><div class="hint">המיקום ייכנס לכל השורות שנבחרו. '
+   +'תמונה יוצאת מרשימת החוסרים רק כשיש לה גם קטגוריה וגם כותרת.</div>'
    +'<div class="card" style="margin-top:7px">'
    +LOCS.map(l=>'<div class="row" style="cursor:pointer" onclick="doBulkLoc('
      +JSON.stringify(l).replace(/"/g,'&quot;')+')"><div class="bd"><div class="ttl">'
      +esc(l)+'</div></div><div style="align-self:center;color:#b7bfc8">＋</div></div>').join('')
    +'</div><button class="addp" onclick="askLocNew()">➕ מיקום חדש…</button></div>');
 }
+function bulkToCat(){
+  const n=gselN();
+  openOv('<div class="ph"><button class="ib" title="סגירה" aria-label="סגירה" '
+   +'onclick="closeOv()">›</button><div class="t">🗂 '+n+' תמונות → לאיזו קטגוריה?</div></div>'
+   +'<div class="pb"><div class="hint">הקטגוריה תיכנס לכל השורות שנבחרו. '
+   +'תמונה יוצאת מרשימת החוסרים רק כשיש לה גם מיקום וגם כותרת.</div>'
+   +'<div class="card" style="margin-top:7px">'
+   +SEED.cats.map(c=>'<div class="row" style="cursor:pointer" onclick="doBulkCat(\''+c.id+'\')">'
+     +'<div class="bd"><div class="ttl">'+esc(c.icon+' '+c.name)+'</div></div>'
+     +'<div style="align-self:center;color:#b7bfc8">＋</div></div>').join('')
+   +'</div></div>');
+}
+async function doBulkCat(cat){ return bulkPM('cat',cat,(catOf(cat)||{}).name||cat); }
 function askLocNew(){
   ask('מיקום חדש','למשל: מחסן','',async v=>{
     if(!v)return;
@@ -1397,31 +1670,33 @@ function askLocNew(){
     doBulkLoc(v);
   });
 }
-async function doBulkLoc(loc){
+async function doBulkLoc(loc){ return bulkPM('loc',loc,loc); }
+/* שדה אחד על כל מה שנבחר — אותה רשומת תיוק, בלי לדרוס את שאר השדות */
+async function bulkPM(field,val,label){
   const fids=Object.keys(GSEL); if(!fids.length)return;
   closeOv();
-  const n=LOCS.indexOf(loc); const g=LOCGRP+(n<0?'x':n);
+  let ok=0;
   for(const fid of fids){
-    await unLoc(fid);
-    const meta={fid,name:'',by:whoAmI(),
-      at:new Date(fidAt(fid)||Date.now()).toISOString(),
-      type:'image/jpeg',size:0,task:g,loc:loc};
-    if(await put(FMETA+'/'+g+'/'+fid+'.json',meta))
-      (PICS[g]=PICS[g]||[]).push(meta);
+    const cur=pmOf(fid);
+    const rec={cat:cur.cat||'',loc:cur.loc||'',title:String(cur.title||'').trim(),
+      by:whoAmI(),at:new Date().toISOString()};
+    rec[field]=val;
+    if(await put(PMNODE+'/'+fid+'.json',rec)){PM[fid]=rec; delete PD[fid]; ok++;}
   }
   GSEL={}; recomputeOrphans(); render();
-  toast(fids.length+' תמונות שויכו ל'+loc);
+  toast(ok+' תמונות קיבלו '+(field==='cat'?'קטגוריה ':'מיקום ')+label);
 }
 
 /* איפה כל תמונה שנבחרה יושבת עכשיו — כדי שהאישור יגיד מה בדיוק קורה */
 function gselWhere(){
   const out={item:[],loc:[],free:[]};
   Object.keys(GSEL).forEach(fid=>{
-    let it=null, lc=null;
+    let it=null;
     Object.keys(ITEMS).forEach(k=>{ if(!it&&picsOf(ITEMS[k]).some(m=>m.fid===fid))it=ITEMS[k]; });
-    if(!it)Object.keys(PICS).forEach(g=>{ if(g.indexOf(LOCGRP)!==0)return;
-      const m=(PICS[g]||[]).find(x=>x&&x.fid===fid); if(m)lc=m.loc||'ללא מיקום'; });
-    if(it)out.item.push({fid,it}); else if(lc)out.loc.push({fid,lc}); else out.free.push({fid});
+    const v=PM[fid];
+    if(it)out.item.push({fid,it});
+    else if(v&&(v.cat||v.loc||v.title))out.loc.push({fid,lc:v.loc||'ללא מיקום'});
+    else out.free.push({fid});
   });
   return out;
 }
@@ -1459,7 +1734,7 @@ async function doBulkDetach(){
       await fetch(FMETA+'/'+grp+'/'+x.fid+'.json',{method:'DELETE'});
     }
   }
-  for(const x of w.loc) await unLoc(x.fid);
+  for(const x of w.loc) await clearPM(x.fid);
   const n=w.item.length+w.loc.length;
   GSEL={}; recomputeOrphans(); render();
   toast(n+' תמונות חזרו לגלריה');
@@ -1482,7 +1757,7 @@ async function doBulkKill(){
       await fetch(FMETA+'/'+grp+'/'+x.fid+'.json',{method:'DELETE'});
     } }
   for(const fid of fids){
-    await unLoc(fid);
+    await clearPM(fid);
     await fetch(FDATA+'/'+fid+'.json',{method:'DELETE'});
     await fetch(FTHUMB+'/'+fid+'.json',{method:'DELETE'});
     if(HIDDEN[fid]){delete HIDDEN[fid];
@@ -1543,7 +1818,9 @@ function opList(fid){
    : '<div class="hint">אין סעיף שמתאים לחיפוש.</div>';
 }
 async function attachOrphan(fid,id){
-  const meta={fid:fid,name:'',by:whoAmI(),
+  const t=pmTitle(fid)||String((PD[fid]||{}).title||'').trim();
+  await clearPM(fid);
+  const meta={fid:fid,name:t,by:whoAmI(),
     at:new Date(fidAt(fid)||Date.now()).toISOString(),
     type:'image/jpeg',size:0,task:'barak__'+id};
   if(!await put(FMETA+'/barak__'+id+'/'+fid+'.json',meta)){
