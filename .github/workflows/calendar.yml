@@ -1,0 +1,49 @@
+# בונה מחדש את פידי היומן מתוך Firebase ודוחף אותם לדף.
+#
+# למה זה קיים: build_ics.py נכתב מתוך הנחה שהוא ״רץ ב-GitHub Actions״,
+# אבל שום workflow מעולם לא נוצר. התוצאה היתה שהפיד שיעל ורועי מנויים
+# אליו נבנה פעם אחת ב-7.10.2026 ואז קפא — שישה שבועות שבהם שום משימה
+# חדשה לא הגיעה ליומן שלהם, בלי שום סימן לכך שמשהו לא עובד.
+#
+# הפיד מצהיר REFRESH-INTERVAL של 30 דקות, ולכן גם הבנייה כל 30 דקות.
+# cron ב-GitHub הוא best-effort ולעתים מתעכב — זה בסדר ליומן משימות.
+name: calendar
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/build_ics.py"
+      - ".github/workflows/calendar.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: calendar
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: בניית הפידים
+        run: python3 tools/build_ics.py
+
+      # קומיט רק כשבאמת השתנה משהו, אחרת ההיסטוריה מתמלאת ב-48 קומיטים
+      # ריקים ביום ו-git push מתחרה בעצמו.
+      - name: דחיפה אם השתנה
+        run: |
+          git config user.name "avgil-board calendar"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cal
+          if git diff --staged --quiet; then
+            echo "אין שינוי ביומן"
+          else
+            git commit -m "יומן: רענון אוטומטי מהלוח"
+            git push
+          fi
