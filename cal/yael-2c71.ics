@@ -8,7 +8,7 @@ X-PUBLISHED-TTL:PT30M
 REFRESH-INTERVAL;VALUE=DURATION:PT30M
 BEGIN:VEVENT
 UID:adhd-study-1@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261124T203000
 DTEND:20261124T204500
 SUMMARY:ADHD — מודול ראשון בתוכנית הלמידה
@@ -35,7 +35,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c-list@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261028T090000
 DTEND:20261028T091500
 SUMMARY:רשימה מעודכנת לקרלוס — לשלוח עד רבי
@@ -73,7 +73,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c-visit@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261029T090000
 DTEND:20261029T091500
 SUMMARY:קרלוס מגיע — יום חמישי 29.10 [שנינו]
@@ -99,7 +99,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f09@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261130T090000
 DTEND:20261130T091500
 SUMMARY:נופר — 5\,000 ₪ אחרונים בסיום [שנינו]
@@ -124,7 +124,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:g07@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261028T090000
 DTEND:20261028T091500
 SUMMARY:ידיות לארון הכניסה ולארון מתחת למדר
@@ -161,7 +161,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-classroom-1911@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261120T190000
 DTEND:20261120T191500
 SUMMARY:גור — להיכנס לקלאסרום וללחוץ ״שליח
@@ -194,7 +194,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-english-2311@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261123T090000
 DTEND:20261123T091500
 SUMMARY:🇬🇧 גור — מבחן מיפוי באנגלית\, שני 2
@@ -229,7 +229,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-english-prep@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261121T180000
 DTEND:20261121T181500
 SUMMARY:🇬🇧 לשבת עם גור על המבדק לדוגמה באנ
@@ -264,7 +264,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-madaim-2212@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261222T090000
 DTEND:20261222T091500
 SUMMARY:גור — מבחן מדעים (שלד\, מפרקים\, שריר
@@ -296,7 +296,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-math-0312@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261203T090000
 DTEND:20261203T091500
 SUMMARY:גור — מבחן מסכם מתמטיקה\, חמישי 3.12 [ש
@@ -334,7 +334,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-math-prep@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261129T180000
 DTEND:20261129T181500
 SUMMARY:להתחיל חזרה למתמטיקה — ארבעה ימים ל
@@ -370,7 +370,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-mivdak-1011@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261109T090000
 DTEND:20261109T091500
 SUMMARY:גור — ציוד למבדק השפה (שלישי 10.11\, שע
@@ -400,8 +400,37 @@ DESCRIPTION:גור — ציוד למבדק השפה (שלישי 10.11\,
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:gur-weizmann-trip@avgil-board
+DTSTAMP:20261217T230845Z
+DTSTART:20261216T090000
+DTEND:20261216T091500
+SUMMARY:גור · לחתום על אישור לטיול השנתי למכ
+ ון וייצמן [שנינו]
+DESCRIPTION:מקרן פלדמן\, מזכירות **בית ספר חופי
+ ם**\, 14.12.2026.\n\n🚌 **הטיול: רביעי 6.1.2027** — מח
+ וננים ד׳\, מכון וייצמן.\nגן המדע + סדנה בנ
+ ושא חושים.\n\n📎 החוזר המפורט מצורף למייל
+  (docx) — לבדוק בו עלות\, שעות וציוד.\n✉️ את
+  האישור החתום שולחים למייל של קרן המזכי
+ רה (הכתובת במייל).\n\nhttps://mail.google.com/mail/?authuse
+ r=peyael@gmail.com#all/thread-f:1884557357682933903\n\nhttps://yaelavgil
+ .github.io/avgil-board/
+BEGIN:VALARM
+TRIGGER:PT0S
+ACTION:DISPLAY
+DESCRIPTION:גור · לחתום על אישור לטיול השנתי ל
+ מכון וייצמן [שנינו]
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:גור · לחתום על אישור לטיול השנתי ל
+ מכון וייצמן [שנינו]
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:h02@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261012T090000
 DTEND:20261012T091500
 SUMMARY:לרכוש וילונות לבית
@@ -427,7 +456,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:h10@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261108T090000
 DTEND:20261108T091500
 SUMMARY:קמין פלט MCZ Decò — ממתינים להצעה ממוק
@@ -464,7 +493,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:h11@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261029T160000
 DTEND:20261029T161500
 SUMMARY:שוק תוצרת בת חפר — חמישי 29.10\, 16:00 [שנ
@@ -494,7 +523,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:h12@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261108T090000
 DTEND:20261108T091500
 SUMMARY:ספת לאונג׳ XL מפנדה — לוודא שהיא נכנ
@@ -532,7 +561,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:h20@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261109T090000
 DTEND:20261109T091500
 SUMMARY:מיטת Roni Plus ללילי — הוזמנה והתקבלה · 
@@ -570,7 +599,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:h21@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261104T165600
 DTEND:20261104T171100
 SUMMARY:חולצת היפ הופ ללילי — אין קבלה ממרכ
@@ -607,7 +636,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:h22@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261103T090000
 DTEND:20261103T091500
 SUMMARY:היום אחה״צ — הום סנטר ואיקאה בנתניה
@@ -639,7 +668,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:h23@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261105T083000
 DTEND:20261105T084500
 SUMMARY:חמישי — לשכת התעסוקה בבוקר\, ואז קרן
@@ -676,7 +705,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hanukkah-break-2612@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261206T090000
 DTEND:20261206T091500
 SUMMARY:חופש חנוכה 6–11.12 — שישה ימים\, לסדר מ
@@ -709,7 +738,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:k03@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261126T090000
 DTEND:20261126T091500
 SUMMARY:שרשרת המטבח — פורמג׳ו ✅ · עכשיו השי
@@ -747,7 +776,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:k04@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261122T080000
 DTEND:20261122T081500
 SUMMARY:אנשי השיש חוזרים — ראשון 22.11\, 08:00–12:
@@ -784,46 +813,8 @@ DESCRIPTION:אנשי השיש חוזרים — ראשון 22.11\, 08:00
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:n09@avgil-board
-DTSTAMP:20261120T165753Z
-DTSTART:20261005T090000
-DTEND:20261005T091500
-SUMMARY:מראות לשלושת חדרי הרחצה — לסגור צור
- ה ומידה
-DESCRIPTION:📐 **נופר כבר ציירה צורה בכל חזית 
- — שווה לכבד את זה:**\n• **הורים** (ארון 187) 
- — מלבנית רחבה עם מסגרת דקה ותאורה אחורי
- ת. עגולה מעל 187 ס״מ תיבלע. אורך ~120-140\, לא כ
- ל הרוחב.\n• **כללית/ילדים** — נופר ציירה **
- אליפסה**. על ארון רחב אליפסה שוכבת עובדת 
- טוב יותר מעיגול.\n• **אורחים** — נופר ציי
- רה **קשת** (ארקה). קיר צר עם כיור 40 — הקשת ה
- יא המחווה המעצבת היחידה בחדר הקטן\, ושם 
- זה בדיוק נכון.\n\n🎯 **מה שמחבר את השלוש:** 
- אותה שפת מסגרת — מתכת דקה\, בלי שיפוע (beve
- l)\, בלי מסגרת עבה. שלוש צורות שונות זה בס
- דר כי אלה שלושה חדרים\; שלוש שפות מסגרת ש
- ונות זה כבר בלגן.\n\n🎨 **גוון המסגרת לפי ה
- חדר:** הורים — רוז גולד (הפרזול שם). כללית
-  — זהב מוברש (כמו הידיות\, g05). אורחים — ז
- הב מוברש.\n\n💡 **תאורה אחורית:** יש הכנת שק
- ע\n\nhttps://yaelavgil.github.io/avgil-board/
-BEGIN:VALARM
-TRIGGER:PT0S
-ACTION:DISPLAY
-DESCRIPTION:מראות לשלושת חדרי הרחצה — לסגור צ
- ורה ומידה
-END:VALARM
-BEGIN:VALARM
-TRIGGER:-PT2H
-ACTION:DISPLAY
-DESCRIPTION:מראות לשלושת חדרי הרחצה — לסגור צ
- ורה ומידה
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:o01@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261013T090000
 DTEND:20261013T091500
 SUMMARY:להזמין אונליין — מיקרוגל\, טוחן\, פח 
@@ -853,7 +844,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:o02@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261015T090000
 DTEND:20261015T091500
 SUMMARY:שטיחים — למדוד ואז להזמין [שנינו]
@@ -874,7 +865,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:o03@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261020T090000
 DTEND:20261020T091500
 SUMMARY:פינת ישיבה לפינת משפחה — לשבת לפני 
@@ -899,7 +890,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:o04@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261020T090000
 DTEND:20261020T091500
 SUMMARY:אבטחה חכמה — מנעולים\, מצלמות וזיהו
@@ -927,7 +918,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:o05@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261025T090000
 DTEND:20261025T091500
 SUMMARY:עמדת טעינה לרכב חשמלי [שנינו]
@@ -949,7 +940,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:o06@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261015T090000
 DTEND:20261015T091500
 SUMMARY:בקר בית חכם — Nest Hub Max ירד מהמדף [שנינ
@@ -977,7 +968,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:o07@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261025T090000
 DTEND:20261025T091500
 SUMMARY:פילטר מים לבית [שנינו]
@@ -999,7 +990,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:p01@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261020T090000
 DTEND:20261020T091500
 SUMMARY:פורמג׳ו — לקבל הצעה כתובה לחזיתות ח
@@ -1026,7 +1017,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:p04@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261008T090000
 DTEND:20261008T091500
 SUMMARY:לוודא מול אבישב את המזגן במטבח — לפ
@@ -1055,7 +1046,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:p05@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261022T090000
 DTEND:20261022T091500
 SUMMARY:עומרי — לסגור גם את תליית הטלוויזיו
@@ -1093,7 +1084,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r40@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261006T090000
 DTEND:20261006T091500
 SUMMARY:אבישב — שלטים למזגנים הגדולים (מטבח
@@ -1131,7 +1122,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r42@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261026T161900
 DTEND:20261026T163400
 SUMMARY:טרלידור — מדידת מעקה המרפסת\, ואז דג
@@ -1168,7 +1159,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r43@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261103T090000
 DTEND:20261103T091500
 SUMMARY:טרלידור — הזמינו מודד\, אין תאריך. ל
@@ -1206,7 +1197,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r44@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261031T090000
 DTEND:20261031T091500
 SUMMARY:להתקין את מפזר החום בחדר רחצה ילדים 
@@ -1238,7 +1229,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:t-boots-nofar@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261115T090000
 DTEND:20261115T091500
 SUMMARY:לשלוח לנופר בווטסאפ לינק למגפיים — 
@@ -1266,7 +1257,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:t-kamin-install@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261119T090000
 DTEND:20261119T091500
 SUMMARY:הקמין — לתאם התקנה אחרי קיר הלבנים (
@@ -1295,8 +1286,58 @@ DESCRIPTION:הקמין — לתאם התקנה אחרי קיר הלבני
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:t-mattress-day@avgil-board
+DTSTAMP:20261217T230845Z
+DTSTART:20261129T093000
+DTEND:20261129T094500
+SUMMARY:המזרן מגיע היום — שליח בין 10:30 ל־15:30 
+ [שנינו]
+DESCRIPTION:09:30 · מזרן אורגניק קלאסי 90/190 לאשל 5
+ 7 בת חפר (שולם). שליח בין 10:30 ל־15:30 — מישהו
+  צריך להיות בבית.\n\nhttps://yaelavgil.github.io/avgil-boar
+ d/
+BEGIN:VALARM
+TRIGGER:PT0S
+ACTION:DISPLAY
+DESCRIPTION:המזרן מגיע היום — שליח בין 10:30 ל־15
+ :30 [שנינו]
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:המזרן מגיע היום — שליח בין 10:30 ל־15
+ :30 [שנינו]
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:t-mattress-eve@avgil-board
+DTSTAMP:20261217T230845Z
+DTSTART:20261128T200000
+DTEND:20261128T201500
+SUMMARY:מחר מגיע המזרן של לילי — לפנות מקום 
+ ולוודא שיש מישהו בבית [שנינו]
+DESCRIPTION:20:00 · משלוח מזרן אורגניק קלאסי 90/190
+  ביום ראשון 29.11\, שליח בין 10:30 ל־15:30\, לאשל 
+ 57 בת חפר (שולם). מישהו צריך להיות בבית בח
+ לון הזה\, ולפנות מקום מראש. אם עוד לא איש
+ רת לספק שאפשר ב־29/11 — לענות להם.\n\nhttps://yae
+ lavgil.github.io/avgil-board/
+BEGIN:VALARM
+TRIGGER:PT0S
+ACTION:DISPLAY
+DESCRIPTION:מחר מגיע המזרן של לילי — לפנות מק
+ ום ולוודא שיש מישהו בבית [שנינו]
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:מחר מגיע המזרן של לילי — לפנות מק
+ ום ולוודא שיש מישהו בבית [שנינו]
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:t-shaar-trellidor@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261117T090000
 DTEND:20261117T091500
 SUMMARY:השער מטרלידור — מגיע שלישי 17.11 · יתר
@@ -1333,7 +1374,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:t-thu-1911@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261119T090000
 DTEND:20261119T091500
 SUMMARY:חמישי 19.11 — ארבע עבודות באותו יום. מ
@@ -1370,7 +1411,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:t-tochen@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261126T090000
 DTEND:20261126T091500
 SUMMARY:התקנת טוחן אשפה — חמישי 26.11
@@ -1398,7 +1439,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:t179114456818583@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261012T090000
 DTEND:20261012T091500
 SUMMARY:להמציא אישורים לתשלום והעברת בעלות 
@@ -1427,7 +1468,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:today-art@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261120T213000
 DTEND:20261120T214500
 SUMMARY:יצירות הילדים — מיון לשלושה יעדים [
@@ -1463,7 +1504,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:today-dinner@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261120T183000
 DTEND:20261120T184500
 SUMMARY:ארוחת ערב — פסטה בולונז ושניצלים [ש
@@ -1491,7 +1532,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:today-kitchen@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261120T200000
 DTEND:20261120T201500
 SUMMARY:המטבח — 3–4 ארונות אחרונים\, והשיש [ש
@@ -1523,7 +1564,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:today-suppliers@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261120T210000
 DTEND:20261120T211500
 SUMMARY:סיור ליקויים — לוודא שלא חסר כלום ב
@@ -1559,37 +1600,45 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ward-delivery@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261210T090000
 DTEND:20261210T091500
-SUMMARY:ארון ההזזה מגיע — חמישי 10.12 [שנינו]
-DESCRIPTION:✅ **נקנה.** הארון אמור להגיע **חמישי
-  10.12**.\n\n🔴 **שימו לב לתאריך: זה נופל בתוך 
- חופש חנוכה** (ראשון 6.12 עד שישי 11.12). שלושת 
- הילדים בבית באותו יום\, והחדר שאמור לקלו
- ט את הארון הוא חדר של אחד מהם.\n\n➜ **הפינו
- י חייב להסתיים לפני החופש\, לא במהלכו.** ל
- פנות חדר עם שלושה ילדים משועממים בבית ז
- ה לא אותה עבודה.\n\n📌 **לוודא מול הספק יום
-  לפני** שהמשלוח אכן מגיע ב-10.12 ובאיזו שעה\
- , ואם ההרכבה כלולה או נפרדת.\n\nhttps://yaelavgil.g
- ithub.io/avgil-board/
+SUMMARY:ארון ההזזה — אספקה והרכבה\, חמישי 10.1
+ 2 [שנינו]
+DESCRIPTION:**רהיטי דורון · דגם כפיר 160×241 · קשמ
+ יר · הזמנה 439840.**\n✅ שולמו **2\,850 ₪** באשראי
+  בשני תשלומים (קבלה 392586\, מתויקת).\n\n💵 **
+ 🔴 להכין 295 ₪ במזומן ליום האספקה.** ההובל
+ ה וההרכבה **לא שולמו בחנות** — 390 ₪ עם הטב
+ ה של 95\, משלמים לחברת ההובלה בבית. בלי מז
+ ומן מוכן מראש זה בלגן בדלת.\n\n📞 **לא צריך
+  להתקשר אליהם** — דורון מתאמים שעות **כ-4 
+ ימי עסקים לפני**\, כלומר בסביבות 4–6.12. אם 
+ לא שמעתם מהם עד 6.12\, אז כן להתקשר.\n\n⛔ **הה
+ זמנה בייצור.** אחרי אישור שעות האספקה אי 
+ אפשר לשנות\, וארון שהורכב לא ניתן לביטול
+ .\n\n🔴 **מה חייב להיות מוכן לפני שהם מגיעי
+ ם:**\n· החדר **פנוי לגמרי** — לא חלקית\n· **ח
+ שמל זמין** באזור ההרכבה\n· **מישהו בבית** ש
+ יורה להם איפה בדיוק להציב\n\n📐 **מידות:** 
+ עומק חיצוני 61\, מדפים בעומק 51\, תקר\n\nhttps://
+ yaelavgil.github.io/avgil-board/
 BEGIN:VALARM
 TRIGGER:PT0S
 ACTION:DISPLAY
-DESCRIPTION:ארון ההזזה מגיע — חמישי 10.12 [שנינו
- ]
+DESCRIPTION:ארון ההזזה — אספקה והרכבה\, חמישי 
+ 10.12 [שנינו]
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT2H
 ACTION:DISPLAY
-DESCRIPTION:ארון ההזזה מגיע — חמישי 10.12 [שנינו
- ]
+DESCRIPTION:ארון ההזזה — אספקה והרכבה\, חמישי 
+ 10.12 [שנינו]
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ward-prep@avgil-board
-DTSTAMP:20261120T165753Z
+DTSTAMP:20261217T230845Z
 DTSTART:20261204T100000
 DTEND:20261204T101500
 SUMMARY:לפנות את החדר של דני והארון הישן — ל
