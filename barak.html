@@ -248,7 +248,11 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
 .gal figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
 .gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--soft)}
 .gal figcaption{font-size:10px;color:var(--muted);padding:4px 5px;line-height:1.35;
- max-height:40px;overflow:hidden}
+ max-height:46px;overflow:hidden}
+/* הכותרת של התמונה היא הסעיף שהיא שייכת אליו. שם הקובץ, כשהוא שם
+   אמיתי ולא IMG_0044, יורד לשורה שנייה ודהויה. */
+.gal figcaption b{display:block;color:var(--text);font-weight:700}
+.gal figcaption .sub{display:block;font-weight:400;opacity:.72;margin-top:1px}
 /* בחירה מרובה בגלריה */
 .gal figure.pk{position:relative;cursor:pointer}
 .gal figure.pk.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
@@ -1487,6 +1491,15 @@ function fig(fid,cap,onOpen,dim){
    +'<figcaption>'+cap+'</figcaption></figure>';
 }
 
+/* שם קובץ גולמי הוא לא כותרת. IMG_0044.jpeg, 0C70A4CD-752F… ו-WhatsApp
+   Image… הופיעו ברשת במקום הסעיף, ואז לא היה אפשר לדעת למה התמונה
+   שייכת (יעל, 18.12). מה שיעל באמת הקלידה — כן נשאר. */
+const RAWPIC=/^(img|dsc|dscn|photo|image|pxl|screenshot|whatsapp image|video)[\s_-]*\d*|^[0-9a-f]{8}-[0-9a-f]{4}-|^\d{6,}$/i;
+function realName(s){
+  s=String(s||'').replace(/\.(jpe?g|png|heic|heif|webp|gif)$/i,'').trim();
+  return (!s||RAWPIC.test(s))?'':s;
+}
+
 function vGal(){
   const rows=[];
   Object.keys(ITEMS).forEach(k=>{
@@ -1498,8 +1511,12 @@ function vGal(){
   if(!rows.length)return h+'<div class="empty-s">עדיין אין תמונות משויכות.<br>בסעיף עצמו יש כפתור צילום.</div>';
   rows.sort((a,b)=>String(b.p.at||'').localeCompare(String(a.p.at||'')));
   return h+'<div class="gh"><span>📷 תמונות משויכות</span><i></i><u>'+rows.length+'</u></div>'
-   +'<div class="gal">'+rows.map(r=>fig(r.p.fid,
-      esc(r.p.name||r.i.title||r.i.id),'lightbox(\''+r.i.id+'\','+r.ix+')')).join('')+'</div>';
+   +'<div class="gal">'+rows.map(r=>{
+      const nm=realName(r.p.name);
+      return fig(r.p.fid,
+        '<b>'+esc(r.i.title||r.i.id)+'</b>'+(nm?'<span class="sub">'+esc(nm)+'</span>':''),
+        'lightbox(\''+r.i.id+'\','+r.ix+')');
+    }).join('')+'</div>';
 }
 
 /* ───────── תמונות שלא שויכו לאף סעיף ─────────
