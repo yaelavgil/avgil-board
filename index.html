@@ -514,6 +514,23 @@ nav.bar .add:active{transform:scale(.95)}
    מכווץ זה רצועה של שבעה ימים. פתוח זה יום / שבוע / חודש.
    כשהוא פתוח הוא פורץ מרוחב ה-620 של הלוח, כי חודש ב-620 פיקסל
    הוא רשת של תאים צרים מדי מכדי לקרוא בהם משהו. */
+/* ───────── גג השיפוץ ─────────
+   יעל, 18.12: ״הכל בסוף צריך להיות תחת קורת גג אחת… מהמקום
+   המרכזי הזה נוכל להגיע לליקויים, למשימות פתוחות, לתשלומים ועוד.״
+   זה אינדקס דק ולא מיזוג — הנתונים נשארים איפה שהם, וכל שער
+   נושא מונה חי כדי שהגג לא יהפוך לתפריט שמתיישן. */
+.hub{margin:0 0 14px}
+.hub .hubh{display:flex;align-items:center;gap:7px;font-size:12.5px;
+ font-weight:800;color:var(--muted);margin:0 0 7px}
+.hub .hubh i{flex:1;height:1px;background:var(--line);font-style:normal}
+.hubg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hubg a,.hubg button{display:flex;flex-direction:column;gap:2px;text-align:right;
+ background:var(--card,#fff);border:1px solid var(--line);border-radius:13px;
+ padding:11px 12px;text-decoration:none;color:inherit;font-family:inherit;
+ font-size:14px;font-weight:800;cursor:pointer}
+.hubg a:active,.hubg button:active{filter:brightness(.97)}
+.hubg .n{font-size:12px;font-weight:700;color:var(--muted)}
+.hubg .wait{border-style:dashed;opacity:.75}
 .cal{margin:0 0 14px}
 .cal.open{width:min(96vw,1060px); margin-inline:calc(50% - min(48vw,530px))}
 .caltog{
@@ -786,6 +803,10 @@ body.ganttmode .pinned, body.ganttmode .sharebar, body.ganttmode .who{display:no
       <button class="catbtn" id="printbtn" title="ייצוא והדפסה">🖨</button>
     </div>
     <div class="offbar" id="offbar"></div>
+    <!-- גג השיפוץ יושב מעל הנעוצים ולא מתחתיהם: הנעוצים לבדם הם
+         כ-600px בטלפון, ולכן גג שמונח אחרי הכותרת נופל מתחת לקפל
+         ואי אפשר למצוא אותו — בדיוק הבעיה שהוא בא לפתור. -->
+    <section class="hub" id="hub"></section>
     <div class="pinned" id="pinned"></div>
   </header>
   <section class="cal" id="cal"></section>
@@ -1175,7 +1196,55 @@ function render(){
     new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
   /* בלו״ז המסננים של המשימות לא עושים כלום, אז הם יורדים מהמסך */
   document.body.classList.toggle('ganttmode',ui.tab==='gantt');
-  renderWho(); renderShare(); renderPinned(); renderCal(); renderDays(); renderBar(); renderBoard();
+  renderWho(); renderShare(); renderPinned(); renderHub(); renderCal(); renderDays(); renderBar(); renderBoard();
+}
+
+/* ───────── גג השיפוץ ─────────
+   ארבעה שערים אל מה שמפוזר היום בין דפים שאי אפשר למצוא.
+   🔴 אינדקס ולא מיזוג: שום נתון לא זז ממקומו, והשערים רק מצביעים.
+   המונים נקראים מאותו מסד שהדפים עצמם קוראים ממנו, כדי ששער
+   לא יוכל להראות מספר אחד בזמן שהדף מראה אחר. */
+let HUB={pend:true,open:0,pros:0};
+async function loadHubCounts(){
+  try{
+    const r=await fetch(DB+'/board/barak/items.json');
+    const d=r.ok?await r.json():null;
+    if(d&&typeof d==='object'){
+      const a=Object.keys(d).map(k=>d[k]).filter(Boolean);
+      HUB.open=a.filter(i=>!i.done).length;
+      HUB.pros=new Set(a.map(i=>String(i.pro||'').trim()).filter(Boolean)).size;
+    }
+  }catch(e){ /* בלי רשת השער עדיין נפתח — רק בלי מספר */ }
+  HUB.pend=false; renderHub();
+}
+function hubRenoTasks(){
+  /* מסנן את הלוח לשיפוץ במקום לקפוץ לדף אחר — המשימות כבר כאן. */
+  ui.cats=new Set(['reno']); ui.q='';
+  if(typeof renderCatRow==='function')renderCatRow();
+  render();
+  const b=document.getElementById('board');
+  if(b)b.scrollIntoView({block:'start',behavior:'smooth'});
+}
+function renderHub(){
+  const box=document.getElementById('hub'); if(!box)return;
+  const reno=tasks.filter(t=>t.cat==='reno'&&!t.done).length;
+  const num=v=>HUB.pend?'נטען…':v;
+  box.innerHTML='<div class="hubh"><span>🏗 השיפוץ במקום אחד</span><i></i></div>'
+   +'<div class="hubg">'
+   +'<a href="likuyim.html"><span>🔨 ליקויים ועבודות</span>'
+     +'<span class="n">'+num(HUB.open+' פתוחים')+'</span></a>'
+   +'<a href="likuyim.html"><span>👷 ספקים</span>'
+     +'<span class="n">'+num(HUB.pros+' בעלי מקצוע')+'</span></a>'
+   +'<button type="button" onclick="hubRenoTasks()"><span>✅ משימות השיפוץ</span>'
+     +'<span class="n">'+reno+' פתוחות</span></button>'
+   +'<button type="button" class="wait" onclick="hubPay()"><span>💰 תשלומים</span>'
+     +'<span class="n">ממתין להחלטה שלך</span></button>'
+   +'</div>';
+}
+function hubPay(){
+  /* השער קיים כדי שהגג יהיה שלם, אבל הוא עוד לא מצביע לשום מקום:
+     דף התשלומים הקיים ציבורי ומחזיק סכומים, וזו הכרעה של יעל. */
+  toast('התשלומים עוד לא על הלוח — יש סכומים בדף הקיים והוא ציבורי. שאלתי אותך על זה בכרטיס ״גג אחד לשיפוץ״.');
 }
 /* standing items live here instead of scrolling away with the list */
 /* a short WhatsApp nudge: what is late, what is today, and the link back */
@@ -3145,6 +3214,7 @@ addEventListener('resize',()=>{
   pullPlan();
   await pull();
   loadAllMeta().then(()=>{ if(!ui.editing)render(); });
+  loadHubCounts();
   /* לינק שמצביע על משימה אחת נפתח ישר עליה */
   if(deepTask&&byId(deepTask))openDetail(deepTask);
   if(!live)setInterval(pull,20000);          /* keep trying */
