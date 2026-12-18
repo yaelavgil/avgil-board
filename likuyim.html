@@ -2,30 +2,2230 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ליקויים לברק — עבר לדף חדש</title>
-<meta http-equiv="refresh" content="0;url=barak.html">
-<link rel="icon" href="favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ליקויים ועבודות שנשארו — אשל 57</title>
+<meta name="theme-color" content="#1c2733">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c2733'/%3E%3Cpath d='M41 14a9 9 0 0 0-11.6 11.6L14.8 40.2a4 4 0 1 0 5.6 5.6l14.6-14.6A9 9 0 0 0 46.6 19.6l-5 5-4.2-4.2 5-5A9 9 0 0 0 41 14z' fill='%23ffb547'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
- background:#f6f4f0;color:#1c2733;font-size:16px;line-height:1.6;padding:22px;
+:root{--bg:#f6f4f0;--card:#fff;--ink:#1c2733;--muted:#6a7482;--line:#e3ded6;--soft:#faf8f5;
+ --red:#c0392b;--redbg:#fdeceb;--amber:#b57300;--amberbg:#fff6e4;--green:#1e7a4a;--greenbg:#e9f6ef;
+ --blue:#2a5d8f;--bluebg:#eaf1f8;--gold:#ffb547;--head:#1c2733;--head2:#243242;--head3:#2f3f52}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:none}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Heebo","Assistant",Arial,sans-serif}
-.box{max-width:400px;text-align:center}
-h1{font-size:19px;margin:0 0 8px}
-p{color:#6a7482;font-size:14px;margin:0 0 18px}
-a.go{display:block;background:#1c2733;color:#fff;text-decoration:none;
- border-radius:11px;padding:13px;font-weight:700}
-a.old{display:inline-block;margin-top:16px;color:#6a7482;font-size:12.5px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+
+/* ───── top bars: these stay, so they must be thin ───── */
+.top{position:sticky;top:0;z-index:60;background:var(--head);color:#fff;
+ padding:calc(7px + env(safe-area-inset-top,0px)) 11px 0}
+.t1{display:flex;align-items:center;gap:7px}
+.t1 h1{margin:0;font-size:15px;font-weight:700;letter-spacing:-.2px;flex:1;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{background:transparent;color:#cfdae6;border:0;border-radius:8px;padding:4px 7px;font-size:15px;line-height:1}
+.ib:active{background:var(--head3);color:#fff}
+.ib.on{background:var(--gold);color:var(--ink)}
+.prog{height:4px;background:#36485c;border-radius:99px;margin:6px 0 4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.t2{font-size:11px;opacity:.8;display:flex;gap:9px;padding-bottom:6px;flex-wrap:wrap}
+.t2 b{font-weight:700;opacity:1}
+/* התמונות שחסר להן שיוך — כפתור קבוע בראש הדף, בכל מסך ובכל סינון.
+   קודם זה היה באנר שנעלם ברגע שסיננת לבעל מקצוע, ואז אי אפשר היה
+   למצוא את המסך בכלל. */
+.t2 .orb{flex:0 0 auto;background:var(--gold);color:var(--ink);border:0;
+ border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;opacity:1;
+ font-family:inherit;line-height:1.5}
+.t2 .orb:active{filter:brightness(.92)}
+/* העלאה מרובה — כפתור קבוע ליד מונה החוסרים, ולא פריט בתפריט בלבד.
+   זו הפעולה שנעשית בסיור עצמו, עם הטלפון ביד. */
+.t2 .orb.up{background:var(--ink);color:#fff}
+
+
+.tools{position:sticky;top:0;z-index:56;background:var(--bg);border-bottom:1px solid var(--line);
+ display:flex;align-items:center;gap:5px;padding:6px 10px;overflow-x:auto;scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.tools button,.tools select{flex:0 0 auto;border:1px solid var(--line);background:#fff;
+ border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted)}
+.tools button.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.tools .lk{border-color:var(--amber);color:var(--amber);font-weight:700}
+.tools .lk.on{background:var(--amber);border-color:var(--amber);color:#fff}
+.tools select{padding:3px 6px;border-radius:8px;background:var(--soft)}
+.tools .sp{flex:1 1 auto;min-width:4px}
+/* בעל המקצוע הוא הסינון הראשי בסיור, ולכן הוא ראשון ומודגש */
+.tools .pf{border-color:#c9d2db;background:var(--soft);color:var(--ink);font-weight:700;
+ max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools .pf.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
+
+/* ───── the list ───── */
+.gh{display:flex;align-items:center;gap:6px;margin:13px 2px 4px;font-size:12px;
+ color:var(--muted);font-weight:700}
+.gh:first-child{margin-top:2px}
+.gh i{flex:1 1 auto;height:1px;background:var(--line);font-style:normal}
+.gh u{text-decoration:none;font-weight:400;opacity:.8}
+/* כותרת קטגוריה שאפשר לפתוח ולסגור. בסגור היא נראית ככרטיס, כדי
+   שדף שנפתח ייראה כרשימת קטגוריות ולא כגלילה אחת. */
+.gh.gb{width:100%;background:transparent;border:0;text-align:right;cursor:pointer;
+ font-family:inherit;padding:0 2px}
+.gh.gb .cv{flex:0 0 auto;font-size:10px;opacity:.55;font-weight:400;width:10px}
+.gh.gb.shut{background:var(--card);border:1px solid var(--line);border-radius:11px;
+ padding:11px 11px;margin:7px 0 0;color:var(--ink);font-size:13.5px}
+.gh.gb.shut i{background:transparent}
+.gh.gb.shut u{color:var(--muted);font-size:11.5px}
+/* הפעולות שסוגרות תמונה — משניות, ולכן מתחת ל״סעיף חדש״ ולא לידו */
+.pfx{display:flex;gap:7px;margin-top:9px}
+.pfx button{flex:1 1 0;border-radius:10px;padding:9px;font-size:12.5px;font-family:inherit;
+ border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.pfx .d{border-color:#f0c4bf;color:var(--red)}
+/* מצב בחירה למחיקה מרובה */
+.selbar{display:flex;align-items:center;gap:7px;background:var(--redbg);border:1px solid #f0c4bf;
+ border-radius:11px;padding:8px 11px;margin:2px 0 8px}
+.selbar b{flex:1 1 auto;font-size:12.5px;color:var(--red)}
+.selbar button{flex:0 0 auto;border-radius:9px;padding:5px 11px;font-size:12px;font-family:inherit;
+ border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.selbar .d{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.row.sel{background:var(--redbg)}
+/* תיבת הבחירה גוברת על העיגול הירוק של ״בוצע״, אחרת סעיף שבוצע
+   נראה כאילו הוא כבר מסומן למחיקה. */
+.ck.pick,.done .ck.pick{border-radius:6px;background:transparent;border-color:#c3cad2}
+.ck.pick::after{content:""}
+.ck.pick.on,.done .ck.pick.on{background:var(--red);border-color:var(--red)}
+.ck.pick.on::after,.done .ck.pick.on::after{content:"✓";color:#fff;font-size:13px;font-weight:800;
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.allg{display:flex;justify-content:flex-start;margin:2px 2px 0}
+.allg button{background:transparent;border:0;color:var(--muted);font-size:11.5px;
+ padding:3px 2px;font-family:inherit;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:flex;gap:8px;align-items:flex-start;padding:7px 9px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.done{background:var(--soft)}
+.row.lack{box-shadow:inset 3px 0 0 var(--amber)}
+.ck{flex:0 0 auto;width:22px;height:22px;margin-top:1px;border-radius:50%;
+ border:2px solid #c3cad2;background:transparent;padding:0;position:relative}
+.ck:active{transform:scale(.88)}
+.done .ck{background:var(--green);border-color:var(--green)}
+.done .ck::after{content:"✓";color:#fff;font-size:13px;font-weight:800;
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.bd{flex:1 1 auto;min-width:0}
+/* כותרות מהרשימה החיה הן שורת מרקדאון ארוכה. בלי התיחום שורה אחת
+   תפסה שלוש, ורשימה של 114 הפכה לגלילה אינסופית. הטקסט המלא נשאר
+   בפירוט, במסך של הסעיף. */
+.ttl{font-size:14px;font-weight:600;line-height:1.35;display:-webkit-box;
+ -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pane .ttl{-webkit-line-clamp:unset;display:block}
+.done .ttl{text-decoration:line-through;color:var(--muted);font-weight:500}
+.ttl .sid{font-size:10.5px;font-weight:800;color:#9aa4b0;letter-spacing:.4px;margin-inline-end:3px}
+.mt{margin-top:2px;font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;
+ gap:1px 8px;align-items:center}
+.mt b{font-weight:700;color:#4a5560}
+.pill{font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.k-contract{background:var(--greenbg);color:var(--green)}
+.k-extra{background:var(--amberbg);color:var(--amber)}
+.k-warranty{background:var(--bluebg);color:var(--blue)}
+.k-unknown{background:var(--redbg);color:var(--red)}
+.th{flex:0 0 auto;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;
+ overflow:hidden;background:var(--soft);padding:0;position:relative}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .n{position:absolute;bottom:0;inset-inline-end:0;background:rgba(28,39,51,.85);color:#fff;
+ font-size:9px;font-weight:700;border-radius:5px 0 0 0;padding:0 4px}
+.th.empty{border-style:dashed;color:#b2bac3;font-size:15px;display:flex;align-items:center;justify-content:center}
+.done .th{opacity:.45}
+.gap{font-size:9.5px;font-weight:700;border-radius:999px;padding:1px 6px;background:var(--amberbg);color:var(--amber)}
+.empty-s{text-align:center;color:var(--muted);padding:30px 12px;font-size:13.5px}
+
+/* ───── banners ───── */
+.ban{width:100%;display:flex;align-items:center;gap:8px;border-radius:11px;padding:8px 11px;
+ margin-bottom:8px;font-size:12.5px;text-align:start;border:1px solid}
+.ban.am{background:var(--amberbg);border-color:#e4cd9f;color:var(--amber)}
+.ban.rd{background:var(--redbg);border-color:#f0c4bf;color:var(--red)}
+.ban b{flex:1 1 auto;font-size:12.5px}
+.ban span{flex:0 0 auto;opacity:.75;font-size:11.5px;white-space:nowrap}
+
+/* ───── full-screen panel: one screen per sub-task ───── */
+.ov{position:fixed;inset:0;z-index:200;background:rgba(18,25,33,.6);display:none;
+ align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.pane{display:flex;flex-direction:column;width:100%;max-width:640px;max-height:100%;
+ height:100%;background:var(--bg);overflow:hidden}
+@media(min-width:680px){.ov{align-items:center}
+ .pane{border-radius:16px;height:auto;max-height:90vh}}
+.ph{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:var(--head);color:#fff;
+ padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px}
+.ph .t{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700;overflow:hidden;
+ text-overflow:ellipsis;white-space:nowrap}
+.pb{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:11px 12px
+ calc(16px + env(safe-area-inset-bottom,0px))}
+.pf{flex:0 0 auto;background:var(--card);border-top:1px solid var(--line);display:flex;gap:7px;
+ padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px))}
+.pf button{flex:1 1 0;border:0;border-radius:10px;padding:11px;font-size:14px;font-weight:700}
+.pf .p{background:var(--ink);color:#fff}
+.pf .s{background:var(--line);color:var(--ink)}
+
+/* centred modal, for the short questions */
+.ov.mid{align-items:center;padding:16px}
+.ov.mid .pane{height:auto;max-width:360px;border-radius:14px;max-height:84vh}
+/* שכבה שנייה — שאלה על הפאנל שמתחתיה, ולכן מעליו */
+#ov2{z-index:230}
+#ov2 .pf{flex-wrap:wrap}
+#ov2 .pf button{flex:1 1 44%;padding:9px;font-size:13px}
+.ph .ib{white-space:nowrap}
+
+/* ───── the detail screen ───── */
+.hd{display:flex;gap:9px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+ border-radius:12px;padding:10px}
+.hd .ck{width:26px;height:26px}
+.hd .ttl{font-size:16px}
+.fields{margin-top:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.f{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);min-height:39px}
+.f:last-child{border-bottom:0}
+.f>i{flex:0 0 17px;font-style:normal;font-size:14px;text-align:center;opacity:.75}
+.f>label{flex:0 0 62px;font-size:11.5px;color:var(--muted);font-weight:700}
+.f>.v{flex:1 1 auto;min-width:0}
+.f select,.f input[type=text]{width:100%;border:0;background:transparent;font-size:13.5px;
+ padding:2px 0;appearance:none}
+.f select{background:var(--soft);border-radius:7px;padding:4px 7px}
+.f input.num{flex:0 0 66px;width:66px;border:1px solid var(--line);border-radius:7px;
+ padding:4px 7px;font-size:13.5px;text-align:center;background:#fff}
+.f .unit{flex:0 0 auto;font-size:11.5px;color:var(--muted)}
+.blk{margin-top:9px}
+.blk label{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin:0 2px 4px}
+.blk textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;
+ background:var(--card);padding:8px 10px;font-size:13.5px;line-height:1.55;resize:vertical}
+.blk.nt textarea{background:#fffdf6;border-color:#eadfc4}
+.src{font-size:11.5px;color:var(--muted);margin:9px 2px 0;line-height:1.5}
+
+/* ───── photos ───── */
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:7px;margin-top:6px}
+.pic{position:relative;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--soft)}
+.pic img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.pic .x{position:absolute;top:3px;inset-inline-end:3px;background:rgba(28,39,51,.82);color:#fff;
+ border:0;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:1;padding:0}
+.pic .cp{font-size:9.5px;color:var(--muted);padding:3px 4px;line-height:1.3;
+ max-height:26px;overflow:hidden}
+.addp{width:100%;border:1.5px dashed #c6ccd3;background:transparent;color:var(--muted);
+ border-radius:10px;padding:9px;font-size:13px;margin-top:7px}
+.addp.cam{border-color:var(--gold);background:#fffdf6;color:var(--ink);font-weight:600}
+
+/* ───── kebab menu ───── */
+.menu{position:fixed;inset:0;z-index:260;display:none}
+.menu.on{display:block}
+.menu .sc{position:absolute;inset:0;background:rgba(18,25,33,.35)}
+.menu .mb{position:absolute;background:var(--card);border-radius:12px;box-shadow:0 10px 34px rgba(18,25,33,.3);
+ padding:5px;min-width:186px;max-width:250px}
+.menu button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:transparent;
+ border-radius:8px;padding:9px 10px;font-size:13.5px;text-align:start}
+.menu button:active{background:var(--line)}
+.menu button.danger{color:var(--red)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.menu i{font-style:normal;flex:0 0 17px;text-align:center}
+
+/* ───── upload stage ───── */
+.up{display:flex;flex-direction:column;gap:8px}
+.ur{display:flex;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px}
+.ur.er{background:var(--redbg);border-color:#f0c4bf}
+.ut{flex:0 0 auto;width:62px;height:62px;border-radius:8px;overflow:hidden;background:var(--soft);
+ border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px}
+.ut img{width:100%;height:100%;object-fit:cover;display:block}
+.uf{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+.uf input,.uf select{width:100%;border:1px solid var(--line);border-radius:8px;padding:5px 7px;
+ font-size:12.5px;background:#fff}
+.un{font-size:10.5px;color:var(--muted);word-break:break-all}
+.spin{width:17px;height:17px;border:2.5px solid var(--line);border-top-color:var(--gold);
+ border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ───── lightbox ───── */
+.lb{position:fixed;inset:0;z-index:300;background:rgba(10,14,20,.95);display:none;
+ flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:70vh;border-radius:9px}
+.lb .cp{color:#dde3ea;font-size:12.5px;text-align:center;max-width:620px}
+.lb .nav{display:flex;gap:14px;align-items:center}
+.lb .nav button{background:#2f3f52;color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px}
+
+/* ───── gallery tab ───── */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:7px}
+.gal figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--soft)}
+.gal figcaption{font-size:10px;color:var(--muted);padding:4px 5px;line-height:1.35;
+ max-height:46px;overflow:hidden}
+/* הכותרת של התמונה היא הסעיף שהיא שייכת אליו. שם הקובץ, כשהוא שם
+   אמיתי ולא IMG_0044, יורד לשורה שנייה ודהויה. */
+.gal figcaption b{display:block;color:var(--text);font-weight:700}
+.gal figcaption .sub{display:block;font-weight:400;opacity:.72;margin-top:1px}
+/* בחירה מרובה בגלריה */
+.gal figure.pk{position:relative;cursor:pointer}
+.gal figure.pk.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.gal figure.pk .tick{position:absolute;top:6px;inset-inline-end:6px;width:20px;height:20px;
+ border-radius:6px;border:2px solid #fff;background:rgba(0,0,0,.28);display:flex;
+ align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;
+ box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.gal figure.pk.on .tick{background:var(--red);border-color:#fff}
+.selbar.gsb{position:sticky;top:0;z-index:55}
+.selbar.gsb b{font-size:12px}
+
+/* ───── רשימת החוסרים: שורה לכל תמונה, עריכה במקום ───── */
+.olist{display:flex;flex-direction:column;gap:7px}
+.orow{display:flex;gap:9px;background:var(--card);border:1px solid var(--line);
+ border-radius:12px;padding:8px}
+.orow.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.orow.rdy{border-color:#bfe0cd;background:var(--greenbg)}
+.oth{flex:0 0 auto;width:74px;height:74px;padding:0;border:1px solid var(--line);
+ border-radius:9px;overflow:hidden;background:var(--soft);position:relative}
+.oth img{width:100%;height:100%;object-fit:cover;display:block}
+.oth .tick{position:absolute;top:4px;inset-inline-end:4px;width:19px;height:19px;
+ border-radius:50%;background:#fff;border:1px solid var(--line);font-size:11px;
+ display:flex;align-items:center;justify-content:center}
+.orow.on .oth .tick{background:var(--red);color:#fff;border-color:#fff}
+.oth .dt{position:absolute;bottom:0;inset-inline:0;background:rgba(28,39,51,.62);
+ color:#fff;font-size:9.5px;font-weight:400;padding:1px 0;text-align:center}
+.obd{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+.oti{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;
+ font-size:13.5px;background:var(--card)}
+.osl{display:flex;gap:5px}
+.osl select{flex:1 1 0;min-width:0;border:1px solid var(--line);border-radius:8px;
+ padding:5px 6px;font-size:12px;background:var(--card)}
+.oac{display:flex;align-items:center;gap:5px}
+.oac i{font-style:normal;font-size:11px;white-space:nowrap;overflow:hidden;
+ text-overflow:ellipsis;flex:1 1 auto;min-width:0}
+.oac .mis{color:var(--red)}
+.oac .rdy{color:var(--green);font-weight:700}
+.oac button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);
+ border-radius:8px;padding:4px 8px;font-size:11.5px}
+.oac .ok{font-weight:700;min-width:36px;font-size:13px}
+.oac .ok.hot{background:var(--green);border-color:var(--green);color:#fff}
+.pdall{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:54;
+ margin:9px 0 2px}
+.pdall button{width:100%;border:1px solid var(--green);background:var(--green);color:#fff;
+ border-radius:11px;padding:10px;font-size:14px;font-weight:700;
+ box-shadow:0 4px 14px rgba(30,122,74,.28)}
+
+/* ───── days tab ───── */
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-bottom:8px}
+.day.urg{border-color:#e9b7b0;background:var(--redbg)}
+.day h4{margin:0 0 2px;font-size:14.5px}
+.day .nu{font-size:11.5px;color:var(--muted)}
+.day .wy{font-size:12.5px;margin:5px 0 0}
+.bl{font-size:11.5px;background:var(--soft);border:1px solid var(--line);border-radius:7px;
+ padding:3px 7px;margin:4px 0 0;display:block}
+.day.urg .bl{background:#fff}
+
+.toast{position:fixed;bottom:16px;inset-inline-start:50%;transform:translateX(50%);
+ background:var(--ink);color:#fff;padding:8px 15px;border-radius:999px;font-size:13px;z-index:400;
+ opacity:0;pointer-events:none;transition:opacity .2s;max-width:86vw;text-align:center}
+.toast.on{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:14px 10px 24px}
+footer a{color:var(--blue)}
+.hint{font-size:11.5px;color:var(--muted);background:var(--soft);border-radius:8px;
+ padding:6px 9px;margin-top:9px;line-height:1.55}
 </style>
 </head>
 <body>
-<div class="box">
-  <h1>🔨 רשימת הליקויים עברה לדף אחד</h1>
-  <p>כל מה שהיה כאן נמצא שם, ועוד — קטגוריות, מיקומים וסינון לפי בעל מקצוע.<br>
-     התמונות שהעלית נשארו במקומן.</p>
-  <a class="go" href="barak.html">פתיחת הדף החדש ›</a>
-  <a class="old" href="likuyim-classic.html">לדף הישן, אם צריך משהו ממנו</a>
+
+<div class="top">
+  <div class="t1">
+    <h1>🔨 ליקויים ועבודות שנשארו</h1>
+    <button class="ib" id="bGal"  title="גלריית התמונות" aria-label="גלריית התמונות">📷</button>
+    <button class="ib" id="bDays" title="ימי עבודה" aria-label="ימי עבודה">📅</button>
+    <button class="ib" id="bMenu" title="עוד" aria-label="עוד">⋯</button>
+  </div>
+  <div class="prog"><i id="pb"></i></div>
+  <div class="t2" id="t2"></div>
 </div>
-<script>location.replace('barak.html');</script>
+
+
+<div class="tools" id="tools"></div>
+
+<main id="app"><div class="empty-s">טוען…</div></main>
+<footer id="foot"></footer>
+
+<div class="ov" id="ov"><div class="pane" id="pane"></div></div>
+<div class="ov mid" id="ov2"><div class="pane" id="pane2"></div></div>
+<div class="menu" id="menu"></div>
+<div class="lb" id="lb"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileIn" accept="image/*" multiple style="display:none">
+
+<script>
+/* ══════════════════════════════════════════════════════════════════════
+   עבודות שנשארו לברק — דף אחד, כתובת ציבורית, בלי חשבון.
+   מאחד שלוש רשימות שהיו במקביל: הארטיפקט הפרטי (87 סעיפים),
+   likuyim.html (הרשימה החיה של רועי) ו-bedek.html הישן.
+
+   אחסון — אותו Firebase שהלוח עובד מולו, ב-REST, בלי SDK ובלי התחברות:
+     board/barak/items/<id>   הסעיף עצמו. מסמך לכל סעיף, ולכן שני טלפונים
+                              שעורכים סעיפים שונים לא דורסים זה את זה.
+     board/barak/pros         רשימת בעלי המקצוע. יעל מוסיפה מהדף.
+     board/locs               רשימת המיקומים — אותו צומת ש-likuyim.html
+                              כבר כותב אליו, כדי שלא תהיינה שתי רשימות.
+     board/files/<fid>        התמונה המלאה 1600px — נטענת רק בלחיצה.
+     board/thumbs/<fid>       240px — זה מה שמוצג ברשימה.
+     board/filemeta/<grp>/... מטא-דאטה בלבד. התמונות של סעיף נגזרות מכאן
+                              ולא נשמרות על הסעיף — ולכן תמונה שרועי מעלה
+                              מהדף הישן מופיעה כאן מיד, בלי מיזוג.
+
+   מה לא נמצא כאן בכוונה: סכומי חוזה, עמודת מחיר, תמחור לפי סעיף.
+   הם נשארו בריפו הפרטי barak-works. הדף הזה ציבורי.
+   ══════════════════════════════════════════════════════════════════════ */
+
+const DB='https://home-picks-47450-default-rtdb.europe-west1.firebasedatabase.app';
+const INODE  = DB+'/board/barak/items';
+const PRONODE= DB+'/board/barak/pros';
+const SEEDV  = DB+'/board/barak/seedV';
+const LOCNODE= DB+'/board/locs';
+const FDATA  = DB+'/board/files', FTHUMB=DB+'/board/thumbs', FMETA=DB+'/board/filemeta';
+/* תיוק של תמונה שאינה שייכת לסעיף מסוים: קטגוריה, מיקום וכותרת.
+   רשומה אחת לכל תמונה, ולכן אין כפילות ואין קבוצות מקבילות. */
+const PMNODE = DB+'/board/barak/picmeta';
+/* קטגוריות שיעל מוסיפה מתוך הדף. הן מצטרפות לקטגוריות של הזרע,
+   ומשמשות את מסך הסעיף ואת רשימת התמונות — רשימה אחת לשניהם. */
+const CATNODE= DB+'/board/barak/cats';
+/* הרשימה החיה של רועי. ממשיכים לקרוא ממנה בכל טעינה — מיזוג לפי k,
+   ולכן אפשר להריץ אותו שוב ושוב, ופריט שרועי הוסיף אחרי הטעינה הקודמת
+   נכנס בטעינה הבאה ולא נמחק אף פעם. */
+const BTASK='ong-barak';
+const BNODE=DB+'/board/tasks/'+BTASK;
+
+const SEED={"seedV":3,"built":"2026-12-15","cats":[{"id":"a","name":"איטום ונזילות","icon":"💧","note":"סעיף בחוזה: ״איטום — מסביב לבית, חדרים רטובים, מרפסת שמש״."},{"id":"b","name":"שליכט חיצוני","icon":"🧱","note":"סעיף בחוזה: ״שליכט צבעוני חיצוני — רשתות, דבק, פיגומים״. הפיגומים בתוך המחיר — לגרור אותם פעמיים זה לשלם פעמיים בזמן."},{"id":"c","name":"צבע ושפכטל","icon":"🎨","note":"סעיף בחוזה: ״צבע פנים כולל שפכטל״. שפכטל צריך לייבש לפני צבע — שני ימים נפרדים."},{"id":"d","name":"המקלחות","icon":"🚿","note":"סעיף בחוזה: ״חיפוי וריצוף מקלחות כולל כניסה״."},{"id":"p","name":"ריצוף","icon":"🧩","note":"בלטות, שיפולים ומישקים — בתוך הבית ובחוץ."},{"id":"e","name":"גמר כללי","icon":"🔩","note":"מסגרות, משקופים, בליטות ופירוקים — עבודות קטנות של אותה יד."},{"id":"f","name":"מטבח","icon":"🍳","note":"חיפוי פישבון, כיור וכיריים."},{"id":"g","name":"חשמל — קרלוס","icon":"⚡","note":"כל החשמל — ההצעה המקורית ועוד תוספת שסוכמה בנפרד. קרלוס."},{"id":"h","name":"אינסטלציה","icon":"🚰","note":"סעיף בחוזה: ״אינסטלציה — לפי מפרט״."},{"id":"i","name":"אלומיניום — מחמוד","icon":"🪟","note":"תוספת מחוץ להצעה המקורית. הרשתות בתוך המפרט — ״רשתות שקופות״."},{"id":"z","name":"לא ברק — ספקים","icon":"🚫","note":"לא בחוזה של ברק, והוא לא שולט בזמנים שלהם. אי אפשר לשבץ אותם ליום של ברק."}],"days":[{"id":"d1","name":"יום האיטום","urgent":true,"why":"זה לא גמר, זו תקלה פעילה. כל גשם נוסף מגדיל את הנזק ואת העלות.","blockers":[{"t":"חלון מזג אוויר יבש","w":"—"},{"t":"אין תיעוד שברק בכלל עודכן על הנזילות","w":"יעל/רועי"}]},{"id":"d2","name":"יום השליכט החיצוני","urgent":false,"why":"זה היום שדורש פיגומים, והפיגומים בתוך המחיר. לגרור אותם פעמיים זה לשלם פעמיים בזמן.","blockers":[{"t":"אישור הגוון והטקסטורה — NWC 033 / T-120 מול ה-0201 שנאמר ב-26.8","w":"ברק"},{"t":"גשם","w":"—"}]},{"id":"d3","name":"יום השפכטל ותיקוני הטיח","urgent":false,"why":"אותו כלי, אותו חומר, וכל הבית.","blockers":[{"t":"Q5 — אין הכנה לדלת פנימית לממ״ד","w":"ברק"}]},{"id":"d4","name":"יום הצבע","urgent":false,"why":"לא אותו יום כמו השפכטל — שפכטל צריך לייבש לפני צבע. חייב יום הפרדה אחד לפחות מיום 3. זה הדבר היחיד בתוכנית שאי אפשר לדחוס.","blockers":[{"t":"הגוונים מספר הבית + דגימת צבע במקום, כפי שכתוב על גיליון הגוונים עצמו","w":"יעל"}]},{"id":"d5","name":"יום המקלחות","urgent":false,"why":"אותו אזור, אותה קרמיקה, ואותו אינסטלטור ברגע שהוא כבר שם.","blockers":[{"t":"Q8 — שני מאריכי האינטרפוץ הוזמנו ולא הגיעו. לוודא שהם בבית לפני שקובעים את היום","w":"גל, א.א קרמיקה"}]},{"id":"d6","name":"יום הגמר הקטן","urgent":false,"why":"כולן עבודות קטנות של אותה יד — חיתוך, ליטוש, הדבקה, פירוק. אין טעם לפזר אותן על חמישה ביקורים.","blockers":[{"t":"תריס המזגן (E1) — הסעיף היחיד כאן בלי מקור מחיר","w":"ברק"}]},{"id":"d7","name":"יום חיפוי המטבח","urgent":false,"why":"עבודת קרמיקה אחת, אזור אחד.","blockers":[{"t":"להזמין השלמת קרמיקה מגל — זמן האספקה לא תלוי בכלום, אז להזמין עכשיו ולא ביום ההתקנה","w":"גל, א.א קרמיקה"}]},{"id":"d9","name":"יום החשמל","urgent":false,"why":"זה קרלוס, וכל ביקור שלו שעולה לנקודה אחת הוא ביקור מבוזבז.","blockers":[{"t":"Q17 — 220V או 12V בגינה המערבית","w":"ברק"},{"t":"24 גופי תאורה חסרים ומעלי אקספרס לא הוזמן כלום — אפשר להתקין רק מה שקיים","w":"יעל"},{"t":"Q28 — אין מנדף ואין שאיבה (״חוסם גמר״)","w":"רעות + נופר"},{"t":"עיבוי השיש ל-16 מ״מ — מה שהותקן הוא 12 מ״מ","w":"השיש"},{"t":"Q27 — אין שקע לעבודה על משטח האי","w":"ברק + רעות"}]},{"id":"d10","name":"יום האינסטלציה","urgent":false,"why":"אחרי יום החשמל — מחמם המים תלוי בשקע מ-G5.","blockers":[]},{"id":"d11","name":"יום האלומיניום","urgent":false,"why":"מחמוד. ביקור אחד שסוגר את כל הפתחים.","blockers":[{"t":"רשת חלון המדרגות — היחיד בתוכנית בלי רשת, ״יש לאפשר פתיחת כנף מלאה״. לסגור איך מתקינים בלי לחסום","w":"מחמוד"}]},{"id":"d0","name":"ללא יום","urgent":false,"why":"פריטים שלא שובצו ליום, או שאינם של ברק.","blockers":[]}],"items":[{"id":"A1","cat":"a","day":"d1","title":"נזילות בכל שטח הפרגולה","kind":"warranty","hours":6,"who":"ברק","pro":"ברק","src":"צ׳אט 30.11.2026, 22:53","desc":"מים בתוך הפרגולה. המקור לפי רועי (1.12, 7:49) הוא הגג ולא סגירת החורף.","notes":"","loc":"פרגולה","done":false,"pics":[{"seedPath":"barak-files/a1-pergola-leak.jpg","name":"הפרגולה בלילה הגשום — יעל, 30.11 22:53"}],"origin":"artifact"},{"id":"A2","cat":"a","day":"d1","title":"שלולית בחדר השינה","kind":"warranty","hours":3,"who":"ברק","pro":"ברק","src":"צ׳אט 1.12.2026, 7:49","desc":"איתור המקור ואיטום.","notes":"","loc":"קומה עליונה - חדר הורים","done":false,"pics":[],"origin":"artifact"},{"id":"A3","cat":"a","day":"d1","title":"טפטוף בחדר הארונות","kind":"warranty","hours":2,"who":"ברק","pro":"ברק","src":"צ׳אט 1.12.2026, 12:28","desc":"⚠️ לא אומת. רועי: ״יש מצב ש…״, ובהמשך ״לא יודע בוודאות שזה מנזילה… אולי מהחלון״.","notes":"","loc":"חדר ארונות","done":false,"pics":[],"origin":"artifact"},{"id":"A4","cat":"a","day":"d1","title":"איטומים ביסודות","kind":"contract","hours":4,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"ליד המדרגות · מתחת לחלון הילדים · קיר הממ״ד.","notes":"","loc":"היקף הבית","done":false,"pics":[],"origin":"artifact"},{"id":"A5","cat":"a","day":"d1","title":"בלטה משוחררת בקצה הפרגולה","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10 · ספר הבית","desc":"","notes":"","loc":"פרגולה","done":false,"pics":[],"origin":"artifact"},{"id":"E11","cat":"a","day":"d1","title":"כתם בטון ביציאה לפרגולה","kind":"warranty","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"פרגולה","done":false,"pics":[],"origin":"artifact"},{"id":"B1","cat":"b","day":"d2","title":"שליכט — המרפסת העליונה","kind":"contract","hours":3,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10, §השלמות שליכט","desc":"","notes":"","loc":"קומה עליונה - מרפסת","done":false,"pics":[],"origin":"artifact"},{"id":"B2","cat":"b","day":"d2","title":"שליכט — מעל הכניסה","kind":"contract","hours":2,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - כניסה","done":false,"pics":[],"origin":"artifact"},{"id":"B3","cat":"b","day":"d2","title":"שליכט — היסודות","kind":"contract","hours":4,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"היקף הבית.","notes":"","loc":"היקף הבית","done":false,"pics":[],"origin":"artifact"},{"id":"B4","cat":"b","day":"d2","title":"שליכט — בסיס חלון המקלחת הכללית","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"pics":[],"origin":"artifact"},{"id":"B5","cat":"b","day":"d2","title":"שליכט — ההכנה לתריס בחלון המדרגות, מבחוץ","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"מדרגות","done":false,"pics":[],"origin":"artifact"},{"id":"B6","cat":"b","day":"d2","title":"שליכט — משקוף דלת הכניסה","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - כניסה","done":false,"pics":[],"origin":"artifact"},{"id":"B7","cat":"b","day":"d2","title":"שליכט — הרצועה הנמוכה מעל הבטון ליד הכניסה, לכיוון השיחים","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - כניסה","done":false,"pics":[],"origin":"artifact"},{"id":"B8","cat":"b","day":"d2","title":"שליכט — בסיס הדלת האחורית מבחוץ, מאחורי הפתיחה","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"צד צפוני (גינה אחורית)","done":false,"pics":[],"origin":"artifact"},{"id":"C1","cat":"c","day":"d3","title":"תיקון שפכטל — רום המדרגה הראשונה","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"מדרגות","done":false,"pics":[],"origin":"artifact"},{"id":"C2","cat":"c","day":"d3","title":"תיקון שפכטל — מעל משקוף המקלחת הכללית","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"pics":[],"origin":"artifact"},{"id":"C3","cat":"c","day":"d3","title":"תיקון שפכטל — גריל המזגן בסלון","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - סלון","done":false,"pics":[],"origin":"artifact"},{"id":"C4","cat":"c","day":"d3","title":"תיקון שפכטל — מתחת למדרגות","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה מתחת למדרגות","done":false,"pics":[],"origin":"artifact"},{"id":"C5","cat":"c","day":"d3","title":"תיקון שפכטל — חיבור הקורות לקיר בחדר ההורים","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר הורים","done":false,"pics":[],"origin":"artifact"},{"id":"C9","cat":"c","day":"d3","title":"הקיר שנפתח ליד המקרר","kind":"contract","hours":3,"who":"ברק","pro":"ברק","src":"צ׳אט 17.11.2026","desc":"נשבר ב-17.11 לצורך תשתית — סגירה, שפכטל וצבע.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"C6","cat":"c","day":"d4","title":"פס הקיר מאחורי דלת הממ״ד — לא נצבע כלל","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"pics":[],"origin":"artifact"},{"id":"C7","cat":"c","day":"d4","title":"צביעת הקורות בקומה העליונה","kind":"contract","hours":4,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - פינת משפחה","done":false,"pics":[],"origin":"artifact"},{"id":"C8","cat":"c","day":"d4","title":"המקלחת הכללית — אין שם צבע בכלל","kind":"contract","hours":3,"who":"ברק","pro":"ברק","src":"צ׳אט 1.12.2026, 15:19","desc":"רועי: ״גם זה לא אזור שיש לנו בו כבר צבע״.","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"pics":[],"origin":"artifact"},{"id":"C11","cat":"c","day":"d3","title":"חור פתוח בין המשקוף לפאנל — פינה שמאלית תחתונה של פתח הממ״ד","kind":"contract","hours":1,"who":"ברק","pro":"ברק","src":"יעל, 4.12.2026 (צילום)","desc":"פער שלא מולא ולא נסגר בין קצה המשקוף התחתון לפאנל. ❓ לברר של מי הגמר סביב פתח הממ״ד — ברק או לב (ספק דלתות וחלונות הממ״ד).","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"pics":[{"seedPath":"barak-files/mmd-door-frame.jpg","name":"פתח הממ״ד מכיוון הסלון — יעל, 4.12"}],"origin":"artifact"},{"id":"C12","cat":"c","day":"d4","title":"משקוף פתח הממ״ד — כתמים ושפשופים לכל אורך הצד השמאלי","kind":"contract","hours":2.5,"who":"ברק","pro":"ברק","src":"יעל, 4.12.2026 (צילום)","desc":"כתמים אפורים/שחורים ושפשופים לאורך כל הצד השמאלי, וגמר גס בחלק התחתון. דורש שפכטל, שיוף וצבע לכל אורך המשקוף. 📌 קשור ל-C6 (פס הקיר מאחורי דלת הממ״ד שלא נצבע) — אותו אזור, אותו ביקור.","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"pics":[],"origin":"artifact"},{"id":"C13","cat":"c","day":"d4","title":"קורת העץ הגולמית החשופה מעל פתח הממ״ד","kind":"unknown","hours":1,"who":"ברק","pro":"ברק","src":"יעל, 4.12.2026 (צילום)","desc":"קורת עץ לא צבועה מעל המשקוף הלבן. ❓ לשאול אם היא אמורה להישאר חשופה (כמו הקורות בקומה העליונה) או להיצבע — זו החלטה של נופר, לא תקלה.","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"pics":[],"origin":"artifact"},{"id":"E13","cat":"e","day":"d6","title":"סף פתח הממ״ד — רצועת מלט גסה חשופה","kind":"unknown","hours":2,"who":"❓ ברק / יעקב (פרקט)","pro":"ברק","src":"יעל, 4.12.2026 (צילום)","desc":"רצועת מלט/טיח גסה לרוחב כל הסף, עם חורים ושאריות. אין פרקט ואין פרופיל מעבר. ❓ לברר אם הסף הוא של ברק (״מפתן כניסה לממ״ד״ בצ׳ק ליסט — E3) או של יעקב הפרקט, שהשאיר ממילא פרופילי מעבר בשאר הבית.","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"pics":[],"origin":"artifact"},{"id":"D1","cat":"d","day":"d5","title":"ללכלוכים וטפטופים על הקרמיקה בכל המקלחות","kind":"warranty","hours":3,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"רצפה וקירות.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"D2","cat":"d","day":"d3","title":"פתח פתוח בתקרת הגבס במקלחת ההורים — לסגור","kind":"contract","hours":2,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"pics":[],"origin":"artifact"},{"id":"D3","cat":"d","day":"d5","title":"קופסת ביקורת בלי מכסה ליד האסלה במקלחת ההורים","kind":"contract","hours":0.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"pics":[],"origin":"artifact"},{"id":"D4","cat":"d","day":"d5","title":"מלבן הניקוז במקלחת ההורים — הריצוף לא נכון","kind":"warranty","hours":3,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"pics":[],"origin":"artifact"},{"id":"D5","cat":"d","day":"d5","title":"אין ריצוף בניקוז מקלחת האורחים","kind":"contract","hours":2,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה אורחים","done":false,"pics":[],"origin":"artifact"},{"id":"D6","cat":"d","day":"d5","title":"אסלה רופפת במקלחת הכללית","kind":"warranty","hours":1,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"pics":[],"origin":"artifact"},{"id":"D7","cat":"d","day":"d5","title":"רעש בסגירת הדוש בהורים · צינור ארוך בדוש","kind":"warranty","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"pics":[],"origin":"artifact"},{"id":"D8","cat":"d","day":"d5","title":"אינטרפוץ מקלחת האורחים","kind":"contract","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10 · Q8","desc":"🚧 חוסם: שני מאריכי האינטרפוץ הוזמנו מגל ועדיין לא הגיעו.","notes":"","loc":"קומה תחתונה - חדר רחצה אורחים","done":false,"pics":[],"origin":"artifact"},{"id":"E1","cat":"e","day":"d6","title":"תריס המזגן","kind":"unknown","hours":3,"who":"ברק","pro":"ברק","src":"צ׳אט 23.11.2026, 15:56","desc":"יעל: ״ברק צריך לעשות״. לא מצאתי לו סעיף — לא בהצעה המקורית ולא ב-14 שורות התוספות. בצילום נראה הפתח הפתוח מעל קיר הבריקים.","notes":"","loc":"","done":false,"pics":[{"seedPath":"barak-files/e1-ac-opening.jpg","name":"הפתח מעל קיר הבריקים — רועי, 23.11 15:42"}],"origin":"artifact"},{"id":"E2","cat":"e","day":"d3","title":"משקוף בין חדר השינה לחדר הארונות","kind":"contract","hours":2,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה עליונה - חדר הורים","done":false,"pics":[],"origin":"artifact"},{"id":"E3","cat":"e","day":"d3","title":"מפתן הכניסה לממ״ד + משקוף הממ״ד","kind":"contract","hours":3,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10 · Q5","desc":"בצ׳ק ליסט: ״לחדש איכשהו?״. 🚧 חוסם: Q5 — אין הכנה לדלת פנימית לממ״ד.","notes":"","loc":"קומה תחתונה - ממ״ד","done":false,"pics":[],"origin":"artifact"},{"id":"E4","cat":"e","day":"d3","title":"לפרק את ארון החשמל הישן","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"E5","cat":"e","day":"d6","title":"מוט ברזל מכופף יוצא מהרצפה באי","kind":"warranty","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"E6","cat":"e","day":"d6","title":"מוט מזדקר מהיסודות, מאחורי החלון הישן מתחת לחלון המדרגות","kind":"warranty","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"היקף הבית","done":false,"pics":[],"origin":"artifact"},{"id":"E7","cat":"e","day":"d6","title":"משהו מזדקר לכיוון החניה","kind":"unknown","hours":0.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"בצ׳ק ליסט בסימן שאלה: ״לפרוז׳קטור / מצלמה?״","notes":"","loc":"חנייה","done":false,"pics":[],"origin":"artifact"},{"id":"E8","cat":"e","day":"d6","title":"בליטת מדה בין המקרר לאי","kind":"warranty","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"E9","cat":"e","day":"d6","title":"הדבקת האמבטיה למקום","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"E10","cat":"e","day":"d6","title":"פס השיש בויטרינה — לנקות, ואולי לחפות","kind":"contract","hours":1.5,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - סלון","done":false,"pics":[],"origin":"artifact"},{"id":"E12","cat":"e","day":"d6","title":"צ׳יפ שבור בקרמיקה ליד הדלת האחורית במטבח","kind":"warranty","hours":1,"who":"ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"F1","cat":"f","day":"d7","title":"השלמת חיפוי הפישבון במטבח","kind":"contract","hours":6,"who":"ברק","pro":"ברק","src":"צ׳אט 15.11.2026","desc":"הוכרע 15.11: לעצור משמאל למתגים, להמשיך לקיר שליד בגובה 50 ס״מ, ולסגור מלמעלה בפס אלומיניום לבן. ספייסרים 2 מ״מ. אחרי החיפוי — להחליט רובה לבנה או אפורה (נופר, 17.11; ורועי אמר 19.11 ״לבנה, עדין יותר״).","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[{"seedPath":"barak-files/f1-switches.jpg","name":"החיפוי סביב המתגים — רועי, 15.11 15:22"},{"seedPath":"barak-files/f1-wall.jpg","name":"הקיר שבשאלה ״הריצוף ממשיך?״ — רועי, 15.11 15:23"}],"origin":"artifact"},{"id":"F2","cat":"f","day":"d7","title":"החומר לפישבון — לספור, למדוד ולהזמין","kind":"extra","hours":0,"who":"גל, א.א קרמיקה","pro":"","src":"מקור-אמת §1ג","desc":"זמן האספקה לא תלוי בשום דבר אחר. להזמין עכשיו, לא ביום ההתקנה.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"F4","cat":"f","day":"d9","title":"התקנת הכיור והכיריים","kind":"contract","hours":4,"who":"ברק + קרלוס","pro":"ברק","src":"צ׳אט 16.11.2026","desc":"🔴 לפני כן: לוודא עיבוי שיש ל-≥16 מ״מ (הותקן 12 מ״מ) · שקע תלת-פאזי · Q28 מנדף.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"F3","cat":"f","day":"d0","title":"חיפוי קיר הטלוויזיה — בריקים","kind":"extra","hours":0,"who":"המתקין של הבריקים","pro":"","src":"צ׳אט 18–19.11.2026","desc":"✅ בוצע 19.11.2026. רועי, 18.11: ״המתקין של הבריקים מגיע ב-7:00״; 19.11: ״80% מהקיר מוכן״, ואז ״בנה קונסטרוקציה מעץ כדי לשים את האבנים שלמעלה״. בצילום של 23.11 הקיר גמור והקמין עליו. ⚠️ Q30/Q31 במקור-אמת עדיין פתוחות — אבל הן שאלת תמחור, לא שאלת ביצוע.","notes":"","loc":"","done":true,"pics":[{"seedPath":"barak-files/e1-ac-opening.jpg","name":"הקיר הגמור עם הקמין — 23.11"}],"origin":"artifact"},{"id":"G1","cat":"g","day":"d9","title":"גופי תאורה שלא דולקים, בעיקר ליד הדלת","kind":"contract","hours":2,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"🔴 מסומן דחוף.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"G2","cat":"g","day":"d9","title":"שקע תלת-פאזי לכיריים","kind":"contract","hours":3,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"🔴 דחוף. נדרש גם חור בדופן המטבח.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"G3","cat":"g","day":"d9","title":"כבל חשמל יוצא מהעמוד בארון הכניסה — חי או מת?","kind":"contract","hours":1.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"הארון נסגר עם הכול בפנים.","notes":"","loc":"קומה תחתונה - כניסה","done":false,"pics":[],"origin":"artifact"},{"id":"G4","cat":"g","day":"d9","title":"שקע + USB לאי · שקעים ומתג בפינת הקפה · שקע למנגל","kind":"contract","hours":4,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס · Q27","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"G5","cat":"g","day":"d9","title":"שקע חשמל ותקשורת למחמם המים","kind":"contract","hours":1.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"G6","cat":"g","day":"d9","title":"חשמל בפרגולה בצד העמודים · מתגי התנורים","kind":"contract","hours":3,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"להחליף את מתגי התנורים בפרגולה · המתגים בחוץ הפוכים שמאל-ימין.","notes":"","loc":"פרגולה","done":false,"pics":[],"origin":"artifact"},{"id":"G7","cat":"g","day":"d9","title":"חשמל לשער הכניסה","kind":"contract","hours":2,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"צד דרומי (גינה קדמית)","done":false,"pics":[],"origin":"artifact"},{"id":"G8","cat":"g","day":"d9","title":"מתג תריס חשמלי הפוך למעלה-למטה","kind":"warranty","hours":0.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"G9","cat":"g","day":"d9","title":"מקלחת הורים — מתג אחד לכל הנורות במקום שניים","kind":"warranty","hours":1.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"קומה עליונה - חדר רחצה","done":false,"pics":[],"origin":"artifact"},{"id":"G10","cat":"g","day":"d9","title":"שקעי טלוויזיה ותקשורת נמוכים מדי בחדר האורחים","kind":"warranty","hours":2,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"קומה תחתונה - חדר אורחים","done":false,"pics":[],"origin":"artifact"},{"id":"G11","cat":"g","day":"d9","title":"שקע חוץ רופף בחזית המזרחית ליד הפינג-פונג","kind":"warranty","hours":0.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"G12","cat":"g","day":"d9","title":"חשמל בפינה הפריזאית — לבדיקה","kind":"contract","hours":1,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"רשימת קרלוס 29.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"G13","cat":"g","day":"d9","title":"חיתוך חשמל בחדר הארונות לכיוון המקלחת, לחימום רצפתי","kind":"unknown","hours":1.5,"who":"קרלוס","pro":"חשמלאי קרלוס","src":"צ׳ק ליסט 11.10","desc":"החימום הרצפתי אינו ספק של ברק.","notes":"","loc":"חדר ארונות","done":false,"pics":[],"origin":"artifact"},{"id":"H1","cat":"h","day":"d10","title":"ברז ¾ מאחורי המקרר","kind":"contract","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"H2","cat":"h","day":"d10","title":"ברז ¾ לתמי 4 למעלה","kind":"contract","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"H3","cat":"h","day":"d10","title":"ברז גינה למרפסת","kind":"contract","hours":1.5,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"H4","cat":"h","day":"d10","title":"בכל הברזים לוודא חם בשמאל וקר בימין","kind":"warranty","hours":2,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"H5","cat":"h","day":"d10","title":"ברז פריסטנדינג רופף","kind":"warranty","hours":1,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"H6","cat":"h","day":"d10","title":"לחץ מים גבוה מדי בברז חדר האורחים","kind":"warranty","hours":1,"who":"אינסטלטור של ברק","pro":"ברק","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר אורחים","done":false,"pics":[],"origin":"artifact"},{"id":"I1","cat":"i","day":"d11","title":"רשתות בכל החלונות","kind":"contract","hours":6,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"ספר הבית 24.11","desc":"כולל הממ״ד והמדרגות. ✅ נבדק 24.11: מעולם לא היתה רשת באף חלון — זה סעיף אספקה שלא בוצע, לא נזק ולא אובדן.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"I2","cat":"i","day":"d11","title":"חלון המקלחת הכללית עקום ונפתח לא חלק","kind":"warranty","hours":2,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - חדר רחצה כללי","done":false,"pics":[],"origin":"artifact"},{"id":"I3","cat":"i","day":"d11","title":"ידית לדלת הכניסה","kind":"contract","hours":1,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - כניסה","done":false,"pics":[],"origin":"artifact"},{"id":"I4","cat":"i","day":"d11","title":"רשת הויטרינה — אצבעות נתקעות במסגרת · מחזיר רשת","kind":"warranty","hours":2,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"קומה תחתונה - סלון","done":false,"pics":[],"origin":"artifact"},{"id":"I5","cat":"i","day":"d11","title":"תופסנים לדלת המרפסת ולדלת המטבח","kind":"contract","hours":1.5,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"I6","cat":"i","day":"d11","title":"פרפריות בכל הדלתות","kind":"contract","hours":2,"who":"מחמוד","pro":"מחמוד — אלומיניום","src":"צ׳ק ליסט 11.10","desc":"","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z1","cat":"z","day":"d0","title":"טרלידור — מעקה המרפסת","kind":"unknown","hours":0,"who":"טרלידור","pro":"טרלידור","src":"מקור-אמת","desc":"התקנה 3.1.2027. 🔴 חוסם טופס 4.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z2","cat":"z","day":"d0","title":"דניאל / מסגריית אלון — מעקה המדרגות","kind":"unknown","hours":0,"who":"דניאל, מסגריית אלון","pro":"דניאל, מסגריית אלון","src":"צ׳אט 2.12.2026","desc":"✅ הותקן 2.12.2026. יעל שאלה אותו גם על החלון במטבח ועל המדף הקטן מתחת למנורה בקצה המדרגות — יש לו הצעת מחיר, והיא לא בדף הזה.","notes":"","loc":"מדרגות","done":true,"pics":[{"seedPath":"barak-files/z-maake-stairs.jpg","name":"יעל, 2.12 11:01 — ״מתקינים מעקה״"}],"origin":"artifact"},{"id":"Z3","cat":"z","day":"d0","title":"פורמג׳ו — ביקור יחיד אחרי הפרקט","kind":"unknown","hours":0,"who":"פורמג׳ו","pro":"פורמג׳ו","src":"מקור-אמת §1ג","desc":"צוקל, צדדים ושאר החזיתות · וגם צבע החזיתות. ⏳ תלוי בפרקט.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z4","cat":"z","day":"d0","title":"יעקב — סיום הפרקט","kind":"unknown","hours":0,"who":"יעקב (מטעם גל)","pro":"יעקב (מטעם גל)","src":"צ׳אט 29–30.11.2026","desc":"היה 29.11 — הבן והעובד הוותיק. 🔴 ב-30.11 יעל: ״שוב אין לנו רצפה על חצי מטבח״ — נזילה מהמקרר שחובר לא טוב. פלוס: פנלים חסרים, פרקט למטבח, רווח ליציאה לויטרינה.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z5","cat":"z","day":"d0","title":"גל, א.א קרמיקה — השלמת קרמיקה + 2 מאריכי אינטרפוץ","kind":"unknown","hours":0,"who":"גל, א.א קרמיקה","pro":"גל, א.א קרמיקה","src":"Q8","desc":"🔴 חוסם את יום המקלחות ואת יום חיפוי המטבח.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z6","cat":"z","day":"d0","title":"השיש — עיבוי ל-16 מ״מ לכיריים","kind":"unknown","hours":0,"who":"ספק השיש","pro":"ספק השיש","src":"ספר הבית §בטיחות 3","desc":"🔴 נמדד 26.10, הותקן 12.11 בעובי 12 מ״מ. הכיריים דורשות ≥16. אם העיבוי לא נעשה במעבדה — אי אפשר להשלים באתר.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"Z7","cat":"z","day":"d0","title":"רפאל — ארונות הרחצה והמראות","kind":"unknown","hours":0,"who":"רפאל (נגר, ברקן)","pro":"רפאל (נגר, ברקן)","src":"Q10 · Q11","desc":"🔴 Q10 — הגוון הכחול לארון הילדים לא נסגר · Q11 — גוון הקוריאן ופרופיל המקלחון.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z8","cat":"z","day":"d0","title":"גולן סנאדו — ארון מתחת למדרגות + ארון החשמל","kind":"unknown","hours":0,"who":"גולן סנאדו","pro":"גולן סנאדו","src":"Q18","desc":"🔴 הגוון לא הוכרע.","notes":"","loc":"קומה תחתונה מתחת למדרגות","done":false,"pics":[],"origin":"artifact"},{"id":"Z9","cat":"z","day":"d0","title":"אבישב — הבקר למזגן במטבח","kind":"unknown","hours":0,"who":"אבישב (דרך ברק/פוקס)","pro":"אבישב (דרך ברק/פוקס)","src":"צ׳ק ליסט 11.10","desc":"תריס המזגן עצמו הוא של ברק — ראה E1.","notes":"","loc":"קומה תחתונה - מטבח","done":false,"pics":[],"origin":"artifact"},{"id":"Z10","cat":"z","day":"d0","title":"הקמין — הארובה","kind":"unknown","hours":0,"who":"מוקד חום / דורון","pro":"מוקד חום / דורון","src":"ספר הבית","desc":"✅ הקמין הותקן 23.11.2026. 🔴 פתוח: יעל ביקשה ארובה שחורה ולא כסופה — לא בוצע/לא אומת.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z11","cat":"z","day":"d0","title":"הגנן / עיזאת — מערכת השקיה ומחשב השקיה","kind":"unknown","hours":0,"who":"עיזאת","pro":"גנן עיזאת","src":"ספר הבית","desc":"לחצר ולמרפסת העליונה. 🔴 אין שום תיעוד של ביצוע.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"},{"id":"Z12","cat":"z","day":"d0","title":"פינוי מהשטח","kind":"unknown","hours":0,"who":"❓","pro":"","src":"צ׳ק ליסט 11.10","desc":"אמבטיה זרוקה ברחוב · שער ישן · בנג׳ט בחזית · מסגרת מתכת. ❓ לשאול את ברק אם זה בתוך ״הריסה כולל פינוי למכולות״.","notes":"","loc":"","done":false,"pics":[],"origin":"artifact"}],"pros":["ברק","חשמלאי קרלוס","חשמלאי עומרי","גנן עיזאת","מחמוד — אלומיניום","טרלידור","דניאל, מסגריית אלון","פורמג׳ו","יעקב (מטעם גל)","גל, א.א קרמיקה","ספק השיש","רפאל (נגר, ברקן)","גולן סנאדו","אבישב (דרך ברק/פוקס)","מוקד חום / דורון"]};
+
+const KINDS={contract:'בחוזה',extra:'תוספת',warranty:'אחריות ותיקון',unknown:'טעון אימות'};
+const KSHORT={contract:'בחוזה',extra:'תוספת',warranty:'אחריות',unknown:'לאמת'};
+/* רשימת המיקומים שיעל כתבה, כפי שהיא ב-likuyim.html, ועוד מה שהסעיפים
+   של הארטיפקט צריכים ולא היה שם. */
+const LOC0=['קומה עליונה - חדר הורים','קומה עליונה - חדר רחצה','קומה עליונה - פינת עבודה',
+ 'קומה עליונה - פינת משפחה','קומה עליונה - מרפסת','מדרגות','קומה תחתונה - סלון',
+ 'קומה תחתונה - כניסה','קומה תחתונה - ממ״ד','קומה תחתונה - חדר אורחים',
+ 'קומה תחתונה - חדר רחצה אורחים','קומה תחתונה - חדר רחצה כללי','קומה תחתונה - מטבח',
+ 'קומה תחתונה מתחת למדרגות','קומה תחתונה - מזדרון','קומה תחתונה - חדר ילדים',
+ 'חצר - צד מזרחי','צד מערבי','צד צפוני (גינה אחורית)','צד דרומי (גינה קדמית)','חנייה',
+ 'פרגולה','חדר ארונות','היקף הבית','גג'];
+const PRO0=['ברק','חשמלאי קרלוס','חשמלאי עומרי','גנן עיזאת'];
+/* ───────── ברירת מחדל לבעל מקצוע ─────────
+   הכלל שיעל נתנה ב-18.12: הקבלן הוא ברירת המחדל לכל דבר —
+   אלומיניום, אינסטלציה, שליכט, צבע ותיקוני קירות כולם תחתיו.
+   חשמל הוא היוצא מן הכלל היחיד, והוא אצל החשמלאי.
+   🔴 חלה על סעיפים חדשים בלבד. אף סעיף קיים לא נכתב מחדש —
+   ב-18.12 נמדדו 114 סעיפים ולכולם כבר יש בעל מקצוע. */
+const PRO_BY_CAT={g:'חשמלאי קרלוס'};
+const PRO_DEF='ברק';
+const defPro=cat=>PRO_BY_CAT[cat]||PRO_DEF;
+
+/* ───────── state ───────── */
+let ITEMS={};        /* id → item */
+let PROS=PRO0.slice();
+let LOCS=LOC0.slice();
+let PICS={};         /* group key → [meta] */
+let BOARD=null;      /* items של ong-barak, לכתיבת ״בוצע״ חזרה ללוח */
+/* תמונות שעלו למסד ואין להן שום רשומה ב-filemeta — כלומר אף סעיף
+   לא מצביע עליהן ואף אחד לא רואה אותן. נמצאו 26 כאלה ב-15.12,
+   מ-20.11 ומוקדם יותר, אחרי שהתור המקומי שהחזיק אותן פג. */
+let ORPHANS=[], FIDS=[];
+/* מתי התמונה עלתה. המזהה הוא 'f' + חותמת זמן בבסיס 36 + אקראי,
+   ולכן אפשר לשחזר ממנו תאריך בלי שום רשומה. */
+function fidAt(f){
+  const n=parseInt(String(f).slice(1,-5),36);
+  return (n>16e11&&n<4e12)?n:0;
+}
+const fidDate=f=>{const t=fidAt(f);
+  return t?new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}):'';};
+/* תמונה שאין לה סעיף מתאים צריכה דרך לצאת מהרשימה, אחרת הרשימה לא
+   מתרוקנת לעולם וזה מסך שנפתח פעמיים ואז נזנח. ״מוסתרת״ היא הברירה:
+   הקובץ נשאר, אפשר להחזיר. מחיקה היא לגמרי ולכן נשאלת בנפרד. */
+let HIDDEN={}, showHid=false;
+/* ───────── תיוק תמונה: קטגוריה · מיקום · כותרת ─────────
+   PM = מה שנשמר במסד. PD = מה שהוקלד בשורה ועוד לא אושר.
+   הכלל שיעל קבעה: תמונה יוצאת מרשימת החוסרים רק כשיש לה את שלושתם.
+   חסר אחד מהם — היא נשארת שם, עם מה שכבר הוקלד ועם מה שחסר כתוב עליה. */
+let PM={}, PD={};
+const pmOf=fid=>Object.assign({cat:'',loc:'',title:''},PM[fid]||{},PD[fid]||{});
+const pmFull=v=>!!(v&&v.cat&&v.loc&&String(v.title||'').trim());
+const isFiled=fid=>pmFull(PM[fid]);
+function recomputeOrphans(){
+  const linked={};
+  Object.keys(PICS).forEach(g=>(PICS[g]||[]).forEach(m=>{if(m&&m.fid)linked[m.fid]=1;}));
+  const free=f=>!linked[f]&&!isFiled(f);
+  ORPHANS=FIDS.filter(f=>free(f)&&!HIDDEN[f]).sort((a,b)=>fidAt(b)-fidAt(a));
+  HIDS=FIDS.filter(f=>free(f)&&HIDDEN[f]).sort((a,b)=>fidAt(b)-fidAt(a));
+}
+let HIDS=[];
+async function hidePic(fid,on){
+  if(on){HIDDEN[fid]=Date.now(); await put(DB+'/board/barak/hiddenPics/'+fid+'.json',HIDDEN[fid]);}
+  else {delete HIDDEN[fid]; await fetch(DB+'/board/barak/hiddenPics/'+fid+'.json',{method:'DELETE'});}
+  recomputeOrphans(); closeOv(); render();
+  toast(on?'הוסתרה — אפשר להחזיר מ״מוסתרות״':'חזרה לרשימה');
+}
+async function killPic(fid){
+  if(!confirm('למחוק את התמונה לגמרי?\n\nהיא תימחק מהמסד ולא ניתן יהיה לשחזר אותה.\nאם את רק לא רוצה לראות אותה — ״להסתיר״ שומר אותה.'))return;
+  await fetch(FDATA+'/'+fid+'.json',{method:'DELETE'});
+  await fetch(FTHUMB+'/'+fid+'.json',{method:'DELETE'});
+  if(HIDDEN[fid]){delete HIDDEN[fid];await fetch(DB+'/board/barak/hiddenPics/'+fid+'.json',{method:'DELETE'});}
+  await clearPM(fid);
+  FIDS=FIDS.filter(f=>f!==fid); delete THCACHE[fid];
+  recomputeOrphans(); closeOv(); render(); toast('נמחקה');
+}
+let proF='', stF='open', groupBy='cat', lackOnly=false, q='';
+let tab='list';
+let openId=null;
+
+/* ───────── tiny helpers ───────── */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fmtH=n=>(Math.round(n*10)/10).toString().replace(/\.0$/,'');
+let tt;
+function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('on');
+ clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms||2000);}
+
+/* רשת סלולרית באתר בנייה נופלת. כל כתיבה מנסה שוב ולא נעלמת בשקט. */
+async function put(url,body,method){
+  for(let a=0;a<4;a++){
+    try{
+      const r=await fetch(url,{method:method||'PUT',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(body)});
+      if(r.ok)return true;
+    }catch(e){}
+    await new Promise(r=>setTimeout(r,800*(a+1)));
+  }
+  return false;
+}
+async function getJSON(url){
+  const sep=url.indexOf('?')>=0?'&':'?';
+  try{const r=await fetch(url+sep+'t='+Date.now(),{cache:'no-store'});return r.ok?await r.json():null;}
+  catch(e){return null;}
+}
+
+/* ───────── תמונה: פענוח אחד, שני גדלים ─────────
+   הועתק מ-likuyim.html ולא נכתב מחדש: שם זה כבר עמד בעשרות תמונות
+   מאייפון. ספארי מחזיק את התמונה המפוענחת (12MP ≈ 48MB) ואת ה-canvas
+   עד שהאוסף רץ, ולולאה של עשרות תמונות הורגת את הטאב בשקט — ולכן
+   השחרור המפורש בסוף, ולכן toDataURL עטוף ב-try. */
+function shrink(file){
+  return new Promise(res=>{
+    if(/pdf|svg/i.test(file.type)||/\.(pdf|svg)$/i.test(file.name||''))return res(null);
+    const img=new Image(),url=URL.createObjectURL(file);
+    const done=(cs,val)=>{
+      cs.forEach(c=>{if(c)c.width=c.height=0;});
+      img.onload=img.onerror=null; img.removeAttribute('src');
+      URL.revokeObjectURL(url); res(val);
+    };
+    img.onload=()=>{
+      const draw=max=>{
+        const sc=Math.min(1,max/Math.max(img.width,img.height));
+        const c=document.createElement('canvas');
+        c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        return c;
+      };
+      let cf=null,ct=null;
+      try{
+        cf=draw(1600); const full=cf.toDataURL('image/jpeg',0.72);
+        let thumb=null;
+        try{ ct=draw(240); thumb=ct.toDataURL('image/jpeg',0.6); }catch(e){}
+        done([cf,ct],{full,thumb});
+      }catch(e){ done([cf,ct],null); }
+    };
+    img.onerror=()=>done([],null);
+    img.src=url;
+  });
+}
+/* HEIC — ברירת המחדל של האייפון, ושום דפדפן מלבד ספארי לא מפענח אותה.
+   הספרייה יושבת בריפו ולא ב-CDN (ברשת חלשה תלות בשרת זר היא עוד נקודת
+   כשל) ונטענת רק כשבאמת נתקלים ב-HEIC. */
+let HEICLIB=null,HEICFAIL=false;
+const looksHeic=f=>/hei[cf]/i.test(f.type||'')||/\.(heic|heif)$/i.test(f.name||'');
+async function loadHeic(){
+  if(HEICLIB)return HEICLIB;
+  if(HEICFAIL)return null;
+  if(window.heic2any)return (HEICLIB=window.heic2any);
+  try{
+    await new Promise((res,rej)=>{const s=document.createElement('script');
+      s.src='vendor/heic2any.min.js';s.onload=res;
+      s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
+    HEICLIB=window.heic2any||null;
+  }catch(e){HEICLIB=null;}
+  if(!HEICLIB)HEICFAIL=true;
+  return HEICLIB;
+}
+async function heicToJpeg(file){
+  try{
+    const lib=await loadHeic(); if(!lib)return null;
+    const out=await lib({blob:file,toType:'image/jpeg',quality:0.92});
+    const b=Array.isArray(out)?out[0]:out; if(!b)return null;
+    return new File([b],(file.name||'photo').replace(/\.(heic|heif)$/i,'')+'.jpg',{type:'image/jpeg'});
+  }catch(e){return null;}
+}
+
+/* ───────── load ───────── */
+/* קבוצות התמונות של סעיף: שלו, וגם של כל פריט ברשימה החיה שהוא ״בלע״.
+   ה-26 הצמדות האלה הן מה שמונע מהדף להיות אותה רשימה פעמיים: אותו ליקוי
+   מופיע גם בארטיפקט וגם ברשימה של רועי, והתמונה יושבת על הגרסה שלו. */
+function groupsOf(i){
+  const g=['barak__'+i.id];
+  if(i.srcK)g.push(BTASK+'__'+i.srcK);
+  (i.linkK||[]).forEach(k=>g.push(BTASK+'__'+k));
+  return g;
+}
+function picsOf(i){
+  const seen={},out=[];
+  groupsOf(i).forEach(g=>(PICS[g]||[]).forEach(m=>{
+    if(m&&m.fid&&!seen[m.fid]){seen[m.fid]=1;out.push(m);}}));
+  return out;
+}
+
+function normalize(i){
+  i.loc=i.loc||''; i.pro=i.pro||''; i.desc=i.desc||''; i.notes=i.notes||'';
+  i.kind=i.kind||'unknown'; i.day=i.day||'d0'; i.hours=+i.hours||0;
+  i.title=i.title||''; i.cat=i.cat||'e'; i.done=!!i.done;
+  return i;
+}
+
+/* הכותרת ברשימה החיה היא שורת מרקדאון: ״🚿 מקלחת הורים · **מה לעשות**״.
+   מוציאים ממנה מיקום וכותרת קריאה, ושומרים את המקור ב-desc כדי שכלום
+   לא ילך לאיבוד. */
+function fromBoard(bi){
+  const raw=String(bi.t||'').trim();
+  const nl=raw.indexOf('\n');
+  let head=nl>0?raw.slice(0,nl):raw, rest=nl>0?raw.slice(nl+1).trim():'';
+  let loc='';
+  const dot=head.indexOf(' · ');
+  if(dot>0&&dot<46){
+    const pre=head.slice(0,dot).replace(/^[\u{1F300}-\u{1FAFF}←-➿️]+\s*/u,'').trim();
+    const tail=head.slice(dot+3).trim();
+    if(pre&&tail){ loc=matchLoc(pre); head=tail; }
+  }
+  head=head.replace(/\*\*/g,'').replace(/\*(.*?)\*/g,'$1').trim();
+  const cut=head.length>120;
+  return normalize({
+    id:'r-'+bi.k, srcK:bi.k, origin:'board',
+    title:cut?head.slice(0,118).trim()+'…':head,
+    cat:'e', day:'d0', kind:'unknown', hours:0, who:'', pro:'',
+    loc:loc, src:'הרשימה החיה · סדר יום מול ברק',
+    desc:(cut?head:'')+(cut&&rest?'\n\n':'')+rest,
+    done:!!bi.done, notes:''
+  });
+}
+/* ״קומה עליונה - פינת משפחה״ מגיע מהרשימה כבר תקין; ״מקלחת הורים״ לא. */
+function matchLoc(s){
+  const t=s.trim();
+  if(LOC0.indexOf(t)>=0)return t;
+  const m={'מקלחת הורים':'קומה עליונה - חדר רחצה','מקלחת אורחים':'קומה תחתונה - חדר רחצה אורחים',
+   'מקלחת ילדים':'קומה תחתונה - חדר ילדים','מטבח':'קומה תחתונה - מטבח',
+   'פנים הבית':'','חוץ':'','בכל חדרי הרחצה':'','לא בסיור':'','לבדוק':''};
+  if(t in m)return m[t];
+  const hit=LOC0.find(l=>l===t||l.endsWith(' - '+t));
+  return hit||'';
+}
+
+async function load(){
+  const [items,pros,locs,meta,sv,bt,killed,allFids,hid,pm,xcats]=await Promise.all([
+    getJSON(INODE+'.json'), getJSON(PRONODE+'.json'), getJSON(LOCNODE+'.json'),
+    getJSON(FMETA+'.json'), getJSON(SEEDV+'.json'),
+    getJSON(BNODE+'/items.json'), getJSON(DB+'/board/barak/killedK.json'),
+    /* shallow מחזיר רק את המפתחות, בלי גוף התמונות — אחרת זו הורדה
+       של עשרות מגהבייט בכל טעינה. */
+    getJSON(FDATA+'.json?shallow=true'),
+    getJSON(DB+'/board/barak/hiddenPics.json'),
+    getJSON(PMNODE+'.json'), getJSON(CATNODE+'.json')]);
+  CATS=SEED.cats.slice();
+  const xc=Array.isArray(xcats)?xcats:(xcats&&typeof xcats==='object'?Object.values(xcats):[]);
+  xc.forEach(c=>{ if(c&&c.id&&c.name&&!CATS.some(x=>x.id===c.id))CATS.push(c); });
+  FIDS=Object.keys(allFids||{});
+  HIDDEN=hid||{};
+  PM={}; Object.keys(pm||{}).forEach(f=>{ if(pm[f])PM[f]=pm[f]; });
+  PD={};
+  BOARD=asArray(bt)||[];
+  const bk={}; BOARD.forEach(x=>{if(x&&x.k)bk[x.k]=x;});
+
+  PICS={};
+  Object.keys(meta||{}).forEach(g=>{
+    const v=meta[g]||{};
+    PICS[g]=Object.keys(v).map(k=>v[k]).filter(x=>x&&x.fid)
+      .sort((a,b)=>String(a.at||'').localeCompare(String(b.at||'')));
+  });
+  /* גלגול חד-פעמי: קבוצות המיקום הישנות (barakloc__) היו מנגנון שני
+     לאותו דבר. המיקום עובר לרשומת התיוק והקבוצה נמחקת, כדי שיישאר
+     מקור אחד לקטגוריה, למיקום ולכותרת. */
+  for(const g of Object.keys(PICS)){
+    if(g.indexOf('barakloc__')!==0)continue;
+    for(const m of PICS[g]){
+      if(!m||!m.fid)continue;
+      PM[m.fid]=Object.assign({cat:'',title:''},PM[m.fid]||{},{loc:m.loc||''});
+      await put(PMNODE+'/'+m.fid+'.json',PM[m.fid]);
+    }
+    delete PICS[g];
+    await fetch(FMETA+'/'+g+'.json',{method:'DELETE'});
+  }
+
+  recomputeOrphans();
+
+  ITEMS={};
+  Object.keys(items||{}).forEach(k=>{ if(items[k]) ITEMS[k]=normalize(items[k]); });
+
+  const extraP=Array.isArray(pros)?pros:(pros&&typeof pros==='object'?Object.values(pros):[]);
+  PROS=dedupe(PRO0.concat(extraP.filter(Boolean)));
+  const extraL=Array.isArray(locs)?locs:(locs&&typeof locs==='object'?Object.values(locs):[]);
+  LOCS=dedupe(LOC0.concat(extraL.filter(Boolean)));
+
+  /* ① הזרע: סעיפים שעוד לא נכתבו. לפי מזהה, אף פעם לא מוחק. */
+  const fresh={};
+  if((+sv||0) < (SEED.seedV||0)){
+    SEED.items.forEach(s=>{
+      if(ITEMS[s.id])return;
+      const n=normalize(Object.assign({origin:'artifact'},s));
+      /* פריט ברשימה החיה שכבר סומן ״בוצע״ — הסעיף שבלע אותו נולד סגור,
+         אחרת עבודה שנגמרה היתה צצה כאן מחדש כפתוחה. */
+      if(!n.done&&(n.linkK||[]).some(k=>bk[k]&&bk[k].done))n.done=true;
+      ITEMS[s.id]=n; fresh[s.id]=n;
+    });
+    SEED.pros.forEach(p=>{ if(PROS.indexOf(p)<0)PROS.push(p); });
+  }
+
+  /* ② הרשימה החיה. מיזוג לפי k — רץ בכל טעינה, ולכן פריט שרועי הוסיף
+       לפני רגע נכנס עכשיו, ופריט שנמחק כאן ביודעין לא חוזר, ופריט
+       שסעיף קיים כבר מכסה (linkK) לא נכנס פעם שנייה. */
+  const haveK={};
+  Object.keys(ITEMS).forEach(k=>{
+    const i=ITEMS[k];
+    if(i.srcK)haveK[i.srcK]=1;
+    (i.linkK||[]).forEach(x=>haveK[x]=1);
+  });
+  BOARD.forEach(bi=>{
+    if(!bi||!bi.k||haveK[bi.k]||(killed||{})[bi.k])return;
+    const n=fromBoard(bi);
+    ITEMS[n.id]=n;
+    fresh[n.id]=n;
+  });
+
+  /* מציירים קודם, כותבים אחר כך. בטעינה הראשונה יש כאן 140 סעיפים
+     חדשים, וכתיבה אחת-אחת לפני הציור השאירה מסך ״טוען…״ לדקה שלמה.
+     PATCH אחד מוסיף את כולם בבקשה אחת ולא נוגע במה שכבר שם. */
+  const n=Object.keys(fresh).length;
+  render();
+  if(n){
+    if(await put(INODE+'.json',fresh,'PATCH')) toast('נוספו '+n+' סעיפים לרשימה');
+    else toast('⚠️ הסעיפים החדשים לא נשמרו — אין רשת');
+  }
+  if((+sv||0)<(SEED.seedV||0)) await put(SEEDV+'.json',SEED.seedV);
+  if(PROS.length>PRO0.length) await put(PRONODE+'.json',PROS.filter(p=>PRO0.indexOf(p)<0));
+  if(LOCS.length>LOC0.length) await put(LOCNODE+'.json',LOCS.filter(l=>LOC0.indexOf(l)<0));
+}
+const dedupe=a=>{const s={};return a.filter(x=>{const k=String(x).trim();
+  if(!k||s[k])return false;s[k]=1;return true;});};
+/* Firebase מחזיר מערך צפוף כמערך ומערך עם חורים כאובייקט ממופתח.
+   שתי הצורות חייבות להתקבל, אחרת קריאה תקינה נראית כמו ״אין פריטים״. */
+function asArray(v){
+  if(Array.isArray(v))return v.filter(x=>x);
+  if(v&&typeof v==='object')return Object.keys(v).sort((a,z)=>(+a)-(+z)).map(k=>v[k]).filter(x=>x);
+  return null;
+}
+
+/* ───────── save ───────── */
+async function saveItem(id){
+  const i=ITEMS[id]; if(!i)return;
+  const ok=await put(INODE+'/'+id+'.json',i);
+  if(!ok)toast('⚠️ לא נשמר — אין רשת. נסי שוב');
+  return ok;
+}
+/* סימון ״בוצע״ על סעיף שהגיע מהרשימה החיה נכתב גם חזרה ללוח, אחרת
+   הלוח של יעל מראה פתוח מה שכבר נסגר כאן. קוראים את המערך החי ברגע
+   הכתיבה ומשנים שדה אחד — בלי זה PUT היה דורס סימון מלפני שנייה. */
+async function syncBoardDone(i){
+  const ks=(i.srcK?[i.srcK]:[]).concat(i.linkK||[]);
+  if(!ks.length)return;
+  const live=asArray(await getJSON(BNODE+'/items.json'));
+  if(!live)return;
+  const arr=live.slice(); let hit=false;
+  ks.forEach(k=>{
+    const at=arr.findIndex(x=>x&&x.k===k);
+    if(at<0||!!arr[at].done===!!i.done)return;
+    arr[at]=Object.assign({},arr[at],{done:!!i.done},i.done?{doneAt:Date.now()}:{});
+    hit=true;
+  });
+  if(!hit)return;
+  if(await put(BNODE+'/items.json',arr)) await put(BNODE+'/updatedAt.json',Date.now());
+}
+
+function toggle(id,ev){
+  if(ev){ev.stopPropagation();}
+  const i=ITEMS[id]; if(!i)return;
+  i.done=!i.done;
+  if(i.done)i.doneAt=Date.now();
+  saveItem(id).then(()=>syncBoardDone(i));
+  render();
+}
+function setField(id,f,v){
+  const i=ITEMS[id]; if(!i)return;
+  i[f]=f==='hours'?(parseFloat(v)||0):v;
+  saveItem(id); render();
+}
+
+/* ───────── filters ───────── */
+const gaps=i=>{const g=[];
+  if(!(i.title||'').trim())g.push('כותרת');
+  if(!(i.loc||'').trim())g.push('מיקום');
+  if(!(i.pro||'').trim())g.push('בעל מקצוע');
+  if(!picsOf(i).length)g.push('תמונה');
+  return g;};
+
+function visible(){
+  let a=Object.keys(ITEMS).map(k=>ITEMS[k]);
+  if(proF==='__none__')a=a.filter(i=>!(i.pro||'').trim());
+  else if(proF)a=a.filter(i=>i.pro===proF);
+  if(stF==='open')a=a.filter(i=>!i.done);
+  else if(stF==='done')a=a.filter(i=>i.done);
+  if(lackOnly)a=a.filter(i=>!i.done&&gaps(i).length);
+  if(q){const t=q.toLowerCase();
+    a=a.filter(i=>(i.title+' '+i.desc+' '+i.loc+' '+i.id+' '+i.notes).toLowerCase().indexOf(t)>=0);}
+  return a;
+}
+/* ״קומה תחתונה - חדר רחצה כללי״ לבדו שבר את שורת הנתונים לשתיים.
+   הקומה נשארת בחץ, והשם המלא ב-title ובמסך הסעיף. */
+const shortLoc=l=>String(l||'').replace(/^קומה תחתונה[ -]*/,'↓ ').replace(/^קומה עליונה[ -]*/,'↑ ');
+const natKey=s=>String(s||'').replace(/\d+/g,m=>m.padStart(5,'0'));
+let CATS=(SEED.cats||[]).slice();   /* הזרע + מה שנוסף מתוך הדף */
+const catIx=id=>CATS.findIndex(c=>c.id===id);
+const catOf=id=>CATS.find(c=>c.id===id);
+/* מזהה קצר ויציב לקטגוריה חדשה. המזהה נשמר על הסעיפים לנצח,
+   ולכן הוא לא נגזר מהשם ולא ממקום ברשימה. */
+function newCatId(){
+  let n=1,id;
+  do{ id='c'+n; n++; }while(CATS.some(c=>c.id===id));
+  return id;
+}
+async function addCat(name,icon){
+  name=String(name||'').trim(); if(!name)return null;
+  const hit=CATS.find(c=>c.name===name); if(hit)return hit.id;
+  const c={id:newCatId(),name:name,icon:icon||'🏷'};
+  CATS.push(c);
+  await put(CATNODE+'/'+c.id+'.json',c);
+  return c.id;
+}
+const dayOf=id=>SEED.days.find(d=>d.id===id);
+
+function grouped(a){
+  const keys={};
+  const put1=(k,lbl,ord,i)=>{(keys[k]=keys[k]||{key:String(k),lbl,ord,a:[]}).a.push(i);};
+  a.forEach(i=>{
+    if(groupBy==='cat'){const c=catOf(i.cat);
+      put1(i.cat,(c?c.icon+' '+c.name:'אחר'),catIx(i.cat),i);}
+    else if(groupBy==='loc'){const l=(i.loc||'').trim();
+      put1(l||'~',l?'📍 '+l:'❓ בלי מיקום',l?LOCS.indexOf(l):999,i);}
+    else if(groupBy==='pro'){const p=(i.pro||'').trim();
+      put1(p||'~',p?'👷 '+p:'❓ בלי בעל מקצוע',p?PROS.indexOf(p):999,i);}
+    else if(groupBy==='day'){const d=dayOf(i.day);
+      put1(i.day,'📅 '+(d?d.name:'ללא יום'),SEED.days.findIndex(x=>x.id===i.day),i);}
+    else put1('all','',0,i);
+  });
+  return Object.keys(keys).map(k=>keys[k])
+    .sort((x,y)=>(x.ord<0?998:x.ord)-(y.ord<0?998:y.ord))
+    .map(g=>{g.a.sort((x,y)=>natKey(x.id).localeCompare(natKey(y.id),'he'));return g;});
+}
+
+/* ───────── render ───────── */
+function render(){
+  const all=Object.keys(ITEMS).map(k=>ITEMS[k]);
+  const mine=all.filter(i=>!proF||(proF==='__none__'?!(i.pro||'').trim():i.pro===proF));
+  const dn=mine.filter(i=>i.done).length;
+  const pct=mine.length?Math.round(dn/mine.length*100):0;
+  $('#pb').style.width=pct+'%';
+  const left=mine.filter(i=>!i.done).reduce((s,i)=>s+(+i.hours||0),0);
+  $('#t2').innerHTML='<span><b>'+dn+'/'+mine.length+'</b> בוצעו · '+pct+'%</span>'
+    +(left?'<span>נותרו ≈<b>'+fmtH(left)+'</b> שעות</span>':'')
+    +'<span>'+Object.keys(PICS).reduce((s,g)=>s+(g.indexOf('barak__')===0||g.indexOf(BTASK+'__')===0?PICS[g].length:0),0)+' תמונות</span>'
+    +'<button class="orb up" onclick="bulkPane()" '
+      +'title="להעלות כמה תמונות יחד">📷 העלאת תמונות</button>'
+    +(ORPHANS.length?'<button class="orb" onclick="goOrphans()" '
+      +'title="תמונות שחסר להן שיוך">⚠ '+ORPHANS.length+' ללא שיוך ›</button>':'');
+
+  renderTools();
+  const app=$('#app');
+  if(tab==='gal') app.innerHTML=vGal();
+  else if(tab==='days') app.innerHTML=vDays();
+  else if(tab==='info') app.innerHTML=vInfo();
+  else app.innerHTML=vList();
+  $('#foot').innerHTML='אשל 57 · הדף הזה נשמר ב-Firebase המשותף — מה שרועי מצלם, יעל רואה.'
+   +'<br><a href="index.html">← ללוח המשימות</a>';
+  if(openId&&ITEMS[openId]) paneItem(openId);
+}
+
+/* בעלי המקצוע נבחרים מתוך פאנל ולא משורת צ׳יפים.
+   בשורה היו 15 צ׳יפים אחרי שכל סעיף קיבל שיוך, בגלילה אופקית שמסתירה
+   את רובם — וכל ספק חדש מחמיר. כאן הכפתור אחד, והרשימה גדלה בפנים. */
+function proCounts(){
+  const cnt={__all__:0,__none__:0};
+  Object.keys(ITEMS).forEach(k=>{ const i=ITEMS[k];
+    if(i.done&&stF==='open')return; cnt.__all__++;
+    const p=(i.pro||'').trim(); if(!p)cnt.__none__++; else cnt[p]=(cnt[p]||0)+1; });
+  return cnt;
+}
+const proLabel=()=>proF===''?'כל בעלי המקצוע':(proF==='__none__'?'בלי שיוך':proF);
+let proQ='';
+function openProPick(){
+  proQ='';
+  navGo('propick',openProPick);
+  openOv(phHead('👷 בעל מקצוע')
+   +'<div class="pb"><input type="text" id="prQ" placeholder="חיפוש" '
+   +'style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:14px">'
+   +'<div id="prList"></div>'
+   +'<button class="addp" onclick="askPro()">➕ בעל מקצוע חדש…</button></div>',true);
+  const q=document.getElementById('prQ');
+  q.oninput=()=>{proQ=q.value;prList();};
+  prList();
+}
+function prList(){
+  const box=document.getElementById('prList'); if(!box)return;
+  const cnt=proCounts(), t=proQ.trim().toLowerCase();
+  const line=(val,lbl,n)=>'<div class="row" style="cursor:pointer" '
+   +'onclick="setPro('+JSON.stringify(val).replace(/"/g,'&quot;')+')">'
+   +'<div class="bd"><div class="ttl">'+(proF===val?'<span class="sid">✓</span>':'')+esc(lbl)+'</div></div>'
+   +'<div style="align-self:center;color:#8c96a2;font-size:12px">'+n+'</div></div>';
+  let h='';
+  if(!t)h+=line('','כל בעלי המקצוע',cnt.__all__);
+  const list=PROS.filter(p=>cnt[p]&&(!t||p.toLowerCase().indexOf(t)>=0))
+    .sort((a,b)=>cnt[b]-cnt[a]);
+  h+=list.map(p=>line(p,p,cnt[p])).join('');
+  if(cnt.__none__&&!t)h+=line('__none__','בלי שיוך',cnt.__none__);
+  box.innerHTML=h?'<div class="card" style="margin-top:7px">'+h+'</div>'
+   :'<div class="hint">אין בעל מקצוע שמתאים לחיפוש.</div>';
+}
+function setPro(p){proF=p;tab='list';closeOv();render();window.scrollTo(0,0);}
+
+function renderTools(){
+  if(tab!=='list'){ $('#tools').innerHTML=
+    '<button class="on" onclick="tab=\'list\';render()">‹ חזרה לרשימה</button>'
+    +(tab==='gal'?'<span class="sp"></span>'
+      +'<button class="'+(gsel?'on':'')+'" title="בחירת כמה תמונות יחד" '
+      +'onclick="toggleGsel()">'+(gsel?'✕ סיום בחירה':'☑ בחירה מרובה')+'</button>':'');
+    return; }
+  const nLack=Object.keys(ITEMS).map(k=>ITEMS[k]).filter(i=>!i.done&&gaps(i).length).length;
+  const G={cat:'קטגוריה',loc:'מיקום',pro:'בעל מקצוע',day:'יום',none:'בלי קיבוץ'};
+  let h='<button class="pf'+(proF?' on':'')+'" onclick="openProPick()" '
+   +'title="סינון לפי בעל מקצוע">👷 '+esc(proLabel())+' ⌄</button>'
+   +'<button class="'+(stF==='open'?'on':'')+'" onclick="setSt(\'open\')">פתוחות</button>'
+   +'<button class="'+(stF==='done'?'on':'')+'" onclick="setSt(\'done\')">בוצעו</button>'
+   +'<button class="'+(stF==='all'?'on':'')+'" onclick="setSt(\'all\')">הכל</button>'
+   +'<select onchange="groupBy=this.value;render()" title="קיבוץ הרשימה">'
+   +Object.keys(G).map(k=>'<option value="'+k+'"'+(groupBy===k?' selected':'')+'>⌸ '+G[k]+'</option>').join('')
+   +'</select>';
+  if(nLack)h+='<button class="lk '+(lackOnly?'on':'')+'" onclick="lackOnly=!lackOnly;render()" '
+   +'title="סעיפים שחסר בהם כותרת, מיקום, בעל מקצוע או תמונה">⚠ '+nLack+'</button>';
+  h+='<span class="sp"></span>'
+   +'<button class="'+(selMode?'on':'')+'" title="בחירת כמה סעיפים למחיקה" '
+   +'onclick="toggleSel()">'+(selMode?'✕ סיום בחירה':'☑')+'</button>'
+   +'<button title="חיפוש בכל הסעיפים" onclick="askSearch()">'+(q?'🔍 '+esc(q.slice(0,12)):'🔍')+'</button>';
+  $('#tools').innerHTML=h;
+}
+function setSt(s){stF=s;render();}
+
+/* מחיקה של כמה סעיפים בבת אחת. 114 סעיפים הגיעו משלושה מקורות, ולפתוח
+   כל אחד בנפרד כדי להוציא כפילות או פריט שלא שייך זו עבודה שלא ייעשו. */
+let selMode=false, SEL={};
+function toggleSel(){ selMode=!selMode; SEL={}; render(); }
+function selOne(id,ev){ ev&&ev.stopPropagation();
+  if(SEL[id])delete SEL[id]; else SEL[id]=1; render(); }
+function selBar(){
+  const n=Object.keys(SEL).length;
+  return '<div class="selbar"><b>'+(n?n+' נבחרו':'בחרי סעיפים למחיקה')+'</b>'
+   +(n?'<button class="d" onclick="delMany()">🗑 למחוק '+n+'</button>':'')
+   +'<button class="s" onclick="toggleSel()">ביטול</button></div>';
+}
+async function delMany(){
+  const ids=Object.keys(SEL); if(!ids.length)return;
+  const names=ids.slice(0,8).map(k=>ITEMS[k]?ITEMS[k].id+' — '+(ITEMS[k].title||'ללא כותרת').slice(0,40):k);
+  if(!confirm('למחוק '+ids.length+' סעיפים?\n\n'+names.join('\n')
+    +(ids.length>8?'\n…ועוד '+(ids.length-8):'')
+    +'\n\nלא ניתן לשחזר. התמונות עצמן נשארות בגלריה.'))return;
+  for(const id of ids){
+    const i=ITEMS[id]; if(!i)continue;
+    delete ITEMS[id];
+    await fetch(INODE+'/'+id+'.json',{method:'DELETE'});
+    if(i.srcK) await put(DB+'/board/barak/killedK/'+i.srcK+'.json',true);
+  }
+  SEL={}; selMode=false; recomputeOrphans(); render();
+  toast('נמחקו '+ids.length+' סעיפים');
+}
+
+function vList(){
+  const a=visible();
+  if(!a.length)return '<div class="empty-s">אין סעיפים בסינון הזה.<br>'
+    +(proF?'הסינון הוא על '+esc(proLabel())+' — אפשר להחליף מהכפתור 👷.':'נסי ״הכל״ בשורת הסינון.')+'</div>';
+  let h='';
+  if(selMode)h+=selBar();
+  if(ORPHANS.length&&!selMode)
+    h+='<button class="ban am" onclick="goOrphans()">'
+     +'<b>⚠ '+ORPHANS.length+' תמונות שחסר להן שיוך</b><span>לטיפול ›</span></button>';
+  if(lackOnly)h+='<div class="hint">רק סעיפים שחסר בהם כותרת, מיקום, בעל מקצוע או תמונה. '
+   +'אפשר להשלים מהסעיף עצמו, ולצלם ישר מהריבוע המקווקו.</div>';
+  const gs=grouped(a);
+  /* ברירת המחדל היא קבוצות סגורות: 114 סעיפים ברצף הם גלילה אחת ארוכה
+     שאי אפשר לסרוק, ויעל ביקשה לראות קודם את הקטגוריות ולפתוח אחת.
+     חיפוש או סינון מצמצמים ממילא, ואז הכל נפתח — אחרת היא מחפשת ומקבלת
+     כותרות סגורות במקום תוצאות. */
+  const forceOpen = !!q || lackOnly || gs.length<2;
+  if(gs.length>1&&!forceOpen){
+    const shut=gs.filter(g=>isShut(g.key)).length;
+    h+='<div class="allg"><button onclick="setAllG('+(shut?'false':'true')+')">'
+     +(shut?'⌄ לפתוח הכל':'⌃ לסגור הכל')+'</button></div>';
+  }
+  gs.forEach(g=>{
+    const shut = !forceOpen && gs.length>1 && isShut(g.key);
+    if(g.lbl){const open=g.a.filter(i=>!i.done).length;
+      /* ב״פתוחות״ שני המספרים זהים תמיד, ואז ״4 פתוחות · 4״ הוא רעש. */
+      const cnt=open===g.a.length?g.a.length+' פתוחות':open+' מתוך '+g.a.length;
+      h+='<button class="gh gb'+(shut?' shut':'')+'" onclick="togG('+JSON.stringify(g.key).replace(/"/g,'&quot;')+')">'
+       +'<b class="cv">'+(shut?'⌄':'⌃')+'</b><span>'+esc(g.lbl)+'</span><i></i>'
+       +'<u>'+cnt+'</u></button>';}
+    if(!shut)h+='<div class="card">'+g.a.map(rowHTML).join('')+'</div>';
+  });
+  return h;
+}
+/* הקבוצות הסגורות נשמרות במכשיר: מי שפתח ״איטום ונזילות״ ויצא לצלם
+   חוזר לאותו מצב ולא לדף מאופס. */
+let GOPEN={}; try{GOPEN=JSON.parse(localStorage.getItem('barak_gopen')||'{}');}catch(e){}
+const gKey=k=>groupBy+'::'+k;
+const isShut=k=>GOPEN[gKey(k)]!==1;
+function togG(k){ const g=gKey(k); if(GOPEN[g]===1)delete GOPEN[g]; else GOPEN[g]=1; saveG(); render(); }
+function setAllG(open){
+  if(open)grouped(visible()).forEach(g=>GOPEN[gKey(g.key)]=1);
+  else grouped(visible()).forEach(g=>delete GOPEN[gKey(g.key)]);
+  saveG(); render();
+}
+function saveG(){ try{localStorage.setItem('barak_gopen',JSON.stringify(GOPEN));}catch(e){} }
+
+function rowHTML(i){
+  const ps=picsOf(i), g=gaps(i), d=dayOf(i.day);
+  let h='<div class="row'+(i.done?' done':'')+(g.length&&!i.done?' lack':'')
+   +(selMode&&SEL[i.id]?' sel':'')+'">'
+   +(selMode
+     ? '<button class="ck pick'+(SEL[i.id]?' on':'')+'" title="בחירה" aria-label="בחירה" '
+       +'onclick="selOne(\''+i.id+'\',event)"></button>'
+     : '<button class="ck" title="סימון שבוצע" aria-label="סימון שבוצע" onclick="toggle(\''+i.id+'\',event)"></button>')
+   +'<div class="bd" onclick="'+(selMode?'selOne(\''+i.id+'\',event)':'paneItem(\''+i.id+'\')')+'">'
+   +'<div class="ttl"><span class="sid">'+esc(i.id)+'</span>'
+     +(esc(i.title)||'<span style="color:var(--red)">ללא כותרת</span>')+'</div>'
+   /* שורת הנתונים מוגבלת לארבעה — מיקום, בעל מקצוע, סוג, זמן.
+      היום, החוסרים והתמונה נראים ממילא: פס כתום מימין = חסר משהו,
+      ריבוע מקווקו = אין תמונה, ואין 📍 = אין מיקום. צ׳יפ לכל חוסר
+      הוסיף שתי שורות לכל שורה, ועל 114 סעיפים זה דף שאי אפשר לסרוק. */
+   +'<div class="mt">'
+   +(i.loc?'<span title="'+esc(i.loc)+'">📍 '+esc(shortLoc(i.loc))+'</span>':'')
+   /* כשמסננים לבעל מקצוע אחד, שמו על כל שורה הוא רעש — הוא כבר כתוב
+      על הכפתור למעלה. */
+   +(i.pro&&i.pro!==proF?'<span>👷 <b>'+esc(i.pro)+'</b></span>':'')
+   +'<span class="pill k-'+i.kind+'">'+KSHORT[i.kind]+'</span>'
+   +(i.hours?'<span>⏱ '+fmtH(i.hours)+'ש׳</span>':'')
+   +((i.notes||'').trim()?'<span title="יש הערות מהשטח">🗒</span>':'')
+   +'</div></div>';
+  if(ps.length)h+='<button class="th" title="פתיחת התמונה" onclick="lightbox(\''+i.id+'\',0)">'
+    +'<img loading="lazy" data-thumb="'+ps[0].fid+'" alt="">'
+    +(ps.length>1?'<span class="n">'+ps.length+'</span>':'')+'</button>';
+  else h+='<button class="th empty" title="צילום לסעיף הזה" aria-label="צילום לסעיף הזה" '
+    +'onclick="pickFiles(\''+i.id+'\')">＋</button>';
+  return h+'</div>';
+}
+
+/* הממוזערות נמשכות אחרי הציור, אחת-אחת, כדי שהרשימה תופיע מיד גם
+   ברשת חלשה במקום להמתין ל-80 בקשות. */
+const THCACHE={};
+/* 15 מתוך 46 התמונות עלו בלי ממוזערת — הן נשמרו לפני שהדף ידע לייצר
+   אחת. בלעדיה נמשכת התמונה המלאה: 3.6MB לעשר תמונות, בזו אחר זו,
+   ולכן השורות התחתונות נראו שבורות דקות ארוכות. שלוש מסקנות:
+   ① אין src ריק — src ריק הוא אייקון ״תמונה שבורה״ בדפדפן.
+   ② ארבע במקביל ולא אחת-אחת.
+   ③ כשחסרה ממוזערת — מייצרים אותה פעם אחת ושומרים, וכל טעינה
+     הבאה זולה. */
+const THBLANK='data:image/gif;base64,R0lGODlhAQABAIAAAO/v7////yH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==';
+function thumbFrom(dataUrl){
+  return new Promise(res=>{
+    const img=new Image();
+    img.onerror=()=>res(null);
+    img.onload=()=>{
+      try{
+        const s=240/Math.max(img.width,img.height,1);
+        const w=Math.max(1,Math.round(img.width*Math.min(1,s)));
+        const h=Math.max(1,Math.round(img.height*Math.min(1,s)));
+        const c=document.createElement('canvas'); c.width=w; c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        const out=c.toDataURL('image/jpeg',0.6);
+        c.width=c.height=0; img.removeAttribute('src');
+        res(out);
+      }catch(e){res(null);}
+    };
+    img.src=dataUrl;
+  });
+}
+async function thumbOf(fid){
+  if(THCACHE[fid])return THCACHE[fid];
+  const j=await getJSON(FTHUMB+'/'+fid+'.json');
+  let d=j&&(j.data||j);
+  if(!d){
+    const f=await getJSON(FDATA+'/'+fid+'.json');
+    const full=f&&(f.data||f);
+    if(!full)return null;
+    d=await thumbFrom(full)||full;
+    if(d!==full)put(FTHUMB+'/'+fid+'.json',d);   /* פעם אחת, ברקע */
+  }
+  THCACHE[fid]=d; return d;
+}
+async function fillThumbs(){
+  const els=[...document.querySelectorAll('img[data-thumb]')];
+  els.forEach(im=>{ if(!im.getAttribute('src'))im.src=THBLANK; });
+  const q=els.slice();
+  const worker=async()=>{
+    while(q.length){
+      const im=q.shift(); if(!im)continue;
+      const fid=im.dataset.thumb; if(!fid)continue;
+      im.removeAttribute('data-thumb');
+      const d=await thumbOf(fid);
+      if(d&&im.isConnected)im.src=d;
+    }
+  };
+  await Promise.all([worker(),worker(),worker(),worker()]);
+}
+const _render=render;
+render=function(){_render();setTimeout(fillThumbs,0);};
+
+/* ───────── panels ─────────
+   ״חסר כפתורים לסגירת פאנלים ולחזרה אחורה למסכים קודמים״ (יעל, 17.12).
+   מחסנית מסכים: כל פאנל רושם איך לצייר את עצמו מחדש, ולכן ״חזרה״
+   מחזירה צעד אחד ולא קופצת עד הרשימה. */
+let NAV=[], navSkip=false;
+function navGo(key,reopen){
+  if(navSkip){ navSkip=false; return; }
+  if(NAV.length&&NAV[NAV.length-1].key===key){ NAV[NAV.length-1].fn=reopen; return; }
+  NAV.push({key:key,fn:reopen});
+}
+const navDepth=()=>NAV.length;
+function navBack(){
+  NAV.pop();
+  const p=NAV[NAV.length-1];
+  if(!p)return closeOv();
+  navSkip=true; p.fn();
+}
+/* כותרת אחידה לכל פאנל: חזרה (אם יש לאן), שם, ואז סגירה. */
+function phHead(title,extra){
+  return '<div class="ph">'
+   +(navDepth()>1?'<button class="ib" title="חזרה למסך הקודם" aria-label="חזרה" '
+     +'onclick="askBack()">› חזרה</button>':'')
+   +'<div class="t">'+title+'</div>'+(extra||'')
+   +'<button class="ib" title="סגירה" aria-label="סגירה" onclick="askClose()">✕</button>'
+   +'</div>';
+}
+function closeOv(){ $('#ov').classList.remove('on'); openId=null; NAV=[]; }
+function openOv(html,mid){
+  const ov=$('#ov'); ov.classList.toggle('mid',!!mid);
+  $('#pane').innerHTML=html; ov.classList.add('on');
+  $('#pane').scrollTop=0;
+}
+
+/* ───────── דיאלוג קטן מעל הפאנל ─────────
+   שאלה על שינויים שלא נשמרו לא יכולה להחליף את הפאנל שהיא שואלת
+   עליו, ולכן היא שכבה משלה מעל. */
+function dlg(title,body,btns){
+  $('#pane2').innerHTML='<div class="ph"><div class="t">'+title+'</div></div>'
+   +'<div class="pb">'+body+'</div><div class="pf">'+btns+'</div>';
+  $('#ov2').classList.add('on');
+}
+function dlgClose(){ $('#ov2').classList.remove('on'); }
+
+/* ───────── שינויים שלא נשמרו ─────────
+   השדות נשמרים ביציאה מהשדה, אבל מי שסוגר את הפאנל בזמן שהסמן עדיין
+   בפנים לא יודע מה קרה לטקסט שלו. לכן משווים את מה שעל המסך למה
+   ששמור, ושואלים לפני שסוגרים. */
+function paneDirty(){
+  if(!openId||!ITEMS[openId])return null;
+  const i=ITEMS[openId], out=[];
+  const t=document.getElementById('fTitle');
+  const d=document.getElementById('fDesc'), n=document.getElementById('fNotes');
+  if(t&&t.textContent!==(i.title||''))out.push('כותרת');
+  if(d&&d.value!==(i.desc||''))out.push('פירוט');
+  if(n&&n.value!==(i.notes||''))out.push('הערות מהשטח');
+  return out.length?out:null;
+}
+function savePane(){
+  if(!openId||!ITEMS[openId])return false;
+  const i=ITEMS[openId];
+  const t=document.getElementById('fTitle');
+  const d=document.getElementById('fDesc'), n=document.getElementById('fNotes');
+  let ch=false;
+  if(t&&t.textContent!==(i.title||'')){i.title=t.textContent;ch=true;}
+  if(d&&d.value!==(i.desc||'')){i.desc=d.value;ch=true;}
+  if(n&&n.value!==(i.notes||'')){i.notes=n.value;ch=true;}
+  if(ch)saveItem(openId);
+  return ch;
+}
+/* after: 'close' או 'back' */
+let dirtyNext='close';
+function askLeave(after){
+  const miss=paneDirty();
+  if(!miss)return after==='back'?navBack():closeOv();
+  dirtyNext=after;
+  dlg('יש שינויים שלא נשמרו',
+    '<div class="hint" style="margin:0">שינית ולא יצאת מהשדה:<br>'
+     +miss.map(x=>'· '+esc(x)).join('<br>')+'</div>',
+    '<button class="s" onclick="dlgClose()">ביטול — להישאר</button>'
+    +'<button class="s" onclick="leaveNoSave()">לצאת בלי לשמור</button>'
+    +'<button class="p" onclick="leaveSave()">💾 לשמור ולצאת</button>');
+}
+const askClose=()=>askLeave('close');
+const askBack =()=>askLeave('back');
+function leaveSave(){ dlgClose(); savePane();
+  if(dirtyNext==='back')navBack(); else closeOv(); render(); }
+function leaveNoSave(){ dlgClose();
+  if(dirtyNext==='back')navBack(); else closeOv(); }
+function saveClose(){ const ch=savePane(); closeOv(); render();
+  toast(ch?'נשמר':'הכול כבר שמור'); }
+
+/* מסך לכל סעיף — על כל המסך בטלפון, כרטיס ממורכז במחשב. */
+function paneItem(id){
+  const i=ITEMS[id]; if(!i)return;
+  openId=id;
+  navGo('item:'+id,()=>paneItem(id));
+  const c=catOf(i.cat), ps=picsOf(i), g=gaps(i);
+  const sel=(f,opts,cur,ph)=>'<select onchange="setField(\''+id+'\',\''+f+'\',this.value)">'
+    +(ph?'<option value=""'+(cur?'':' selected')+'>'+ph+'</option>':'')
+    +opts.map(o=>'<option value="'+esc(o.v)+'"'+(String(o.v)===String(cur)?' selected':'')+'>'
+      +esc(o.t)+'</option>').join('')+'</select>';
+  let h=phHead(esc(i.id)+' · '+esc(c?c.name:''),
+    '<button class="ib" title="פעולות נוספות" aria-label="פעולות נוספות" '
+    +'onclick="itemMenu(event,\''+id+'\')">⋯</button>')
+   +'<div class="pb">';
+  h+='<div class="hd'+(i.done?' done':'')+'">'
+   +'<button class="ck" title="סימון שבוצע" aria-label="סימון שבוצע" onclick="toggle(\''+id+'\',event)"></button>'
+   +'<div class="bd"><div class="ttl" id="fTitle" contenteditable="plaintext-only" '
+   +'onblur="setField(\''+id+'\',\'title\',this.textContent)" '
+   +'onkeydown="if(event.key===\'Enter\'){event.preventDefault();this.blur()}">'+esc(i.title)+'</div>'
+   +(g.length&&!i.done?'<div class="mt" style="margin-top:5px">'
+     +g.map(x=>'<span class="gap">חסר '+x+'</span>').join('')+'</div>':'')
+   +'</div></div>';
+  h+='<div class="fields">'
+   +'<div class="f"><i>👷</i><label>בעל מקצוע</label><div class="v">'
+     +sel('pro',PROS.map(p=>({v:p,t:p})).concat([{v:'__new__',t:'➕ בעל מקצוע חדש…'}]),i.pro,'— לא שויך —')
+     +'</div></div>'
+   +'<div class="f"><i>📍</i><label>מיקום</label><div class="v">'
+     +sel('loc',LOCS.map(l=>({v:l,t:l})).concat([{v:'__new__',t:'➕ מיקום חדש…'}]),i.loc,'— בלי מיקום —')
+     +'</div></div>'
+   +'<div class="f"><i>🗂</i><label>קטגוריה</label><div class="v">'
+     +sel('cat',CATS.map(c=>({v:c.id,t:c.icon+' '+c.name}))
+       .concat([{v:'__new__',t:'➕ קטגוריה חדשה…'}]),i.cat)+'</div></div>'
+   +'<div class="f"><i>🏷</i><label>סוג</label><div class="v">'
+     +sel('kind',Object.keys(KINDS).map(k=>({v:k,t:KINDS[k]})),i.kind)+'</div></div>'
+   +'<div class="f"><i>📅</i><label>יום עבודה</label><div class="v">'
+     +sel('day',SEED.days.map(d=>({v:d.id,t:d.name})),i.day)+'</div></div>'
+   +'<div class="f"><i>⏱</i><label>הערכת זמן</label>'
+     +'<input class="num" type="number" step="0.5" min="0" value="'+(i.hours||'')+'" '
+     +'onchange="setField(\''+id+'\',\'hours\',this.value)"><span class="unit">שעות</span>'
+     +'<div class="v"></div></div>'
+   +'</div>';
+  h+='<div class="blk"><label>פירוט</label><textarea id="fDesc" '
+   +'onblur="setField(\''+id+'\',\'desc\',this.value)">'+esc(i.desc)+'</textarea></div>';
+  h+='<div class="blk nt"><label>הערות מהשטח</label><textarea id="fNotes" placeholder="מה ברק אמר, מה סוכם, מה נשאר" '
+   +'onblur="setField(\''+id+'\',\'notes\',this.value)">'+esc(i.notes)+'</textarea></div>';
+  h+='<div class="blk"><label>תמונות'+(ps.length?' · '+ps.length:'')+'</label>'
+   +(ps.length?'<div class="pics">'+ps.map((p,ix)=>
+      '<div class="pic"><img loading="lazy" data-thumb="'+p.fid+'" alt="" '
+      +'onclick="lightbox(\''+id+'\','+ix+')">'
+      +'<button class="x" title="הסרה או מחיקה" aria-label="הסרה או מחיקה" onclick="picAsk(\''+id+'\','+ix+')">✕</button>'
+      +(p.name?'<div class="cp">'+esc(p.name)+'</div>':'')+'</div>').join('')+'</div>':'')
+   +'<button class="addp cam" onclick="pickFiles(\''+id+'\')">📷 צילום או העלאת תמונות</button></div>';
+  if(i.who)h+='<div class="src">בחומר המקורי רשום: '+esc(i.who)+'</div>';
+  if(i.src)h+='<div class="src">מקור: '+esc(i.src)+'</div>';
+  /* מחיקה היתה רק בתפריט ⋯ ואי אפשר היה למצוא אותה. סעיף שלא היה
+     צריך להיכנס לרשימה הוא לא סעיף שמסמנים ״בוצע״. */
+  h+='<div class="pfx"><button class="d" onclick="delItem(\''+id+'\')">🗑 מחיקת הסעיף</button></div>';
+  h+='</div>';
+  /* הדבר האחרון שרואים לפני שסוגרים היה ״מחיקת הסעיף״. עכשיו יש
+     שורת סיום אמיתית: סגירה, ושמירה שגם סוגרת. */
+  h+='<div class="pf">'
+   +'<button class="s" onclick="askClose()">סגירה</button>'
+   +'<button class="p" onclick="saveClose()">💾 שמירה וסגירה</button></div>';
+  openOv(h);
+  setTimeout(fillThumbs,0);
+}
+
+function itemMenu(ev,id){
+  const i=ITEMS[id]; if(!i)return;
+  showMenu(ev,[
+    {ic:'📷',t:'צילום או העלאת תמונות',fn:()=>pickFiles(id)},
+    {ic:'🆔',t:'שינוי המזהה ('+i.id+')',fn:()=>askId(id)},
+    {hr:1},
+    {ic:'🗑',t:'מחיקת הסעיף',danger:1,fn:()=>delItem(id)}
+  ]);
+}
+function showMenu(ev,rows){
+  ev&&ev.stopPropagation();
+  const m=$('#menu');
+  m.innerHTML='<div class="sc" onclick="hideMenu()"></div><div class="mb" id="mb">'
+   +rows.map((r,ix)=>r.hr?'<hr>':'<button class="'+(r.danger?'danger':'')+'" data-ix="'+ix+'">'
+     +'<i>'+(r.ic||'')+'</i><span>'+esc(r.t)+'</span></button>').join('')+'</div>';
+  m.classList.add('on');
+  const mb=$('#mb');
+  const r=ev&&ev.currentTarget?ev.currentTarget.getBoundingClientRect():{top:60,left:20,bottom:90};
+  const w=mb.offsetWidth||200, h=mb.offsetHeight||150;
+  mb.style.top=Math.min(r.bottom+6,innerHeight-h-10)+'px';
+  mb.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+  mb.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const row=rows[+b.dataset.ix]; hideMenu(); row&&row.fn&&row.fn();});
+}
+function hideMenu(){$('#menu').classList.remove('on');}
+
+/* מודל קצר וממורכז, לשאלה של שורה אחת */
+function ask(title,ph,val,cb,hint){
+  openOv('<div class="ph"><div class="t">'+esc(title)+'</div>'
+   +'<button class="ib" title="סגירה" aria-label="סגירה" onclick="closeOv()">✕</button></div>'
+   +'<div class="pb"><input id="askI" type="text" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'" '
+   +'style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:15px">'
+   +(hint?'<div class="hint">'+hint+'</div>':'')+'</div>'
+   +'<div class="pf"><button class="s" onclick="closeOv()">ביטול</button>'
+   +'<button class="p" id="askOk">שמירה</button></div>',true);
+  const inp=$('#askI');
+  const go=()=>{const v=inp.value.trim();closeOv();cb(v);};
+  $('#askOk').onclick=go;
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};
+  setTimeout(()=>{inp.focus();inp.select();},60);
+}
+function askPro(){
+  ask('בעל מקצוע חדש','למשל: שרברב דני','',async v=>{
+    if(!v)return;
+    if(PROS.indexOf(v)<0){PROS.push(v);
+      await put(PRONODE+'.json',PROS.filter(p=>PRO0.indexOf(p)<0));}
+    toast('נוסף: '+v); render();
+  },'הוא יופיע מכאן והלאה בשורה העליונה ובכל סעיף, בלי לגעת בקוד.');
+}
+function askSearch(){
+  ask('חיפוש','מילה מהכותרת, מהפירוט או מזהה',q,v=>{q=v;render();});
+}
+function askId(id){
+  ask('מזהה הסעיף','למשל A1','',v=>{
+    if(!v||v===id)return;
+    if(ITEMS[v]){toast('כבר קיים סעיף '+v);return;}
+    const i=ITEMS[id]; const old=i.id; i.id=v; ITEMS[v]=i; delete ITEMS[id];
+    put(INODE+'/'+v+'.json',i).then(()=>fetch(INODE+'/'+old+'.json',{method:'DELETE'}));
+    openId=v; render(); toast('המזהה שונה ל-'+v);
+  },'התמונות של הסעיף נשארות איתו.');
+}
+async function delItem(id){
+  const i=ITEMS[id]; if(!i)return;
+  if(!confirm('למחוק את '+i.id+' — '+(i.title||'ללא כותרת')+'?\nהתמונות עצמן נשארות בגלריה.'))return;
+  delete ITEMS[id]; closeOv(); render();
+  await fetch(INODE+'/'+id+'.json',{method:'DELETE'});
+  /* סעיף שהגיע מהרשימה החיה היה חוזר במיזוג הבא. רושמים שהוא נמחק ביודעין. */
+  if(i.srcK) await put(DB+'/board/barak/killedK/'+i.srcK+'.json',true);
+  toast('נמחק');
+}
+
+/* ───────── upload ───────── */
+/* מי צילם. נשאל פעם אחת אחרי ההעלאה הראשונה ולא לפניה: באייפון לחיצה
+   על שדה הקובץ חייבת לצאת מתוך המחווה של המשתמש, ומודל באמצע היה שובר
+   את השרשרת והמצלמה לא היתה נפתחת. */
+const whoAmI=()=>{try{return localStorage.getItem('barak_who')||'';}catch(e){return '';}};
+const setWho=v=>{try{localStorage.setItem('barak_who',v);}catch(e){}};
+async function tagBatch(grp,fids,name){
+  name=(name||'').trim(); if(!name)return;
+  setWho(name);
+  for(const fid of fids){
+    await put(FMETA+'/'+grp+'/'+fid+'/by.json',name);
+    const m=(PICS[grp]||[]).find(x=>x.fid===fid); if(m)m.by=name;
+  }
+  toast('תויגו על שם '+name);
+}
+let pickFor=null;
+function pickFiles(id){ pickFor=id; $('#fileIn').value=''; $('#fileIn').click(); }
+
+/* ───────── העלאה מרובה — ישר לרשימת החוסרים ─────────
+   זרימה נפרדת מ-pickFiles, שמעלה לתוך סעיף מסוים. כאן אין סעיף:
+   התמונות נשמרות בלי רשומת filemeta, ולכן הן נשארות ״ללא שיוך״
+   ורשימת החוסרים נפתחת עליהן מיד להשלמת הפרטים.
+
+   🔴 סדר הפעולות קריטי באייפון. לחיצת המשתמשת על ״בחירת תמונות״
+   היא שפותחת את שדה הקובץ. אילו הפאנל של הבחירה המשותפת היה נפתח
+   אחרי הלחיצה, המחווה הישירה הייתה מתנתקת והמצלמה לא הייתה נפתחת —
+   ולכן הבחירה המשותפת קודמת ללחיצה, ולא מופיעה באמצע.
+
+   הבחירה המשותפת היא קטגוריה ו/או מיקום, ואפשר גם לא לבחור כלום.
+   כותרת לא נשאלת כאן בכוונה: היא שונה לכל תמונה. */
+let bulkCat='', bulkLoc='';
+function bulkPane(){
+  navGo('bulk',bulkPane);
+  const opt=(v,t,cur)=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(t)+'</option>';
+  openOv(phHead('העלאת כמה תמונות יחד')
+   +'<div class="pb">'
+   +'<div class="hint">אפשר לבחור מיקום וקטגוריה שיחולו על <b>כל</b> התמונות שיעלו עכשיו — '
+   +'או לא לבחור כלום ולמלא לכל אחת בנפרד אחר כך.<br>'
+   +'הכותרת תמיד נכתבת לכל תמונה לחוד, כי היא שונה בכל אחת.</div>'
+   +'<div class="fields">'
+   +'<div class="f"><i>🗂</i><label>קטגוריה משותפת</label><div class="v">'
+   +'<select id="bkCat" onchange="bulkCat=this.value">'
+   +opt('','— בלי קטגוריה —',bulkCat)
+   +CATS.map(c=>opt(c.id,c.icon+' '+c.name,bulkCat)).join('')
+   +'</select></div></div>'
+   +'<div class="f"><i>📍</i><label>מיקום משותף</label><div class="v">'
+   +'<select id="bkLoc" onchange="bulkLoc=this.value">'
+   +opt('','— בלי מיקום —',bulkLoc)
+   +LOCS.map(l=>opt(l,l,bulkLoc)).join('')
+   +'</select></div></div>'
+   +'</div>'
+   +'<button class="addp cam" onclick="bulkStart()">📷 בחירת תמונות</button>'
+   +'<div class="hint">אפשר לסמן כמה תמונות יחד בגלריה של הטלפון, או לצלם חדשה.</div>'
+   +'</div>');
+}
+function bulkStart(){
+  pickFor='__bulk__'; $('#fileIn').value=''; $('#fileIn').click();
+}
+async function bulkUpload(files){
+  const cat=bulkCat, loc=bulkLoc;
+  const shared=[(cat&&(catOf(cat)||{}).name)||'',loc].filter(Boolean).join(' · ');
+  openOv('<div class="ph"><div class="t">מעלה '+files.length+' תמונות</div></div>'
+   +'<div class="pb">'
+   +(shared?'<div class="hint">כולן מקבלות: <b>'+esc(shared)+'</b></div>':'')
+   +'<div class="up" id="upl"></div></div>');
+  const box=$('#upl');
+  let ok=0; const bad=[], got=[];
+  for(let n=0;n<files.length;n++){
+    const f=files[n];
+    const row=document.createElement('div'); row.className='ur';
+    row.innerHTML='<div class="ut"><div class="spin"></div></div>'
+     +'<div class="uf"><div class="un">'+esc(f.name||'תמונה')+'</div>'
+     +'<div style="font-size:12px;color:var(--muted)" class="st">מקטין…</div></div>';
+    box.appendChild(row);
+    const st=m=>{const e2=row.querySelector('.st');if(e2)e2.textContent=m;};
+    let sh=await shrink(f);
+    if(!sh&&looksHeic(f)){ st('ממיר HEIC…'); const j=await heicToJpeg(f); if(j)sh=await shrink(j); }
+    if(!sh||!sh.full){
+      row.classList.add('er');
+      st(looksHeic(f)?'HEIC שההמרה שלו נכשלה — שמרי כ-JPEG ונסי שוב':'לא נפתח כתמונה');
+      row.querySelector('.ut').textContent='⚠';
+      bad.push(f.name||'תמונה'); continue;
+    }
+    st('שומר…');
+    const fid='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    if(!await put(FDATA+'/'+fid+'.json',{data:sh.full})){
+      row.classList.add('er'); st('הרשת נפלה באמצע — נסי שוב');
+      bad.push(f.name||'תמונה'); continue;
+    }
+    if(sh.thumb) await put(FTHUMB+'/'+fid+'.json',{data:sh.thumb});
+    /* הבחירה המשותפת נשמרת כתיוק התמונה, בלי כותרת. התמונה נשארת
+       ברשימת החוסרים עם ״חסר: כותרת״ — וזה בדיוק מה שצריך, כי
+       תמונה יוצאת מהרשימה רק כשיש לה קטגוריה, מיקום וכותרת. */
+    if(cat||loc){
+      const rec={cat:cat||'',loc:loc||'',title:'',
+        by:whoAmI(),at:new Date().toISOString()};
+      if(await put(PMNODE+'/'+fid+'.json',rec))PM[fid]=rec;
+    }
+    if(FIDS.indexOf(fid)<0)FIDS.push(fid);
+    THCACHE[fid]=sh.thumb||sh.full;
+    row.querySelector('.ut').innerHTML='<img src="'+(sh.thumb||sh.full)+'" alt="">';
+    row.querySelector('.uf').innerHTML='<div class="un">'+esc(f.name||'תמונה')+'</div>'
+      +'<div style="font-size:12px;color:var(--green);font-weight:700">✓ נשמרה</div>';
+    ok++; got.push(fid);
+  }
+  if(ok&&!whoAmI()){
+    const w=document.createElement('div'); w.className='ur';
+    w.style.background='#fffdf6'; w.style.borderColor='#eadfc4';
+    w.innerHTML='<div class="uf"><div style="font-size:12.5px;font-weight:700;color:var(--amber)">'
+     +'מי צילם?</div><input type="text" id="whoIn" placeholder="יעל / רועי" '
+     +'style="margin-top:4px"><div class="un">נשמר בטלפון הזה. אפשר לדלג.</div></div>';
+    box.appendChild(w);
+    const wi=w.querySelector('#whoIn');
+    wi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();wi.blur();}};
+  }
+  recomputeOrphans();
+  const f2=document.createElement('div'); f2.className='pf';
+  f2.innerHTML='<button class="p" onclick="closeOv();goOrphans()">'
+   +(ok?'✓ '+ok+' עלו — להשלמת הפרטים ›':'סגירה')+'</button>';
+  $('#pane').appendChild(f2);
+  if(bad.length)toast(bad.length+' לא עלו');
+}
+
+$('#fileIn').onchange=async e=>{
+  const files=[...e.target.files]; if(!files.length)return;
+  if(pickFor==='__bulk__'){ pickFor=null; await bulkUpload(files); return; }
+  const id=pickFor; const i=ITEMS[id]; if(!i)return;
+  openOv('<div class="ph"><div class="t">מעלה '+files.length+' תמונות · '+esc(i.id)+'</div></div>'
+   +'<div class="pb"><div class="up" id="upl"></div></div>');
+  const box=$('#upl');
+  let ok=0; const bad=[]; const got=[];
+  for(let n=0;n<files.length;n++){
+    const f=files[n];
+    const row=document.createElement('div'); row.className='ur';
+    row.innerHTML='<div class="ut"><div class="spin"></div></div>'
+     +'<div class="uf"><div class="un">'+esc(f.name||'תמונה')+'</div>'
+     +'<div style="font-size:12px;color:var(--muted)" class="st">מקטין…</div></div>';
+    box.appendChild(row);
+    const st=m=>{const e2=row.querySelector('.st');if(e2)e2.textContent=m;};
+    let sh=await shrink(f);
+    if(!sh&&looksHeic(f)){ st('ממיר HEIC…'); const j=await heicToJpeg(f); if(j)sh=await shrink(j); }
+    if(!sh||!sh.full){
+      row.classList.add('er');
+      st(looksHeic(f)?'HEIC שההמרה שלו נכשלה — שמרי כ-JPEG ונסי שוב':'לא נפתח כתמונה');
+      row.querySelector('.ut').textContent='⚠';
+      bad.push(f.name||'תמונה'); continue;
+    }
+    st('שומר…');
+    const fid='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    const a=await put(FDATA+'/'+fid+'.json',{data:sh.full});
+    if(!a){ row.classList.add('er'); st('הרשת נפלה באמצע — נסי שוב'); bad.push(f.name||'תמונה'); continue; }
+    if(sh.thumb) await put(FTHUMB+'/'+fid+'.json',{data:sh.thumb});
+    const meta={fid:fid,name:'',by:whoAmI(),at:new Date().toISOString(),
+      type:'image/jpeg',size:f.size||0,task:'barak__'+id};
+    await put(FMETA+'/barak__'+id+'/'+fid+'.json',meta);
+    (PICS['barak__'+id]=PICS['barak__'+id]||[]).push(meta);
+    /* נרשם גם ברשימת הקבצים, כדי שהסרה מסעיף תחזיר אותו לגלריית
+       הלא-משויכות במקום להיעלם עד הטעינה הבאה. */
+    if(FIDS.indexOf(fid)<0)FIDS.push(fid);
+    THCACHE[fid]=sh.thumb||sh.full;
+    row.querySelector('.ut').innerHTML='<img src="'+(sh.thumb||sh.full)+'" alt="">';
+    row.querySelector('.uf').innerHTML='<input type="text" placeholder="מה רואים בתמונה (לא חובה)" '
+      +'onblur="namePic(\''+fid+'\',\'barak__'+id+'\',this.value)">'
+      +'<div style="font-size:12px;color:var(--green);font-weight:700">✓ נשמר</div>';
+    ok++; got.push(fid);
+  }
+  if(ok&&!whoAmI()){
+    const w=document.createElement('div'); w.className='ur';
+    w.style.background='#fffdf6'; w.style.borderColor='#eadfc4';
+    w.innerHTML='<div class="uf"><div style="font-size:12.5px;font-weight:700;color:var(--amber)">'
+     +'מי צילם?</div><input type="text" id="whoIn" placeholder="יעל / רועי" '
+     +'style="margin-top:4px"><div class="un">נשמר בטלפון הזה ויוצמד לכל תמונה. '
+     +'אפשר לדלג.</div></div>';
+    box.appendChild(w);
+    const wi=w.querySelector('#whoIn');
+    wi.onblur=()=>tagBatch('barak__'+id,got,wi.value);
+    wi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();wi.blur();}};
+  }
+  const f2=document.createElement('div'); f2.className='pf';
+  f2.innerHTML='<button class="p" onclick="paneItem(\''+id+'\')">'
+   +(ok?'✓ '+ok+' נשמרו — חזרה לסעיף':'חזרה לסעיף')+'</button>';
+  $('#pane').appendChild(f2);
+  if(bad.length)toast(bad.length+' לא עלו');
+  render();
+};
+async function namePic(fid,grp,name){
+  const list=PICS[grp]||[]; const m=list.find(x=>x.fid===fid); if(!m)return;
+  m.name=(name||'').trim();
+  await put(FMETA+'/'+grp+'/'+fid+'/name.json',m.name);
+}
+/* ✕ על תמונה בסעיף שואל מה לעשות איתה, כי ״להסיר״ ו״למחוק״ הם שני
+   דברים שונים ורק אחד מהם הפיך. */
+function picAsk(id,ix){
+  const i=ITEMS[id]; const p=picsOf(i)[ix]; if(!p)return;
+  navGo('picask:'+id+':'+ix,()=>picAsk(id,ix));
+  openOv(phHead('מה לעשות עם התמונה?')
+   +'<div class="pb"><img src="'+(THCACHE[p.fid]||'')+'" alt="" style="width:100%;max-height:34vh;'
+   +'object-fit:contain;border-radius:11px;background:var(--soft);border:1px solid var(--line)">'
+   +'<div class="pfx" style="flex-direction:column">'
+   +'<button class="s" onclick="delPic(\''+id+'\','+ix+')">↩ להסיר מהסעיף — תחזור לגלריה</button>'
+   +'<button class="d" onclick="killPicFrom(\''+id+'\','+ix+')">🗑 למחוק את התמונה לגמרי</button>'
+   +'</div><div class="hint">״להסיר״ מנתק אותה מהסעיף והיא ממתינה בגלריה לשיוך אחר.<br>'
+   +'״למחוק״ מוחק אותה מהמסד ואי אפשר לשחזר.</div></div>',true);
+}
+async function killPicFrom(id,ix){
+  const i=ITEMS[id]; const p=picsOf(i)[ix]; if(!p)return;
+  if(!confirm('למחוק את התמונה לגמרי?\n\nהיא תימחק מהמסד ולא ניתן יהיה לשחזר אותה.'))return;
+  for(const grp of [groupOf(i),'barak__'+i.id]){
+    if(!PICS[grp])continue;
+    const at=PICS[grp].findIndex(x=>x.fid===p.fid);
+    if(at<0)continue;
+    PICS[grp].splice(at,1);
+    await fetch(FMETA+'/'+grp+'/'+p.fid+'.json',{method:'DELETE'});
+  }
+  await fetch(FDATA+'/'+p.fid+'.json',{method:'DELETE'});
+  await fetch(FTHUMB+'/'+p.fid+'.json',{method:'DELETE'});
+  await clearPM(p.fid);
+  FIDS=FIDS.filter(f=>f!==p.fid); delete THCACHE[p.fid];
+  recomputeOrphans(); paneItem(id); render(); toast('נמחקה');
+}
+async function delPic(id,ix){
+  const i=ITEMS[id]; const ps=picsOf(i); const p=ps[ix]; if(!p)return;
+  for(const grp of [groupOf(i),'barak__'+i.id]){
+    if(!PICS[grp])continue;
+    const at=PICS[grp].findIndex(x=>x.fid===p.fid);
+    if(at<0)continue;
+    PICS[grp].splice(at,1);
+    await fetch(FMETA+'/'+grp+'/'+p.fid+'.json',{method:'DELETE'});
+  }
+  /* התמונה עצמה נשארת במסד — היא רק חוזרת להיות לא משויכת, ולכן
+     תופיע שוב בגלריה ואפשר יהיה לצרף אותה לסעיף הנכון. */
+  recomputeOrphans();
+  paneItem(id); render(); toast('הוסרה — היא ממתינה בגלריה לשיוך מחדש');
+}
+
+/* ───────── lightbox ───────── */
+let lbList=[],lbIx=0;
+async function lightbox(id,ix){
+  const i=ITEMS[id]; lbList=picsOf(i); lbIx=ix||0;
+  $('#lb').classList.add('on'); await lbShow();
+}
+/* תמונה שתויקה ואינה שייכת לסעיף — אין לה רשימה לדפדף בה */
+async function lightboxFid(fid){
+  const v=PM[fid]||PD[fid]||{};
+  lbList=[{fid:fid,name:v.title||'',by:v.by||''}]; lbIx=0;
+  $('#lb').classList.add('on'); await lbShow();
+}
+async function lbShow(){
+  const p=lbList[lbIx]; if(!p)return;
+  $('#lb').innerHTML='<div class="cp">טוען…</div>';
+  const j=await getJSON(FDATA+'/'+p.fid+'.json');
+  const d=(j&&(j.data||j))||THCACHE[p.fid];
+  $('#lb').innerHTML='<img src="'+(d||'')+'" alt="">'
+   +'<div class="cp">'+esc(p.name||'')+(p.by?' · '+esc(p.by):'')
+   +(lbList.length>1?' · '+(lbIx+1)+'/'+lbList.length:'')+'</div>'
+   +'<div class="nav">'
+   +(lbList.length>1?'<button title="הבאה" onclick="lbStep(1)">›</button>':'')
+   +'<button title="סגירה" onclick="document.getElementById(\'lb\').classList.remove(\'on\')" '
+   +'style="width:auto;border-radius:999px;padding:0 18px;font-size:14px">סגירה</button>'
+   +(lbList.length>1?'<button title="הקודמת" onclick="lbStep(-1)">‹</button>':'')
+   +'</div>';
+}
+function lbStep(d){lbIx=(lbIx+d+lbList.length)%lbList.length;lbShow();}
+
+/* ───────── gallery ───────── */
+/* ───────── בחירה מרובה בגלריה ─────────
+   אותו דפוס של מצב הבחירה ברשימה: כפתור ☑ הופך לחיצה על פריט לסימון,
+   ואז פועלים על כל מה שנבחר בבת אחת. 24 תמונות לא משויכות הן 24
+   לחיצות נפרדות בלי זה. */
+let gsel=false, GSEL={};
+function toggleGsel(){ gsel=!gsel; GSEL={}; render(); }
+function gpick(fid,ev){ ev&&ev.stopPropagation();
+  if(GSEL[fid])delete GSEL[fid]; else GSEL[fid]=1; render(); }
+const gselN=()=>Object.keys(GSEL).length;
+function gselBar(){
+  const n=gselN();
+  if(!n)return '<div class="selbar gsb"><b>בחרי תמונות — ואז לשייך או למחוק יחד</b>'
+   +'<button class="s" onclick="toggleGsel()">ביטול</button></div>';
+  return '<div class="selbar gsb"><b>'+n+' תמונות נבחרו</b>'
+   +'<button class="s" onclick="bulkToItem()">📌 לסעיף</button>'
+   +'<button class="s" onclick="bulkToCat()">🗂 קטגוריה</button>'
+   +'<button class="s" onclick="bulkToLoc()">📍 מיקום</button>'
+   +'<button class="d" onclick="bulkPicDel()">🗑</button>'
+   +'<button class="s" onclick="toggleGsel()">ביטול</button></div>';
+}
+/* figure אחת, שיודעת גם להיבחר וגם להיפתח */
+function fig(fid,cap,onOpen,dim){
+  const on=!!GSEL[fid];
+  return '<figure class="'+(gsel?'pk':'')+(on?' on':'')+'" onclick="'
+   +(gsel?'gpick(\''+fid+'\',event)':onOpen)+'">'
+   +'<img loading="lazy" data-thumb="'+fid+'" alt=""'+(dim?' style="opacity:.55"':'')+'>'
+   +(gsel?'<b class="tick">'+(on?'✓':'')+'</b>':'')
+   +'<figcaption>'+cap+'</figcaption></figure>';
+}
+
+/* שם קובץ גולמי הוא לא כותרת. IMG_0044.jpeg, 0C70A4CD-752F… ו-WhatsApp
+   Image… הופיעו ברשת במקום הסעיף, ואז לא היה אפשר לדעת למה התמונה
+   שייכת (יעל, 18.12). מה שיעל באמת הקלידה — כן נשאר. */
+const RAWPIC=/^(img|dsc|dscn|photo|image|pxl|screenshot|whatsapp image|video)[\s_-]*\d*|^[0-9a-f]{8}-[0-9a-f]{4}-|^\d{6,}$/i;
+function realName(s){
+  s=String(s||'').replace(/\.(jpe?g|png|heic|heif|webp|gif)$/i,'').trim();
+  return (!s||RAWPIC.test(s))?'':s;
+}
+
+function vGal(){
+  const rows=[];
+  Object.keys(ITEMS).forEach(k=>{
+    const i=ITEMS[k];
+    picsOf(i).forEach((p,ix)=>rows.push({i,p,ix}));
+  });
+  let h=gsel?gselBar():'';
+  h+=orphanBlock();
+  if(!rows.length)return h+'<div class="empty-s">עדיין אין תמונות משויכות.<br>בסעיף עצמו יש כפתור צילום.</div>';
+  rows.sort((a,b)=>String(b.p.at||'').localeCompare(String(a.p.at||'')));
+  return h+'<div class="gh"><span>📷 תמונות משויכות</span><i></i><u>'+rows.length+'</u></div>'
+   +'<div class="gal">'+rows.map(r=>{
+      const nm=realName(r.p.name);
+      return fig(r.p.fid,
+        '<b>'+esc(r.i.title||r.i.id)+'</b>'+(nm?'<span class="sub">'+esc(nm)+'</span>':''),
+        'lightbox(\''+r.i.id+'\','+r.ix+')');
+    }).join('')+'</div>';
+}
+
+/* ───────── תמונות שלא שויכו לאף סעיף ─────────
+   הן כבר במסד. מה שחסר הוא רק רשומה ב-filemeta שמצביעה מסעיף אליהן,
+   ולכן ״צירוף״ כאן הוא כתיבה אחת קטנה ולא העלאה מחדש. */
+/* תמונה יכולה להיות שייכת לחדר בלי להיות שייכת לליקוי מסוים — ״ככה
+   נראה חדר הרחצה״. היא נשמרת תחת קבוצת מיקום ב-filemeta, יוצאת
+   מרשימת הלא-משויכות, ועדיין אפשר לצרף אותה לסעיף אחר כך. */
+function clearPM(fid){ /* מבטל את התיוק — לפני שיוך לסעיף, או במחיקה */
+  if(!PM[fid]&&!PD[fid])return Promise.resolve();
+  delete PM[fid]; delete PD[fid];
+  return fetch(PMNODE+'/'+fid+'.json',{method:'DELETE'});
+}
+const pmTitle=fid=>String((PM[fid]||{}).title||'').trim();
+
+/* ───────── השורה: עריכה במקום ─────────
+   רשת של ריבועים חייבה פתיחה של כל תמונה בנפרד כדי לעשות עליה משהו —
+   24 תמונות הן 24 פתיחות. כאן שורה אחת לכל תמונה: הממוזערת בצד,
+   ולידה הכותרת, הקטגוריה והמיקום — לעריכה ישירה בשורה. */
+function pdSet(fid,k,v){
+  PD[fid]=Object.assign({},PD[fid]||{});
+  PD[fid][k]=v;
+  paintRow(fid); paintAll();
+}
+function pdDirty(fid){
+  const d=PD[fid]; if(!d)return false;
+  const s=PM[fid]||{};
+  return ['cat','loc','title'].some(k=>(k in d)&&String(d[k]||'')!==String(s[k]||''));
+}
+const dirtyFids=()=>ORPHANS.filter(pdDirty);
+function missOf(fid){
+  const v=pmOf(fid), m=[];
+  if(!v.cat)m.push('קטגוריה');
+  if(!v.loc)m.push('מיקום');
+  if(!String(v.title||'').trim())m.push('כותרת');
+  return m;
+}
+function rowStat(fid){
+  const m=missOf(fid);
+  if(m.length)return '<i class="mis">חסר: '+m.join(' · ')+'</i>';
+  return '<i class="rdy">'+(pdDirty(fid)?'מוכנה — ✓ לאישור':'מתויקת')+'</i>';
+}
+function paintRow(fid){
+  const st=document.getElementById('st_'+fid);
+  if(st)st.innerHTML=rowStat(fid);
+  const ok=document.getElementById('ok_'+fid);
+  if(ok)ok.classList.toggle('hot',pdDirty(fid));
+  const row=document.getElementById('or_'+fid);
+  if(row)row.classList.toggle('rdy',!missOf(fid).length);
+}
+function paintAll(){
+  const b=document.getElementById('pdAll'); if(!b)return;
+  const n=dirtyFids().length;
+  b.parentNode.style.display=n?'':'none';
+  b.textContent='✓ לאשר את כל השינויים ('+n+')';
+}
+function catSel(fid,el){
+  if(el.value==='__new'){
+    ask('קטגוריה חדשה','למשל: ריצוף','',async v=>{
+      const cid=await addCat(v);
+      if(cid)PD[fid]=Object.assign({},PD[fid]||{},{cat:cid});
+      render();
+    },'הקטגוריה תופיע מכאן והלאה גם בכל סעיף ברשימה.');
+    return;
+  }
+  pdSet(fid,'cat',el.value);
+}
+function locSel(fid,el){
+  if(el.value==='__new'){
+    ask('מיקום חדש','למשל: מחסן','',async v=>{
+      if(v){
+        if(LOCS.indexOf(v)<0){LOCS.push(v);
+          await put(LOCNODE+'.json',LOCS.filter(x=>LOC0.indexOf(x)<0));}
+        PD[fid]=Object.assign({},PD[fid]||{},{loc:v});
+      }
+      render();
+    },'המיקום יצטרף לרשימה ויהיה זמין גם לסעיפים ולתמונות אחרות.');
+    return;
+  }
+  pdSet(fid,'loc',el.value);
+}
+function orphanRow(fid){
+  const v=pmOf(fid), on=!!GSEL[fid];
+  const ready=!missOf(fid).length;
+  return '<div class="orow'+(on?' on':'')+(ready?' rdy':'')+'" id="or_'+fid+'">'
+   +'<button class="oth" title="'+(gsel?'סימון':'פתיחת התמונה')+'" onclick="'
+   +(gsel?'gpick(&#39;'+fid+'&#39;,event)':'lightboxFid(&#39;'+fid+'&#39;)')+'">'
+   +'<img loading="lazy" data-thumb="'+fid+'" alt="">'
+   +(fidDate(fid)?'<b class="dt">'+fidDate(fid)+'</b>':'')
+   +(gsel?'<b class="tick">'+(on?'✓':'')+'</b>':'')+'</button>'
+   +'<div class="obd">'
+   +'<input class="oti" type="text" placeholder="כותרת — מה רואים בתמונה" '
+   +'value="'+esc(v.title)+'" oninput="pdSet(&#39;'+fid+'&#39;,&#39;title&#39;,this.value)">'
+   +'<div class="osl">'
+   +'<select onchange="catSel(&#39;'+fid+'&#39;,this)">'
+   +'<option value="">קטגוריה…</option>'
+   +CATS.map(c=>'<option value="'+c.id+'"'+(v.cat===c.id?' selected':'')+'>'
+      +esc(c.icon+' '+c.name)+'</option>').join('')
+   +'<option value="__new">➕ קטגוריה חדשה…</option>'
+   +'</select>'
+   +'<select onchange="locSel(&#39;'+fid+'&#39;,this)">'
+   +'<option value="">מיקום…</option>'
+   +(v.loc&&LOCS.indexOf(v.loc)<0?'<option selected>'+esc(v.loc)+'</option>':'')
+   +LOCS.map(l=>'<option'+(v.loc===l?' selected':'')+'>'+esc(l)+'</option>').join('')
+   +'<option value="__new">➕ מיקום חדש…</option>'
+   +'</select></div>'
+   +'<div class="oac"><span id="st_'+fid+'">'+rowStat(fid)+'</span>'
+   +'<button title="לשייך לסעיף קיים" onclick="orphanPane(&#39;'+fid+'&#39;)">📌 לסעיף</button>'
+   +'<button title="להסתיר או למחוק" onclick="onePic(&#39;'+fid+'&#39;)">⋯</button>'
+   +'<button class="ok'+(pdDirty(fid)?' hot':'')+'" id="ok_'+fid+'" '
+   +'title="אישור השורה הזאת" onclick="savePic(&#39;'+fid+'&#39;)">✓</button>'
+   +'</div></div></div>';
+}
+async function savePic(fid,quiet){
+  const v=pmOf(fid);
+  const rec={cat:v.cat||'',loc:v.loc||'',title:String(v.title||'').trim(),
+    by:whoAmI(),at:new Date().toISOString()};
+  if(!rec.cat&&!rec.loc&&!rec.title){
+    if(!quiet)toast('אין מה לאשר — מלאי לפחות שדה אחד');
+    return false;
+  }
+  if(!await put(PMNODE+'/'+fid+'.json',rec)){
+    if(!quiet)toast('⚠️ לא נשמר — אין רשת');
+    return false;
+  }
+  PM[fid]=rec; delete PD[fid];
+  if(!quiet){
+    const full=pmFull(rec), c=catOf(rec.cat);
+    recomputeOrphans(); render();
+    toast(full?'תויקה · '+((c&&c.name)||'')+' · '+rec.loc
+             :'נשמר. עדיין חסר: '+missOf(fid).join(' · '));
+  }
+  return true;
+}
+async function saveAllPics(){
+  const a=dirtyFids(); if(!a.length)return;
+  let ok=0,bad=0;
+  for(const fid of a){ if(await savePic(fid,true))ok++; else bad++; }
+  recomputeOrphans(); render();
+  toast(ok+' תמונות אושרו'+(bad?' · '+bad+' לא נשמרו':''));
+}
+/* הסתרה ומחיקה של תמונה אחת מתוך השורה */
+function onePic(fid){
+  navGo('onepic:'+fid,()=>onePic(fid));
+  openOv(phHead('מה לעשות עם התמונה?')
+   +'<div class="pb"><div class="pfx" style="flex-direction:column">'
+   +(HIDDEN[fid]
+     ? '<button class="s" onclick="hidePic(&#39;'+fid+'&#39;,false)">↩ להחזיר לרשימה</button>'
+     : '<button class="s" onclick="hidePic(&#39;'+fid+'&#39;,true)">✕ אין לה סעיף — להסתיר</button>')
+   +'<button class="d" onclick="killPic(&#39;'+fid+'&#39;)">🗑 למחוק את התמונה לגמרי</button>'
+   +'</div><div class="hint">״להסתיר״ מוציא אותה מהרשימה והקובץ נשאר — '
+   +'אפשר להחזיר בכל רגע.<br>״למחוק״ מוחק אותה מהמסד ואי אפשר לשחזר.</div></div>',true);
+}
+
+/* התמונות שכבר תויקו — תחת הקטגוריה ותחת המיקום שנקבעו */
+let filedBy='cat';
+function filedBlock(){
+  const a=FIDS.filter(isFiled);
+  if(!a.length)return '';
+  const g={};
+  a.forEach(f=>{
+    const v=PM[f]||{};
+    const k=filedBy==='cat'?(v.cat||'?'):(v.loc||'ללא מיקום');
+    (g[k]=g[k]||[]).push(f);
+  });
+  const ks=Object.keys(g).sort((x,y)=>filedBy==='cat'
+    ? catIx(x)-catIx(y) : LOCS.indexOf(x)-LOCS.indexOf(y));
+  let h='<div class="gh"><span>📂 תמונות מתויקות</span><i></i><u>'+a.length+'</u></div>'
+   +'<div class="allg" style="margin:0 0 6px"><button onclick="filedBy=\''
+   +(filedBy==='cat'?'loc':'cat')+'\';render()">'
+   +(filedBy==='cat'?'⇄ לסדר לפי מיקום':'⇄ לסדר לפי קטגוריה')+'</button></div>';
+  ks.forEach(k=>{
+    const c=filedBy==='cat'?catOf(k):null;
+    h+='<div class="gh" style="margin-top:9px"><span>'
+     +esc(c?c.icon+' '+c.name:k)+'</span><i></i><u>'+g[k].length+'</u></div>'
+     +'<div class="gal">'+g[k].map(f=>{
+        const v=PM[f]||{}, cc=catOf(v.cat);
+        const sub=filedBy==='cat'
+          ? (v.loc?'<br>📍 '+esc(shortLoc(v.loc)):'')
+          : (cc?'<br>'+esc(cc.icon+' '+cc.name):'');
+        return fig(f,esc(v.title||'ללא כותרת')+sub,'lightboxFid(\''+f+'\')');
+      }).join('')+'</div>';
+  });
+  return h;
+}
+
+function goOrphans(){
+  tab='gal'; render();
+  setTimeout(()=>{
+    const h=document.getElementById('orphHead');
+    if(h)h.scrollIntoView({block:'start'}); else window.scrollTo(0,0);
+  },30);
+}
+function orphanBlock(){
+  let h='';
+  if(ORPHANS.length){
+    const nd=dirtyFids().length;
+    h+='<div class="gh" id="orphHead"><span>⚠ תמונות שחסר להן שיוך</span><i></i>'
+     +'<u>'+ORPHANS.length+'</u></div>'
+     +'<div class="hint" style="margin:0 0 8px">הן עלו למסד ואף סעיף לא מצביע עליהן, '
+     +'ולכן אף אחד לא ראה אותן עד עכשיו.<br>'
+     +'אפשר למלא כאן כותרת, קטגוריה ומיקום — או לשייך לסעיף קיים ב-📌.<br>'
+     +'<b>תמונה יוצאת מהרשימה כשיש לה את שלושתם</b>, או כשהיא שויכה לסעיף.'
+     +(gsel?'<br>מצב בחירה: לחיצה על התמונה מסמנת אותה.':'')+'</div>'
+     +'<div class="olist">'+ORPHANS.map(orphanRow).join('')+'</div>'
+     +'<div class="pdall"'+(nd?'':' style="display:none"')+'>'
+     +'<button id="pdAll" onclick="saveAllPics()">✓ לאשר את כל השינויים ('+nd+')</button></div>';
+  }
+  h+=filedBlock();
+  if(HIDS.length){
+    h+='<div class="allg" style="margin-top:8px"><button onclick="showHid=!showHid;render()">'
+     +(showHid?'⌃ לסגור · '+HIDS.length+' מוסתרות':'⌄ להציג '+HIDS.length+' מוסתרות')+'</button></div>';
+    if(showHid)h+='<div class="gal">'+HIDS.map(f=>fig(f,(fidDate(f)||'ללא תאריך')+' · מוסתרת',
+      'orphanPane(\''+f+'\')',1)).join('')+'</div>';
+  }
+  return h;
+}
+
+/* ───────── שלוש הפעולות על התמונות שנבחרו ───────── */
+let bulkQ='';
+function bulkToItem(){
+  bulkQ='';
+  navGo('bulkitem',bulkToItem);
+  openOv(phHead('📌 '+gselN()+' תמונות → לאיזה סעיף?')
+   +'<div class="pb"><input type="text" id="bkQ" placeholder="חיפוש לפי כותרת, מיקום או מזהה" '
+   +'style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:14px">'
+   +'<div id="bkList"></div></div>');
+  const q=document.getElementById('bkQ');
+  q.oninput=()=>{bulkQ=q.value;bkList();};
+  bkList();
+}
+function bkList(){
+  const box=document.getElementById('bkList'); if(!box)return;
+  const t=bulkQ.trim().toLowerCase();
+  let a=Object.keys(ITEMS).map(k=>ITEMS[k]);
+  if(t)a=a.filter(i=>(i.id+' '+i.title+' '+i.loc+' '+i.pro).toLowerCase().indexOf(t)>=0);
+  else a=a.filter(i=>!i.done);
+  a.sort((x,y)=>natKey(x.id).localeCompare(natKey(y.id),'he'));
+  const show=a.slice(0,40);
+  box.innerHTML = show.length
+   ? '<div class="card" style="margin-top:7px">'+show.map(i=>
+      '<div class="row" style="cursor:pointer" onclick="doBulkItem(\''+i.id+'\')">'
+      +'<div class="bd"><div class="ttl"><span class="sid">'+esc(i.id)+'</span>'
+      +(esc(i.title)||'ללא כותרת')+'</div><div class="mt">'
+      +(i.loc?'<span>📍 '+esc(shortLoc(i.loc))+'</span>':'')
+      +(i.pro?'<span>👷 '+esc(i.pro)+'</span>':'')+'</div></div>'
+      +'<div style="align-self:center;color:#b7bfc8">＋</div></div>').join('')+'</div>'
+      +(a.length>40?'<div class="hint">עוד '+(a.length-40)+' — צמצמי בחיפוש</div>':'')
+   : '<div class="hint">אין סעיף שמתאים לחיפוש.</div>';
+}
+async function doBulkItem(id){
+  const fids=Object.keys(GSEL); if(!fids.length)return;
+  closeOv();
+  for(const fid of fids){
+    const t=pmTitle(fid);
+    await clearPM(fid);
+    if((PICS['barak__'+id]||[]).some(m=>m.fid===fid))continue;
+    const meta={fid,name:t,by:whoAmI(),
+      at:new Date(fidAt(fid)||Date.now()).toISOString(),
+      type:'image/jpeg',size:0,task:'barak__'+id};
+    if(await put(FMETA+'/barak__'+id+'/'+fid+'.json',meta))
+      (PICS['barak__'+id]=PICS['barak__'+id]||[]).push(meta);
+  }
+  GSEL={}; recomputeOrphans(); render();
+  toast(fids.length+' תמונות צורפו ל-'+id);
+}
+
+function bulkToLoc(){
+  const n=gselN();
+  navGo('bulkloc',bulkToLoc);
+  openOv(phHead('📍 '+n+' תמונות → לאיזה מיקום?')
+   +'<div class="pb"><div class="hint">המיקום ייכנס לכל השורות שנבחרו. '
+   +'תמונה יוצאת מרשימת החוסרים רק כשיש לה גם קטגוריה וגם כותרת.</div>'
+   +'<div class="card" style="margin-top:7px">'
+   +LOCS.map(l=>'<div class="row" style="cursor:pointer" onclick="doBulkLoc('
+     +JSON.stringify(l).replace(/"/g,'&quot;')+')"><div class="bd"><div class="ttl">'
+     +esc(l)+'</div></div><div style="align-self:center;color:#b7bfc8">＋</div></div>').join('')
+   +'</div><button class="addp" onclick="askLocNew()">➕ מיקום חדש…</button></div>');
+}
+function bulkToCat(){
+  const n=gselN();
+  navGo('bulkcat',bulkToCat);
+  openOv(phHead('🗂 '+n+' תמונות → לאיזו קטגוריה?')
+   +'<div class="pb"><div class="hint">הקטגוריה תיכנס לכל השורות שנבחרו. '
+   +'תמונה יוצאת מרשימת החוסרים רק כשיש לה גם מיקום וגם כותרת.</div>'
+   +'<div class="card" style="margin-top:7px">'
+   +CATS.map(c=>'<div class="row" style="cursor:pointer" onclick="doBulkCat(\''+c.id+'\')">'
+     +'<div class="bd"><div class="ttl">'+esc(c.icon+' '+c.name)+'</div></div>'
+     +'<div style="align-self:center;color:#b7bfc8">＋</div></div>').join('')
+   +'</div><button class="addp" onclick="askCatNew()">➕ קטגוריה חדשה…</button></div>');
+}
+function askCatNew(){
+  ask('קטגוריה חדשה','למשל: ריצוף','',async v=>{
+    const cid=await addCat(v);
+    if(cid)doBulkCat(cid);
+  },'הקטגוריה תופיע מכאן והלאה גם בכל סעיף ברשימה.');
+}
+async function doBulkCat(cat){ return bulkPM('cat',cat,(catOf(cat)||{}).name||cat); }
+function askLocNew(){
+  ask('מיקום חדש','למשל: מחסן','',async v=>{
+    if(!v)return;
+    if(LOCS.indexOf(v)<0){LOCS.push(v); await put(LOCNODE+'.json',LOCS.filter(x=>LOC0.indexOf(x)<0));}
+    doBulkLoc(v);
+  });
+}
+async function doBulkLoc(loc){ return bulkPM('loc',loc,loc); }
+/* שדה אחד על כל מה שנבחר — אותה רשומת תיוק, בלי לדרוס את שאר השדות */
+async function bulkPM(field,val,label){
+  const fids=Object.keys(GSEL); if(!fids.length)return;
+  closeOv();
+  let ok=0;
+  for(const fid of fids){
+    const cur=pmOf(fid);
+    const rec={cat:cur.cat||'',loc:cur.loc||'',title:String(cur.title||'').trim(),
+      by:whoAmI(),at:new Date().toISOString()};
+    rec[field]=val;
+    if(await put(PMNODE+'/'+fid+'.json',rec)){PM[fid]=rec; delete PD[fid]; ok++;}
+  }
+  GSEL={}; recomputeOrphans(); render();
+  toast(ok+' תמונות קיבלו '+(field==='cat'?'קטגוריה ':'מיקום ')+label);
+}
+
+/* איפה כל תמונה שנבחרה יושבת עכשיו — כדי שהאישור יגיד מה בדיוק קורה */
+function gselWhere(){
+  const out={item:[],loc:[],free:[]};
+  Object.keys(GSEL).forEach(fid=>{
+    let it=null;
+    Object.keys(ITEMS).forEach(k=>{ if(!it&&picsOf(ITEMS[k]).some(m=>m.fid===fid))it=ITEMS[k]; });
+    const v=PM[fid];
+    if(it)out.item.push({fid,it});
+    else if(v&&(v.cat||v.loc||v.title))out.loc.push({fid,lc:v.loc||'ללא מיקום'});
+    else out.free.push({fid});
+  });
+  return out;
+}
+function bulkPicDel(){
+  const n=gselN(); if(!n)return;
+  const w=gselWhere();
+  const names={};
+  w.item.forEach(x=>{const t=x.it.id+' — '+(x.it.title||'ללא כותרת').slice(0,34);
+    names[t]=(names[t]||0)+1;});
+  let from='';
+  if(w.item.length)from+='<div class="hint"><b>'+w.item.length+' מתוכן מצורפות לסעיפים:</b><br>'
+    +Object.keys(names).slice(0,6).map(t=>'· '+esc(t)+(names[t]>1?' ('+names[t]+')':'')).join('<br>')
+    +(Object.keys(names).length>6?'<br>· ועוד '+(Object.keys(names).length-6)+' סעיפים':'')+'</div>';
+  if(w.loc.length)from+='<div class="hint">'+w.loc.length+' משויכות למיקום בלבד.</div>';
+  if(w.free.length)from+='<div class="hint">'+w.free.length+' לא משויכות לכלום.</div>';
+  navGo('bulkdel',bulkPicDel);
+  openOv(phHead('מה לעשות עם '+n+' התמונות?')
+   +'<div class="pb">'+from
+   +'<div class="pfx" style="flex-direction:column">'
+   +(w.item.length||w.loc.length
+     ? '<button class="s" onclick="doBulkDetach()">↩ להסיר מהשיוך — יחזרו לגלריה</button>':'')
+   +(w.free.length||w.loc.length
+     ? '<button class="s" onclick="doBulkHide()">✕ להסתיר מהרשימה</button>':'')
+   +'<button class="d" onclick="doBulkKill()">🗑 למחוק את התמונות לגמרי</button>'
+   +'</div><div class="hint">רק המחיקה אינה הפיכה. השאר משנה רק איפה התמונה יושבת.</div></div>',true);
+}
+async function doBulkDetach(){
+  const w=gselWhere(); closeOv();
+  for(const x of w.item){
+    const i=x.it;
+    for(const grp of [groupOf(i),'barak__'+i.id]){
+      const at=(PICS[grp]||[]).findIndex(m=>m.fid===x.fid);
+      if(at<0)continue;
+      PICS[grp].splice(at,1);
+      await fetch(FMETA+'/'+grp+'/'+x.fid+'.json',{method:'DELETE'});
+    }
+  }
+  for(const x of w.loc) await clearPM(x.fid);
+  const n=w.item.length+w.loc.length;
+  GSEL={}; recomputeOrphans(); render();
+  toast(n+' תמונות חזרו לגלריה');
+}
+async function doBulkHide(){
+  const fids=Object.keys(GSEL); closeOv();
+  for(const fid of fids){ HIDDEN[fid]=Date.now();
+    await put(DB+'/board/barak/hiddenPics/'+fid+'.json',HIDDEN[fid]); }
+  GSEL={}; recomputeOrphans(); render();
+  toast(fids.length+' הוסתרו — אפשר להחזיר מ״מוסתרות״');
+}
+async function doBulkKill(){
+  const fids=Object.keys(GSEL); if(!fids.length)return;
+  if(!confirm('למחוק '+fids.length+' תמונות לגמרי?\n\nהן יימחקו מהמסד ולא ניתן יהיה לשחזר אותן.\nאם את רק לא רוצה לראות אותן — ״להסתיר״ שומר אותן.'))return;
+  const w=gselWhere(); closeOv();
+  for(const x of w.item){ const i=x.it;
+    for(const grp of [groupOf(i),'barak__'+i.id]){
+      const at=(PICS[grp]||[]).findIndex(m=>m.fid===x.fid);
+      if(at<0)continue; PICS[grp].splice(at,1);
+      await fetch(FMETA+'/'+grp+'/'+x.fid+'.json',{method:'DELETE'});
+    } }
+  for(const fid of fids){
+    await clearPM(fid);
+    await fetch(FDATA+'/'+fid+'.json',{method:'DELETE'});
+    await fetch(FTHUMB+'/'+fid+'.json',{method:'DELETE'});
+    if(HIDDEN[fid]){delete HIDDEN[fid];
+      await fetch(DB+'/board/barak/hiddenPics/'+fid+'.json',{method:'DELETE'});}
+    delete THCACHE[fid];
+  }
+  FIDS=FIDS.filter(f=>fids.indexOf(f)<0);
+  GSEL={}; recomputeOrphans(); render();
+  toast(fids.length+' תמונות נמחקו');
+}
+
+let orphanQ='';
+async function orphanPane(fid){
+  openId=null;
+  navGo('orphan:'+fid,()=>orphanPane(fid));
+  openOv(phHead('תמונה לא משויכת'+(fidDate(fid)?' · '+fidDate(fid):''))
+   +'<div class="pb"><div id="opBody"><div class="empty-s">טוען את התמונה…</div></div></div>');
+  const j=await getJSON(FDATA+'/'+fid+'.json');
+  const d=(j&&(j.data||j))||THCACHE[fid]||'';
+  const body=document.getElementById('opBody'); if(!body)return;
+  body.innerHTML='<img src="'+d+'" alt="" style="width:100%;max-height:46vh;object-fit:contain;'
+   +'border-radius:11px;background:var(--soft);border:1px solid var(--line)">'
+   +'<div class="blk"><label>לאיזה סעיף לצרף?</label>'
+   +'<input type="text" id="opQ" placeholder="חיפוש לפי כותרת, מיקום או מזהה" value="'+esc(orphanQ)+'" '
+   +'style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:14px">'
+   +'<div id="opList"></div></div>'
+   +'<button class="addp" onclick="newFromOrphan(\''+fid+'\')">➕ סעיף חדש מהתמונה הזאת</button>'
+   +(HIDDEN[fid]
+     ? '<div class="pfx"><button class="s" onclick="hidePic(\''+fid+'\',false)">↩ להחזיר לרשימה</button>'
+       +'<button class="d" onclick="killPic(\''+fid+'\')">🗑 למחוק לגמרי</button></div>'
+     : '<div class="pfx"><button class="s" onclick="hidePic(\''+fid+'\',true)">✕ אין לה סעיף — להסתיר</button>'
+       +'<button class="d" onclick="killPic(\''+fid+'\')">🗑 למחוק לגמרי</button></div>')
+   +'<div class="hint">״להסתיר״ מוציא אותה מהרשימה והקובץ נשאר — אפשר להחזיר בכל רגע.<br>'
+   +'״למחוק״ מוחק את התמונה מהמסד ואי אפשר לשחזר.</div>';
+  const q=document.getElementById('opQ');
+  q.oninput=()=>{orphanQ=q.value;opList(fid);};
+  opList(fid);
+}
+function opList(fid){
+  const box=document.getElementById('opList'); if(!box)return;
+  const t=orphanQ.trim().toLowerCase();
+  let a=Object.keys(ITEMS).map(k=>ITEMS[k]);
+  if(t)a=a.filter(i=>(i.id+' '+i.title+' '+i.loc+' '+i.pro).toLowerCase().indexOf(t)>=0);
+  else a=a.filter(i=>!i.done);
+  a.sort((x,y)=>natKey(x.id).localeCompare(natKey(y.id),'he'));
+  const show=a.slice(0,40);
+  box.innerHTML = show.length
+   ? '<div class="card" style="margin-top:7px">'+show.map(i=>
+       '<div class="row" style="cursor:pointer" onclick="attachOrphan(\''+fid+'\',\''+i.id+'\')">'
+       +'<div class="bd"><div class="ttl"><span class="sid">'+esc(i.id)+'</span>'
+       +(esc(i.title)||'ללא כותרת')+'</div><div class="mt">'
+       +(i.loc?'<span>📍 '+esc(shortLoc(i.loc))+'</span>':'')
+       +(i.pro?'<span>👷 '+esc(i.pro)+'</span>':'')
+       +(picsOf(i).length?'<span>📷 '+picsOf(i).length+'</span>':'')
+       +'</div></div><div style="align-self:center;color:#b7bfc8">＋</div></div>').join('')
+       +'</div>'+(a.length>40?'<div class="hint">עוד '+(a.length-40)+' — צמצמי בחיפוש</div>':'')
+   : '<div class="hint">אין סעיף שמתאים לחיפוש.</div>';
+}
+async function attachOrphan(fid,id){
+  const t=pmTitle(fid)||String((PD[fid]||{}).title||'').trim();
+  await clearPM(fid);
+  const meta={fid:fid,name:t,by:whoAmI(),
+    at:new Date(fidAt(fid)||Date.now()).toISOString(),
+    type:'image/jpeg',size:0,task:'barak__'+id};
+  if(!await put(FMETA+'/barak__'+id+'/'+fid+'.json',meta)){
+    toast('⚠️ לא נשמר — אין רשת'); return;
+  }
+  (PICS['barak__'+id]=PICS['barak__'+id]||[]).push(meta);
+  recomputeOrphans();
+  closeOv(); render(); paneItem(id);
+  toast('התמונה צורפה ל-'+id);
+}
+async function newFromOrphan(fid){
+  let id='N1',n=1; while(ITEMS[id]){n++;id='N'+n;}
+  const pre=proF&&proF!=='__none__'?proF:'';
+  /* מה שכבר הוקלד על שורת התמונה עובר לסעיף במקום להימחק.
+     קודם נוצר כאן סעיף ריק עם cat:'e' קבוע, ולכן כותרת, קטגוריה
+     ומיקום שמולאו בשורה הלכו לאיבוד ברגע הלחיצה. */
+  const v=pmOf(fid), cat=v.cat||'e';
+  ITEMS[id]=normalize({id,origin:'new',title:String(v.title||'').trim(),cat:cat,
+    day:'d0',kind:'unknown',hours:0,who:'',pro:pre||defPro(cat),loc:v.loc||'',
+    src:'מתמונה שלא שויכה',desc:'',notes:'',done:false});
+  await saveItem(id);
+  await attachOrphan(fid,id);
+}
+
+/* ───────── days ───────── */
+function vDays(){
+  let h='<div class="hint">הימים הם קיבוץ של עבודות שנכון לעשות באותו ביקור — '
+   +'אותו כלי, אותו אזור, אותה יד. לחיצה על יום מסננת את הרשימה אליו.</div>';
+  SEED.days.forEach(d=>{
+    const mine=Object.keys(ITEMS).map(k=>ITEMS[k]).filter(i=>i.day===d.id);
+    if(!mine.length)return;
+    const dn=mine.filter(i=>i.done).length;
+    const left=mine.filter(i=>!i.done).reduce((s,i)=>s+(+i.hours||0),0);
+    h+='<div class="day'+(d.urgent?' urg':'')+'">'
+     +'<h4>'+(d.urgent?'🔴 ':'')+esc(d.name)+'</h4>'
+     +'<div class="nu">'+dn+'/'+mine.length+' בוצעו'+(left?' · נותרו ≈'+fmtH(left)+' שעות':'')+'</div>'
+     +(d.why?'<p class="wy">'+esc(d.why)+'</p>':'')
+     +(d.blockers||[]).map(b=>'<span class="bl">🚧 '+esc(b.t)+(b.w&&b.w!=='—'?' · <b>'+esc(b.w)+'</b>':'')+'</span>').join('')
+     +'<button class="addp" style="margin-top:8px" onclick="groupBy=\'day\';tab=\'list\';stF=\'all\';q=\'\';render();'
+     +'window.scrollTo(0,0)">הצגת הסעיפים ›</button></div>';
+  });
+  return h;
+}
+
+function vInfo(){
+  return '<div class="hint" style="font-size:13px;line-height:1.7">'
+   +'<b>מה הדף הזה</b><br>'
+   +'רשימת העבודות שנשארו לברק ולבעלי המקצוע, במקום אחד.<br>'
+   +'הוא מאחד שלוש רשימות שהיו במקביל: הרשימה החיה שרועי צילם אליה, '
+   +'הארטיפקט הפרטי עם 87 הסעיפים, והבדק הישן.<br><br>'
+   +'<b>איך הוא עובד בסיור</b><br>'
+   +'· בשורה העליונה בוחרים בעל מקצוע — ורואים רק את מה ששייך למי שעומד מולך.<br>'
+   +'· העיגול מימין לכל שורה מסמן ״בוצע״ בלחיצה אחת. אין שלב אישור.<br>'
+   +'· ריבוע מקווקו עם ＋ = אין עדיין תמונה. לחיצה פותחת את המצלמה.<br>'
+   +'· ⚠ בשורת הכלים מראה רק את מה שחסר בו משהו.<br><br>'
+   +'<b>מה נשמר ואיפה</b><br>'
+   +'הכול נשמר ב-Firebase המשותף — מה שרועי מצלם בשטח, יעל רואה בבית, '
+   +'בלי חשבון ובלי התקנה.<br><br>'
+   +'<b>מה אין כאן בכוונה</b><br>'
+   +'סכומי חוזה, מחירים ותמחור לפי סעיף. הדף הזה ציבורי, והמספרים '
+   +'נשארו ברשימה הפרטית.'
+   +'</div>';
+}
+
+/* ───────── new item / top menu ───────── */
+function newItem(){
+  const pre=proF&&proF!=='__none__'?proF:'';
+  const who=pre||defPro('e');
+  ask('סעיף חדש','מה הליקוי','',async v=>{
+    if(!v)return;
+    let id='N1',n=1; while(ITEMS[id]){n++;id='N'+n;}
+    const i=normalize({id,origin:'new',title:v,cat:'e',day:'d0',kind:'unknown',
+      hours:0,who:'',pro:who,loc:'',src:'נוסף מהדף',desc:'',notes:'',done:false});
+    ITEMS[id]=i; await saveItem(id); render(); paneItem(id);
+  },'ישויך ל'+esc(who)+' — אפשר לשנות במסך הסעיף.');
+}
+$('#bGal').onclick=()=>{tab=tab==='gal'?'list':'gal';render();window.scrollTo(0,0);};
+$('#bDays').onclick=()=>{tab=tab==='days'?'list':'days';render();window.scrollTo(0,0);};
+$('#bMenu').onclick=ev=>showMenu(ev,[
+  {ic:'➕',t:'סעיף חדש',fn:newItem},
+  {ic:'📷',t:'העלאת כמה תמונות יחד',fn:bulkPane},
+  {ic:'👷',t:'בעל מקצוע חדש',fn:askPro},
+  {ic:'📍',t:'מיקום חדש',fn:()=>ask('מיקום חדש','למשל: מחסן','',async v=>{
+      if(!v)return;
+      if(LOCS.indexOf(v)<0){LOCS.push(v);await put(LOCNODE+'.json',LOCS.filter(l=>LOC0.indexOf(l)<0));}
+      toast('נוסף: '+v); render();})},
+  {ic:'🙋',t:'מי אני'+(whoAmI()?' ('+whoAmI()+')':'')+' — לתיוג תמונות',
+   fn:()=>ask('מי מצלם?','יעל / רועי',whoAmI(),v=>{setWho(v);toast(v?'נשמר: '+v:'נוקה');},
+     'נשמר בטלפון הזה בלבד, ומוצמד לכל תמונה שתעלי מכאן והלאה.')},
+  {hr:1},
+  {ic:'📷',t:'גלריית התמונות',fn:()=>{tab='gal';render();window.scrollTo(0,0);}},
+  {ic:'📅',t:'ימי עבודה',fn:()=>{tab='days';render();window.scrollTo(0,0);}},
+  {ic:'ℹ️',t:'על הדף הזה',fn:()=>{tab='info';render();window.scrollTo(0,0);}},
+  {hr:1},
+  {ic:'🔄',t:'רענון מהמסד',fn:()=>{toast('טוען…');load();}}
+]);
+
+/* ״➕ חדש…״ בתוך בורר בעל מקצוע, מיקום או קטגוריה במסך הסעיף */
+const _setField=setField;
+const NEWQ={pro:['בעל מקצוע חדש','למשל: שרברב דני'],
+            loc:['מיקום חדש','למשל: מחסן'],
+            cat:['קטגוריה חדשה','למשל: ריצוף']};
+setField=function(id,f,v){
+  if(v==='__new__'){
+    const q=NEWQ[f]||['ערך חדש',''];
+    ask(q[0],q[1],'',async nv=>{
+      if(!nv){render();if(openId)paneItem(openId);return;}
+      if(f==='pro'){ if(PROS.indexOf(nv)<0){PROS.push(nv);
+          await put(PRONODE+'.json',PROS.filter(p=>PRO0.indexOf(p)<0));} }
+      else if(f==='loc'){ if(LOCS.indexOf(nv)<0){LOCS.push(nv);
+          await put(LOCNODE+'.json',LOCS.filter(l=>LOC0.indexOf(l)<0));} }
+      else if(f==='cat'){ nv=await addCat(nv); if(!nv){if(openId)paneItem(openId);return;} }
+      _setField(id,f,nv); if(openId)paneItem(openId);
+    },f==='cat'?'הקטגוריה תופיע מכאן והלאה בכל סעיף, בקיבוץ הרשימה ובמסך התמונות.':'');
+    return;
+  }
+  _setField(id,f,v);
+  if(openId===id&&(f==='pro'||f==='loc'||f==='cat'||f==='kind'||f==='day'))paneItem(id);
+};
+
+addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if($('#ov2').classList.contains('on'))return dlgClose();
+  if($('#lb').classList.contains('on'))return $('#lb').classList.remove('on');
+  if($('#menu').classList.contains('on'))return hideMenu();
+  if($('#ov').classList.contains('on'))return askClose();
+});
+$('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').classList.remove('on');};
+/* לחיצה בחוץ לא סוגרת בשקט — אם יש שינוי, היא שואלת */
+$('#ov').onclick=e=>{if(e.target.id==='ov')askClose();};
+$('#ov2').onclick=e=>{if(e.target.id==='ov2')dlgClose();};
+
+load();
+</script>
 </body>
 </html>
