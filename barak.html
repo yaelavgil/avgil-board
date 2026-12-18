@@ -400,6 +400,15 @@ const LOC0=['קומה עליונה - חדר הורים','קומה עליונה -
  'חצר - צד מזרחי','צד מערבי','צד צפוני (גינה אחורית)','צד דרומי (גינה קדמית)','חנייה',
  'פרגולה','חדר ארונות','היקף הבית','גג'];
 const PRO0=['ברק','חשמלאי קרלוס','חשמלאי עומרי','גנן עיזאת'];
+/* ───────── ברירת מחדל לבעל מקצוע ─────────
+   הכלל שיעל נתנה ב-18.12: הקבלן הוא ברירת המחדל לכל דבר —
+   אלומיניום, אינסטלציה, שליכט, צבע ותיקוני קירות כולם תחתיו.
+   חשמל הוא היוצא מן הכלל היחיד, והוא אצל החשמלאי.
+   🔴 חלה על סעיפים חדשים בלבד. אף סעיף קיים לא נכתב מחדש —
+   ב-18.12 נמדדו 114 סעיפים ולכולם כבר יש בעל מקצוע. */
+const PRO_BY_CAT={g:'חשמלאי קרלוס'};
+const PRO_DEF='ברק';
+const defPro=cat=>PRO_BY_CAT[cat]||PRO_DEF;
 
 /* ───────── state ───────── */
 let ITEMS={};        /* id → item */
@@ -1985,8 +1994,13 @@ async function attachOrphan(fid,id){
 async function newFromOrphan(fid){
   let id='N1',n=1; while(ITEMS[id]){n++;id='N'+n;}
   const pre=proF&&proF!=='__none__'?proF:'';
-  ITEMS[id]=normalize({id,origin:'new',title:'',cat:'e',day:'d0',kind:'unknown',
-    hours:0,who:'',pro:pre,loc:'',src:'מתמונה שלא שויכה',desc:'',notes:'',done:false});
+  /* מה שכבר הוקלד על שורת התמונה עובר לסעיף במקום להימחק.
+     קודם נוצר כאן סעיף ריק עם cat:'e' קבוע, ולכן כותרת, קטגוריה
+     ומיקום שמולאו בשורה הלכו לאיבוד ברגע הלחיצה. */
+  const v=pmOf(fid), cat=v.cat||'e';
+  ITEMS[id]=normalize({id,origin:'new',title:String(v.title||'').trim(),cat:cat,
+    day:'d0',kind:'unknown',hours:0,who:'',pro:pre||defPro(cat),loc:v.loc||'',
+    src:'מתמונה שלא שויכה',desc:'',notes:'',done:false});
   await saveItem(id);
   await attachOrphan(fid,id);
 }
@@ -2034,13 +2048,14 @@ function vInfo(){
 /* ───────── new item / top menu ───────── */
 function newItem(){
   const pre=proF&&proF!=='__none__'?proF:'';
+  const who=pre||defPro('e');
   ask('סעיף חדש','מה הליקוי','',async v=>{
     if(!v)return;
     let id='N1',n=1; while(ITEMS[id]){n++;id='N'+n;}
     const i=normalize({id,origin:'new',title:v,cat:'e',day:'d0',kind:'unknown',
-      hours:0,who:'',pro:pre,loc:'',src:'נוסף מהדף',desc:'',notes:'',done:false});
+      hours:0,who:'',pro:who,loc:'',src:'נוסף מהדף',desc:'',notes:'',done:false});
     ITEMS[id]=i; await saveItem(id); render(); paneItem(id);
-  },pre?'ישויך ל'+esc(pre)+' — אפשר לשנות במסך הסעיף.':'');
+  },'ישויך ל'+esc(who)+' — אפשר לשנות במסך הסעיף.');
 }
 $('#bGal').onclick=()=>{tab=tab==='gal'?'list':'gal';render();window.scrollTo(0,0);};
 $('#bDays').onclick=()=>{tab=tab==='days'?'list':'days';render();window.scrollTo(0,0);};
