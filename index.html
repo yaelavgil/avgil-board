@@ -337,6 +337,9 @@ h1{font-family:'Karantina','Assistant',sans-serif; font-weight:700; font-size:26
   padding:8px 12px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap;
 }
 .catbtn.on{border-color:var(--olive); background:var(--olive-soft); color:var(--olive-ink)}
+/* הקישורים לתצוגות האחרות לובשים את מראה הכפתורים שלידם —
+   <a> ולא <button>, כדי שאפשר יהיה לפתוח בלשונית חדשה. */
+.vbtn{text-decoration:none; display:inline-flex; align-items:center; line-height:1}
 
 /* ---------- buckets ---------- */
 section.bucket{margin:18px 0}
@@ -801,6 +804,15 @@ body.ganttmode .pinned, body.ganttmode .sharebar, body.ganttmode .who{display:no
       <input id="q" type="search" placeholder="חיפוש…" enterkeyhint="search">
       <button class="catbtn" id="catbtn">סינון</button>
       <button class="catbtn" id="printbtn" title="ייצוא והדפסה">🖨</button>
+      <!-- שתי תצוגות של אותן משימות, שעד 21.12 לא היה אליהן קישור
+           משום מקום — הן עבדו, אבל בפועל לא היו קיימות.
+           כאן ולא בגג: הגג הוא של השיפוץ, ואלה של הלוח כולו. -->
+      <a class="catbtn vbtn" href="tasks.html" title="קנבן — המשימות בעמודות לפי מצב">📋</a>
+      <!-- ⚠️ בלוח יש כבר לשונית ״🔥 היום״ בתחתית, והיא מסננת משימות.
+           today.html הוא דבר אחר: הלו״ז של היום לפי שעות, עם האירועים.
+           לכן הכותרת כאן אומרת ״לו״ז״ ולא ״היום״ — שתי לשוניות באותו
+           שם על מסך אחד הן בלבול, לא תכונה. -->
+      <a class="catbtn vbtn" href="today.html" title="הלו״ז של היום — שעות, אירועים ומה שבאיחור">🕐</a>
     </div>
     <div class="offbar" id="offbar"></div>
     <!-- גג השיפוץ יושב מעל הנעוצים ולא מתחתיהם: הנעוצים לבדם הם
