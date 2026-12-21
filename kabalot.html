@@ -142,56 +142,30 @@ const KAB=DB+'/board/kabalot', FDATA=DB+'/board/files';
 const MAXB=700*1024;
 
 /* ===== הספקים =====
-   נגזר מ-כספים/README.md, תשלומים-חדשים-מאז-17.9.csv ו-26 האסמכתאות
-   המתויקות, נכון ל-21.10.2026. agreed:null = לא ידוע, וזו בדיוק השאלה. */
-const SUPS=[
- {id:'izat', name:'עיזאת — גנן', what:'גינון, שתילה ועבודות חוץ', ask:1, agreed:null,
-  seed:[{amount:7080, date:'', ref:'', note:'רשום כשולם, בלי תאריך ובלי אסמכתה'}],
-  need:'<b>רועי — זה מה שצריך ממך:</b> מה הסכום הכולל שסוכם איתו · אסמכתאות אם יש · כמה מתוך זה כבר שולם ומתי · ומתי צריך לשלם את היתרה, אם אתה יודע. אם לא — מספיק כמה נותר, לאישור. ⚠️ החשבון שלו רשום כסגור ויעל <b>לא בטוחה</b> שהוא באמת סגור. 🌳 בנוסף שולמו 6,650 ₪ למשתלת בן עזר על העצים והשתילים — לוודא אם זה חלק מהעסקה איתו או נפרד.'},
+   🔴 הרשימה אינה כתובה כאן יותר. היא נקראת מ-board/kabalot/<id>,
+   מאותו מקום שבו יושבים ממילא הסכומים והתשלומים.
+   הוחלף ב-21.12.2026 לבקשת יעל: נתונים שמשתנים לא יושבים בקוד.
 
- {id:'moked', name:'ארובה — הספק טרם זוהה', what:'עבודת הארובה שבוצעה, ובנפרד הקמין שעוד לא נקנה', ask:1, agreed:3750,
-  seed:[{amount:3750, date:'', ref:'', note:'עבודת הארובה — לפי יעל. אסמכתה ממתינה'}],
-  need:'<b>רועי — נשארה רק האסמכתה.</b> ✅ יעל מסרה: <b>3,750 ₪ שולמו על עבודת הארובה</b>. צריך ממך רק את <b>האסמכתה והתאריך</b>, ואת שם הספק — ⚠️ <b>זה לא מוקד חום בע״מ</b>. 📌 שים לב: יש אצלנו אסמכתה מתויקת על 3,750 מ-15.9 (לפלאש גז, 022130) — <b>זה מחמם המים בגז של עבד, לא הארובה</b>. צירוף מקרים בסכום, לא לערבב. ⚠️ <b>ה-18,000 אינו תשלום.</b> בייצוא המקורי הוא רשום ״קמין · Future · לא בוצע · שולם 0״ — כלומר <b>הצעת מחיר לקמין עצמו</b>, שעדיין לא נקנה. לא למלא אותו כתשלום. ❓ ושאלה נוספת: <b>האם הארובה הייתה בבית מלכתחילה?</b> ב-22.7 כתבת ״זאת ארובה מבודדת, תסתכל מלמטה תראה שהיא עשויה מ-2 צינורות״ — זה נשמע כמו זיהוי של מה שקיים, לא כמו התקנה חדשה.'},
+   מה שהיה כאן התיישן בשקט — הקוד אמר שליעקב סוכם ״לא ידוע״
+   בזמן שבמסד כבר היה 22,580, ושלעיזאת שולמו 7,080 כשבמסד היו 38,230.
+   הדף הציג את המסד, אז איש לא ראה את הפער, והוא המתין לטעות הבאה.
 
- {id:'yaakov', name:'יעקב בן יוסף — פרקט', what:'התקנת הפרקט והפנלים', ask:1, agreed:null,
-  seed:[{amount:8260, date:'2026-09-10', ref:'', note:''},
-        {amount:5900, date:'2026-10-06', ref:'', note:'5,000 + מע״מ'}],
-  need:'<b>אין שום סיכום כתוב איתו.</b> שולמו 14,160 ונשאר עוד — והסכום לא ידוע. ההזמנה המקורית הייתה 173 מ׳ פרקט ו-142 מ׳ פנל, <b>בלי מדרגות</b>. לברר מול גל מא.א קרמיקה — היא הפנתה אותו. ⏰ צריך ממנו גם תאריך שהוא מגיע לסיים.'},
-
- {id:'liran', name:'לירן בן סימון — מקלחונים', what:'מקלחוני הבית ומקלחון ההורים', ask:1, agreed:null,
-  seed:[{amount:9080, date:'2026-09-17', ref:'', note:''},
-        {amount:9080, date:'2026-10-08', ref:'', note:''},
-        {amount:2041.5, date:'2026-10-11', ref:'', note:'מקדמה למקלחון ההורים'}],
-  need:'הצעה 1248 כיסתה 18,160 ₪ ו<b>לא</b> את מקלחון ההורים, שנוסף אחר כך. מה הסכום הכולל ומה היתרה?'},
-
-
- {id:'formagio', name:'פורמג׳ו — מקדמה', what:'מקדמה על המטבח', agreed:null,
-  seed:[{amount:10000, date:'', ref:'', note:'מקדמה, אין תאריך ואין אסמכתה'}],
-  need:'אין תאריך ואין אסמכתה. ⚠️ לבדוק גם <b>מה אבא של יעל שילם להם</b> — זה משפיע ישירות על היתרה.'},
-
- {id:'lighting', name:'מחסני תאורה', what:'גופי תאורה ומאווררים', agreed:8277.64,
-  seed:[{amount:4138.82, date:'2026-09-11', ref:'', note:'תשלום 1 מתוך 2'},
-        {amount:4138.82, date:'2026-09-11', ref:'', note:'תשלום 2 מתוך 2'}],
-  need:'✅ החשבונית 0123015461 מתויקת. חסרות שתי אסמכתאות ההעברה.'},
-
- {id:'ida', name:'הבית של עידה', what:'22 גופי תאורה', agreed:6700,
-  seed:[{amount:6700, date:'2026-09-04', ref:'חשבונית 02/046138', note:''}],
-  need:'✅ החשבונית מתויקת. חסרה אסמכתת ההעברה.'},
-
- {id:'haiku', name:'Haiku — מיטת YAMA', what:'מיטה זוגית לחדר אורחים', agreed:5600,
-  seed:[{amount:5600, date:'2026-10-10', ref:'חשבונית 37506', note:'הזמנה 67917'}],
-  need:'✅ החשבונית נמצאה במייל (ezcount, 9.10). חסרה אסמכתת ההעברה.'},
-
- {id:'fridge', name:'סופר פארם — מקרר', what:'מקרר Electra לפרגולה', agreed:1490,
-  seed:[{amount:1490, date:'2026-10-03', ref:'הזמנה 031987080-A', note:''}],
-  need:'אישור ההזמנה במייל. חסרה קבלה.'},
-
- {id:'mirror', name:'סופר פארם — מראות', what:'2 מראות גוף 160×50', agreed:369.8,
-  seed:[{amount:184.9, date:'2026-10-05', ref:'הזמנה 032013342-A', note:''},
-        {amount:184.9, date:'2026-10-06', ref:'הזמנה 032040922-B', note:''}],
-  need:'אישורי ההזמנה במייל. חסרות קבלות. ⚠️ הגיעו <b>שלוש</b> מראות והוזמנו שתיים.'},
-];
-
+   🔒 showPublic — השדה שמחליט מי מוצג בדף הציבורי הזה.
+   במסד יש 19 ספקים; בדף מוצגים רק מי שסומן showPublic:true.
+   התשעה שאינם מסומנים מחזיקים סכום חוזה, יתרות ומספרי חשבון בנק,
+   והם מעולם לא הוצגו כאן. אל תסמן ספק כ-true בלי לבדוק מה יש בו. */
+const SUPS=[];
+async function loadSups(){
+  let j=null;
+  try{const r=await fetch(KAB+'.json?t='+Date.now(),{cache:'no-store'});j=r.ok?await r.json():null;}catch(e){}
+  SUPS.length=0;
+  Object.entries(j||{})
+    .filter(([,v])=>v&&v.showPublic===true)
+    .sort((a,b)=>(a[1].ord||99)-(b[1].ord||99))
+    .forEach(([id,v])=>SUPS.push({id,name:v.name||id,what:v.what||'',
+      ask:!!v.ask,agreed:v.agreed===undefined?null:v.agreed,need:v.need||''}));
+  return j;
+}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ils=n=>(Math.round(n*100)/100).toLocaleString('he-IL')+' ₪';
@@ -228,21 +202,14 @@ const readURL=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>r
 const ST={};
 
 async function load(){
-  let j=null;
-  try{const r=await fetch(KAB+'.json?t='+Date.now(),{cache:'no-store'});j=r.ok?await r.json():null;}catch(e){}
+  /* קריאה אחת מביאה גם את רשימת הספקים וגם את הסכומים — אותו ענף.
+     הזריעה שהייתה כאן נמחקה: כל עשרת הספקים נושאים seeded:1 מ-2026,
+     ומאז המסד הוא המקור. זרע שיושב בקוד ליד נתון חי רק מתיישן. */
+  const j=await loadSups();
   for(const s of SUPS){
     const got=(j&&j[s.id])||{};
     ST[s.id]={agreed:got.agreed!==undefined?got.agreed:s.agreed,
               agreedOk:!!got.agreedOk, payments:got.payments||{}};
-    /* בפעם הראשונה נזרעים התשלומים הידועים, כדי שלא יתחילו מדף ריק */
-    if(!got.seeded&&(s.seed||[]).length){
-      const ps={};
-      (s.seed||[]).forEach((p,i)=>{ps['s'+i]={amount:p.amount,date:p.date||'',ref:p.ref||'',
-        note:p.note||'',fid:null,fileName:'',updatedAt:Date.now(),seeded:1};});
-      ST[s.id].payments=Object.assign(ps,ST[s.id].payments);
-      await fetch(`${KAB}/${s.id}.json`,{method:'PATCH',
-        body:JSON.stringify({seeded:1,agreed:ST[s.id].agreed,payments:ST[s.id].payments})});
-    }
   }
 }
 const paidOf=id=>Object.values(ST[id].payments||{}).reduce((a,p)=>a+(+p.amount||0),0);
@@ -262,6 +229,15 @@ async function delPay(id,pid){
 
 function render(){
   const list=$('#list');list.innerHTML='';
+  /* הרשימה מגיעה מהרשת. בלי רשת היא ריקה — ואז אומרים את זה,
+     במקום להציג דף ריק שנראה כאילו אין תשלומים בכלל. */
+  if(!SUPS.length){
+    list.innerHTML='<div class="sup"><div class="sname">אי אפשר לטעון כרגע</div>'
+      +'<div class="swhat">רשימת הספקים נקראת מהשרת, והקריאה לא הצליחה. '
+      +'כדאי לבדוק חיבור ולרענן — שום דבר לא נמחק.</div></div>';
+    $('#nAsk').textContent='—';$('#nMiss').textContent='—';$('#sumLeft').textContent='—';
+    return;
+  }
   const ask=SUPS.filter(s=>s.ask),rest=SUPS.filter(s=>!s.ask);
   const mk=(t,arr)=>{if(!arr.length)return;
     const h=document.createElement('h2');h.textContent=t;list.appendChild(h);
