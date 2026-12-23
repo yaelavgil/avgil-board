@@ -24,6 +24,13 @@ button{cursor:pointer}
 .t1{display:flex;align-items:center;gap:7px}
 .t1 h1{margin:0;font-size:15px;font-weight:700;letter-spacing:-.2px;flex:1;
  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* הוספת ליקוי — כפתור עם מילים, בשורה העליונה, בכל מסך ובכל סינון.
+   קודם זה היה פריט בתפריט ⋯ בלבד, ואי אפשר היה לדעת שהדף בכלל
+   מאפשר להוסיף. זו הפעולה שנעשית בסיור, מול הקיר. */
+.t1 .nb{flex:0 0 auto;background:var(--gold);color:var(--ink);border:0;
+ border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:800;
+ font-family:inherit;line-height:1.2;white-space:nowrap}
+.t1 .nb:active{filter:brightness(.92)}
 .ib{background:transparent;color:#cfdae6;border:0;border-radius:8px;padding:4px 7px;font-size:15px;line-height:1}
 .ib:active{background:var(--head3);color:#fff}
 .ib.on{background:var(--gold);color:var(--ink)}
@@ -328,6 +335,7 @@ footer a{color:var(--blue)}
 <div class="top">
   <div class="t1">
     <h1>🔨 ליקויים ועבודות שנשארו</h1>
+    <button class="nb" id="bNew" title="הוספת ליקוי או עבודה שנשארה">➕ חדש</button>
     <button class="ib" id="bGal"  title="גלריית התמונות" aria-label="גלריית התמונות">📷</button>
     <button class="ib" id="bDays" title="ימי עבודה" aria-label="ימי עבודה">📅</button>
     <button class="ib" id="bMenu" title="עוד" aria-label="עוד">⋯</button>
@@ -375,7 +383,11 @@ const DB='https://home-picks-47450-default-rtdb.europe-west1.firebasedatabase.ap
 const INODE  = DB+'/board/barak/items';
 const PRONODE= DB+'/board/barak/pros';
 const SEEDV  = DB+'/board/barak/seedV';
-const LOCNODE= DB+'/board/locs';
+/* 23.12: כתיבה ל-board/locs מוחזרת מ-Firebase כ-Permission denied (401),
+   ולכן ״מיקום חדש״ נראה כאילו נשמר אבל נעלם בטעינה הבאה. הצומת הכותב
+   עבר אל תוך board/barak, ששם ההרשאה פתוחה; הישן עדיין נקרא. */
+const LOCNODE= DB+'/board/barak/locs';
+const LOCOLD = DB+'/board/locs';
 const FDATA  = DB+'/board/files', FTHUMB=DB+'/board/thumbs', FMETA=DB+'/board/filemeta';
 /* תיוק של תמונה שאינה שייכת לסעיף מסוים: קטגוריה, מיקום וכותרת.
    רשומה אחת לכל תמונה, ולכן אין כפילות ואין קבוצות מקבילות. */
@@ -620,7 +632,7 @@ function matchLoc(s){
 }
 
 async function load(){
-  const [items,pros,locs,meta,sv,bt,killed,allFids,hid,pm,xcats]=await Promise.all([
+  const [items,pros,locs,meta,sv,bt,killed,allFids,hid,pm,xcats,locsOld]=await Promise.all([
     getJSON(INODE+'.json'), getJSON(PRONODE+'.json'), getJSON(LOCNODE+'.json'),
     getJSON(FMETA+'.json'), getJSON(SEEDV+'.json'),
     getJSON(BNODE+'/items.json'), getJSON(DB+'/board/barak/killedK.json'),
@@ -628,7 +640,8 @@ async function load(){
        של עשרות מגהבייט בכל טעינה. */
     getJSON(FDATA+'.json?shallow=true'),
     getJSON(DB+'/board/barak/hiddenPics.json'),
-    getJSON(PMNODE+'.json'), getJSON(CATNODE+'.json')]);
+    getJSON(PMNODE+'.json'), getJSON(CATNODE+'.json'),
+    getJSON(LOCOLD+'.json')]);
   CATS=SEED.cats.slice();
   const xc=Array.isArray(xcats)?xcats:(xcats&&typeof xcats==='object'?Object.values(xcats):[]);
   xc.forEach(c=>{ if(c&&c.id&&c.name&&!CATS.some(x=>x.id===c.id))CATS.push(c); });
@@ -666,7 +679,8 @@ async function load(){
 
   const extraP=Array.isArray(pros)?pros:(pros&&typeof pros==='object'?Object.values(pros):[]);
   PROS=dedupe(PRO0.concat(extraP.filter(Boolean)));
-  const extraL=Array.isArray(locs)?locs:(locs&&typeof locs==='object'?Object.values(locs):[]);
+  const asL=v=>Array.isArray(v)?v:(v&&typeof v==='object'?Object.values(v):[]);
+  const extraL=asL(locs).concat(asL(locsOld));
   LOCS=dedupe(LOC0.concat(extraL.filter(Boolean)));
 
   /* ① הזרע: סעיפים שעוד לא נכתבו. לפי מזהה, אף פעם לא מוחק. */
@@ -708,6 +722,11 @@ async function load(){
     if(await put(INODE+'.json',fresh,'PATCH')) toast('נוספו '+n+' סעיפים לרשימה');
     else toast('⚠️ הסעיפים החדשים לא נשמרו — אין רשת');
   }
+  /* מיקום שכתוב על סעיף אבל לא ברשימת הבחירה — היה אפשר לראות אותו
+     ולא לבחור בו לסעיף אחר. חמישה כאלה הגיעו מהרשימה החיה
+     (מטבח, כניסה, מדרגות הפנים ועוד). הרשימה נאספת גם מהסעיפים. */
+  LOCS=dedupe(LOCS.concat(Object.keys(ITEMS).map(k=>(ITEMS[k].loc||'').trim()).filter(Boolean)));
+  PROS=dedupe(PROS.concat(Object.keys(ITEMS).map(k=>(ITEMS[k].pro||'').trim()).filter(Boolean)));
   if((+sv||0)<(SEED.seedV||0)) await put(SEEDV+'.json',SEED.seedV);
   if(PROS.length>PRO0.length) await put(PRONODE+'.json',PROS.filter(p=>PRO0.indexOf(p)<0));
   if(LOCS.length>LOC0.length) await put(LOCNODE+'.json',LOCS.filter(l=>LOC0.indexOf(l)<0));
@@ -795,13 +814,32 @@ function newCatId(){
   do{ id='c'+n; n++; }while(CATS.some(c=>c.id===id));
   return id;
 }
-async function addCat(name,icon){
+/* מחזיר מזהה מיד ושולח את הכתיבה ברקע. הכתיבה ל-Firebase לוקחת
+   לפעמים שנייה-שתיים ברשת סלולרית, ואסור שהמסך יחכה לה — מי שהוסיף
+   קטגוריה צריך לראות אותה נבחרת באותו רגע. put מנסה שוב ארבע פעמים. */
+function addCatNow(name,icon){
   name=String(name||'').trim(); if(!name)return null;
   const hit=CATS.find(c=>c.name===name); if(hit)return hit.id;
   const c={id:newCatId(),name:name,icon:icon||'🏷'};
   CATS.push(c);
-  await put(CATNODE+'/'+c.id+'.json',c);
+  warnSave(put(CATNODE+'/'+c.id+'.json',c),'הקטגוריה');
   return c.id;
+}
+/* לקריאות הישנות, שממתינות לתשובה */
+async function addCat(name,icon){ return addCatNow(name,icon); }
+/* אותו דבר למיקום ולבעל מקצוע: מעדכן את הרשימה המקומית ושולח ברקע. */
+const warnSave=(p,what)=>p.then(ok=>{ if(!ok)toast('⚠️ '+what+' לא נשמר — נסי שוב'); });
+function addLocNow(v){
+  v=String(v||'').trim(); if(!v)return '';
+  if(LOCS.indexOf(v)<0){LOCS.push(v);
+    warnSave(put(LOCNODE+'.json',LOCS.filter(l=>LOC0.indexOf(l)<0)),'המיקום');}
+  return v;
+}
+function addProNow(v){
+  v=String(v||'').trim(); if(!v)return '';
+  if(PROS.indexOf(v)<0){PROS.push(v);
+    warnSave(put(PRONODE+'.json',PROS.filter(p=>PRO0.indexOf(p)<0)),'בעל המקצוע');}
+  return v;
 }
 const dayOf=id=>SEED.days.find(d=>d.id===id);
 
@@ -1160,6 +1198,18 @@ function savePane(){
 /* after: 'close' או 'back' */
 let dirtyNext='close';
 function askLeave(after){
+  /* טיוטה של סעיף חדש אינה שדה בסעיף קיים — היא עדיין לא קיימת בכלל,
+     ולכן ״לשמור״ כאן פירושו ״להוסיף״. */
+  if(NEWD&&document.getElementById('ndT')){
+    const t=String(NEWD.title||'').trim();
+    if(!t){ NEWD=null; return after==='back'?navBack():closeOv(); }
+    dirtyNext=after;
+    return dlg('הליקוי עדיין לא נוסף',
+      '<div class="hint" style="margin:0">'+esc(t)+'</div>',
+      '<button class="s" onclick="dlgClose()">ביטול — להישאר</button>'
+      +'<button class="s" onclick="dropDraft()">למחוק את הטיוטה</button>'
+      +'<button class="p" onclick="dlgClose();createItem(0)">➕ להוסיף</button>');
+  }
   const miss=paneDirty();
   if(!miss)return after==='back'?navBack():closeOv();
   dirtyNext=after;
@@ -1175,6 +1225,8 @@ const askBack =()=>askLeave('back');
 function leaveSave(){ dlgClose(); savePane();
   if(dirtyNext==='back')navBack(); else closeOv(); render(); }
 function leaveNoSave(){ dlgClose();
+  if(dirtyNext==='back')navBack(); else closeOv(); }
+function dropDraft(){ NEWD=null; dlgClose();
   if(dirtyNext==='back')navBack(); else closeOv(); }
 function saveClose(){ const ch=savePane(); closeOv(); render();
   toast(ch?'נשמר':'הכול כבר שמור'); }
@@ -1288,10 +1340,9 @@ function ask(title,ph,val,cb,hint){
   setTimeout(()=>{inp.focus();inp.select();},60);
 }
 function askPro(){
-  ask('בעל מקצוע חדש','למשל: שרברב דני','',async v=>{
+  ask('בעל מקצוע חדש','למשל: שרברב דני','',v=>{
     if(!v)return;
-    if(PROS.indexOf(v)<0){PROS.push(v);
-      await put(PRONODE+'.json',PROS.filter(p=>PRO0.indexOf(p)<0));}
+    addProNow(v);
     toast('נוסף: '+v); render();
   },'הוא יופיע מכאן והלאה בשורה העליונה ובכל סעיף, בלי לגעת בקוד.');
 }
@@ -2114,6 +2165,7 @@ async function newFromOrphan(fid){
     day:'d0',kind:'unknown',hours:0,who:'',pro:pre||defPro(cat),loc:v.loc||'',
     src:'מתמונה שלא שויכה',desc:'',notes:'',done:false});
   await saveItem(id);
+  revealItem(id);
   await attachOrphan(fid,id);
 }
 
@@ -2158,26 +2210,121 @@ function vInfo(){
 }
 
 /* ───────── new item / top menu ───────── */
+/* הוספת ליקוי היתה שאלה של שורה אחת: רק כותרת, ואז קטגוריה 'e' קבועה
+   ובלי מיקום. בסיור זה אומר שכל סעיף שנוסף נכנס מיד לרשימת החוסרים
+   וצריך לפתוח אותו שוב. כאן כל מה שיודעים ברגע הזה נכנס במסך אחד. */
+let NEWD=null;
+const ndSet=(f,v)=>{ if(NEWD)NEWD[f]=v; };
 function newItem(){
   const pre=proF&&proF!=='__none__'?proF:'';
-  const who=pre||defPro('e');
-  ask('סעיף חדש','מה הליקוי','',async v=>{
-    if(!v)return;
-    let id='N1',n=1; while(ITEMS[id]){n++;id='N'+n;}
-    const i=normalize({id,origin:'new',title:v,cat:'e',day:'d0',kind:'unknown',
-      hours:0,who:'',pro:who,loc:'',src:'נוסף מהדף',desc:'',notes:'',done:false});
-    ITEMS[id]=i; await saveItem(id); render(); paneItem(id);
-  },'ישויך ל'+esc(who)+' — אפשר לשנות במסך הסעיף.');
+  const cat='e';
+  /* מסונן לבעל מקצוע? הסעיף החדש נפתח משויך אליו, כי זה מי שעומד מולך. */
+  NEWD={title:'',cat:cat,loc:'',pro:pre||defPro(cat),hours:'',desc:''};
+  paneNew();
 }
+/* ➕ ערך חדש מתוך אחד הבוררים של הטופס. הטיוטה שמורה ב-NEWD,
+   ולכן אפשר לסגור את השאלה ולחזור לטופס בלי לאבד מה שהוקלד. */
+function ndNew(f){
+  if(!NEWD)return;
+  const q=NEWQ[f]||['ערך חדש',''];
+  ask(q[0],q[1],'',v=>{
+    v=String(v||'').trim();
+    if(v&&NEWD){
+      if(f==='cat'){ const cid=addCatNow(v); if(cid)NEWD.cat=cid; }
+      else if(f==='loc') NEWD.loc=addLocNow(v);
+      else if(f==='pro') NEWD.pro=addProNow(v);
+      toast('נוסף: '+v);
+    }
+    paneNew();
+  });
+}
+function paneNew(){
+  if(!NEWD)return;
+  navGo('new',paneNew);
+  const d=NEWD;
+  const sel=(f,opts,cur,ph)=>'<select onchange="this.value===\'__new__\'?ndNew(\''+f+'\'):ndSet(\''+f+'\',this.value)">'
+    +(ph?'<option value=""'+(cur?'':' selected')+'>'+ph+'</option>':'')
+    +opts.map(o=>'<option value="'+esc(o.v)+'"'+(String(o.v)===String(cur)?' selected':'')+'>'
+      +esc(o.t)+'</option>').join('')+'</select>';
+  let h=phHead('➕ ליקוי או עבודה חדשה')+'<div class="pb">';
+  h+='<div class="blk"><label>מה הליקוי</label>'
+   +'<input id="ndT" type="text" value="'+esc(d.title)+'" '
+   +'placeholder="למשל: שקע רופף מאחורי הטלוויזיה" '
+   +'oninput="ndSet(\'title\',this.value)" '
+   +'style="width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;font-size:15px"></div>';
+  h+='<div class="fields">'
+   +'<div class="f"><i>🗂</i><label>קטגוריה</label><div class="v">'
+     +sel('cat',CATS.map(c=>({v:c.id,t:c.icon+' '+c.name}))
+       .concat([{v:'__new__',t:'➕ קטגוריה חדשה…'}]),d.cat)+'</div></div>'
+   +'<div class="f"><i>📍</i><label>מיקום</label><div class="v">'
+     +sel('loc',LOCS.map(l=>({v:l,t:l})).concat([{v:'__new__',t:'➕ מיקום חדש…'}]),d.loc,'— בלי מיקום —')
+     +'</div></div>'
+   +'<div class="f"><i>👷</i><label>בעל מקצוע</label><div class="v">'
+     +sel('pro',PROS.map(p=>({v:p,t:p})).concat([{v:'__new__',t:'➕ בעל מקצוע חדש…'}]),d.pro,'— לא שויך —')
+     +'</div></div>'
+   +'<div class="f"><i>⏱</i><label>הערכת זמן</label>'
+     +'<input class="num" type="number" step="0.5" min="0" value="'+esc(d.hours)+'" '
+     +'onchange="ndSet(\'hours\',this.value)"><span class="unit">שעות</span>'
+     +'<div class="v"></div></div>'
+   +'</div>';
+  h+='<div class="blk"><label>פירוט</label><textarea id="ndD" '
+   +'placeholder="מה בדיוק, ומה צריך לעשות" '
+   +'oninput="ndSet(\'desc\',this.value)">'+esc(d.desc)+'</textarea></div>';
+  h+='<div class="hint">הסעיף נשמר ברגע הלחיצה ונפתח מיד, '
+   +'כדי שאפשר יהיה לצרף לו תמונה.<br>'
+   +'מה שלא מילאת יופיע עליו כ״חסר״ ואפשר להשלים אחר כך.</div>';
+  h+='</div>';
+  h+='<div class="pf">'
+   +'<button class="s" onclick="createItem(1)">➕ ועוד אחד</button>'
+   +'<button class="p" onclick="createItem(0)">הוספה</button></div>';
+  openOv(h);
+  setTimeout(()=>{const t=document.getElementById('ndT');
+    if(t){t.focus();t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();createItem(0);}};}},60);
+}
+/* again=1: שומר ופותח טיוטה חדשה עם אותם קטגוריה, מיקום ובעל מקצוע.
+   בחדר אחד יש בדרך כלל כמה ליקויים, ולחזור על שלושת הבוררים בכל פעם
+   זו בדיוק העבודה שגורמת לא לרשום אותם. */
+/* סעיף שנוסף ולא רואים אותו נראה כמו סעיף שלא נשמר. כאן מורידים
+   את הסינונים שמסתירים אותו ופותחים את הקבוצה שהוא נחת בה. */
+function revealItem(id){
+  const i=ITEMS[id]; if(!i)return;
+  q=''; lackOnly=false;
+  if(stF==='done')stF='all';
+  if(proF&&proF!=='__none__'&&proF!==i.pro)proF='';
+  if(proF==='__none__'&&(i.pro||'').trim())proF='';
+  const k=groupBy==='cat'?i.cat
+    :groupBy==='loc'?((i.loc||'').trim()||'~')
+    :groupBy==='pro'?((i.pro||'').trim()||'~')
+    :groupBy==='day'?i.day:'all';
+  GOPEN[gKey(k)]=1; saveG();
+}
+async function createItem(again){
+  if(!NEWD)return;
+  const t=String(NEWD.title||'').trim();
+  if(!t){ toast('צריך לכתוב מה הליקוי'); const e=document.getElementById('ndT'); e&&e.focus(); return; }
+  let id='N1',n=1; while(ITEMS[id]){n++;id='N'+n;}
+  const cat=NEWD.cat||'e';
+  ITEMS[id]=normalize({id,origin:'new',title:t,cat:cat,day:'d0',kind:'unknown',
+    hours:+NEWD.hours||0,who:'',pro:NEWD.pro||defPro(cat),loc:NEWD.loc||'',
+    src:'נוסף מהדף',desc:String(NEWD.desc||'').trim(),notes:'',done:false});
+  await saveItem(id);
+  revealItem(id);
+  toast('נוסף '+id+' ✓');
+  if(again){
+    NEWD={title:'',cat:cat,loc:NEWD.loc,pro:NEWD.pro,hours:'',desc:''};
+    render(); paneNew(); return;
+  }
+  NEWD=null; closeOv(); render(); paneItem(id);
+}
+$('#bNew').onclick=newItem;
 $('#bGal').onclick=()=>{tab=tab==='gal'?'list':'gal';render();window.scrollTo(0,0);};
 $('#bDays').onclick=()=>{tab=tab==='days'?'list':'days';render();window.scrollTo(0,0);};
 $('#bMenu').onclick=ev=>showMenu(ev,[
-  {ic:'➕',t:'סעיף חדש',fn:newItem},
+  {ic:'➕',t:'ליקוי או עבודה חדשה',fn:newItem},
   {ic:'📷',t:'העלאת כמה תמונות יחד',fn:bulkPane},
   {ic:'👷',t:'בעל מקצוע חדש',fn:askPro},
-  {ic:'📍',t:'מיקום חדש',fn:()=>ask('מיקום חדש','למשל: מחסן','',async v=>{
-      if(!v)return;
-      if(LOCS.indexOf(v)<0){LOCS.push(v);await put(LOCNODE+'.json',LOCS.filter(l=>LOC0.indexOf(l)<0));}
+  {ic:'📍',t:'מיקום חדש',fn:()=>ask('מיקום חדש','למשל: מחסן','',v=>{
+      if(!v)return; addLocNow(v);
       toast('נוסף: '+v); render();})},
   {ic:'🙋',t:'מי אני'+(whoAmI()?' ('+whoAmI()+')':'')+' — לתיוג תמונות',
    fn:()=>ask('מי מצלם?','יעל / רועי',whoAmI(),v=>{setWho(v);toast(v?'נשמר: '+v:'נוקה');},
@@ -2198,13 +2345,13 @@ const NEWQ={pro:['בעל מקצוע חדש','למשל: שרברב דני'],
 setField=function(id,f,v){
   if(v==='__new__'){
     const q=NEWQ[f]||['ערך חדש',''];
-    ask(q[0],q[1],'',async nv=>{
+    /* בלי await לפני הציור: הכתיבה למסד יוצאת ברקע, והמסך חוזר מיד.
+       קודם הפאנל נשאר ריק עד שהרשת ענתה. */
+    ask(q[0],q[1],'',nv=>{
       if(!nv){render();if(openId)paneItem(openId);return;}
-      if(f==='pro'){ if(PROS.indexOf(nv)<0){PROS.push(nv);
-          await put(PRONODE+'.json',PROS.filter(p=>PRO0.indexOf(p)<0));} }
-      else if(f==='loc'){ if(LOCS.indexOf(nv)<0){LOCS.push(nv);
-          await put(LOCNODE+'.json',LOCS.filter(l=>LOC0.indexOf(l)<0));} }
-      else if(f==='cat'){ nv=await addCat(nv); if(!nv){if(openId)paneItem(openId);return;} }
+      if(f==='pro')      nv=addProNow(nv);
+      else if(f==='loc') nv=addLocNow(nv);
+      else if(f==='cat'){ nv=addCatNow(nv); if(!nv){if(openId)paneItem(openId);return;} }
       _setField(id,f,nv); if(openId)paneItem(openId);
     },f==='cat'?'הקטגוריה תופיע מכאן והלאה בכל סעיף, בקיבוץ הרשימה ובמסך התמונות.':'');
     return;
