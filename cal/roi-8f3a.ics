@@ -8,7 +8,7 @@ X-PUBLISHED-TTL:PT30M
 REFRESH-INTERVAL;VALUE=DURATION:PT30M
 BEGIN:VEVENT
 UID:c-list@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261028T090000
 DTEND:20261028T091500
 SUMMARY:רשימה מעודכנת לקרלוס — לשלוח עד רבי
@@ -46,7 +46,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c-visit@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261029T090000
 DTEND:20261029T091500
 SUMMARY:קרלוס מגיע — יום חמישי 29.10 [שנינו]
@@ -72,7 +72,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f04@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261030T090000
 DTEND:20261030T091500
 SUMMARY:עמית המהנדס — לתאם פקח לטופס 4 ולקבל
@@ -110,7 +110,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f06@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261028T083000
 DTEND:20261028T084500
 SUMMARY:היתר עד 2030 — לאמת בעצמנו\, ולא דרך מי
@@ -147,7 +147,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f07@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261029T090000
 DTEND:20261029T091500
 SUMMARY:עיזאת — 6\,500 ₪ אחרונים לסגירת הגינה
@@ -179,7 +179,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f08@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261030T090000
 DTEND:20261030T091500
 SUMMARY:עמודים ובמבוק בגבול עם אטיאס — הכי 
@@ -215,7 +215,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f09@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261130T090000
 DTEND:20261130T091500
 SUMMARY:נופר — 5\,000 ₪ אחרונים בסיום [שנינו]
@@ -240,29 +240,29 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:g08@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261006T161200
 DTEND:20261006T162700
 SUMMARY:אותנטיק בטון — שלוש עבודות שנשארו\, 
  לקבוע תאריך בכתב
 DESCRIPTION:💰 **שולם במלואו 5.10: 57\,702 ₪** · אסמכ
- תה **387364** · 16:12 · דיסקונט → מזרחי טפחות 422
- -589696 · ״בטון מוטבע״.\n📁 האסמכתה ב-`שיפוץ/
- כספים/03 אסמכתאות תשלום`.\n\n⚠️ **שולם לפנ
- י שהעבודה הושלמה.** זה אומר שאין יותר מנו
- ף לחיצה\, וההשלמות תלויות ברצון הטוב שלה
- ם.\n🎯 **לכן הצעד הראשון הוא לקבל מהם תארי
- ך בכתב בוואטסאפ — היום או מחר\, לא בעוד ש
- בוע.** הודעה כתובה עם שלושת הסעיפים ותאר
- יך היא מה שיישאר לכם ביד.\n\n📋 **מה שנשאר:*
- *\n1. **רמפה לחנייה**\n2. **אבני מדרך חסרות בכ
- ניסה הראשית** — להשלים\n3. **לעגל את המדרג
- ות** — זה הנושא שנופר אמורה הייתה לראות 
- בשטח *(n12)*\n\n📌 לצלם את שלושת המקומות לפנ
- י השיחה\, ולצרף להודעה. תמונה חוסכת ויכו
- ח על מה בדיוק סוכם.\n📌 בעודם בשטח — לסגו
- ר גם את ההבדל בין הבטון המערבי למזרחי *(n1
- 3)\n\nhttps://yaelavgil.github.io/avgil-board/
+ תה **387364** · 16:12 · דיסקונט → מזרחי טפחות (מ
+ ספר הוסר) · ״בטון מוטבע״.\n📁 האסמכתה ב-`ש
+ יפוץ/כספים/03 אסמכתאות תשלום`.\n\n⚠️ **שול
+ ם לפני שהעבודה הושלמה.** זה אומר שאין יות
+ ר מנוף לחיצה\, וההשלמות תלויות ברצון הטו
+ ב שלהם.\n🎯 **לכן הצעד הראשון הוא לקבל מהם
+  תאריך בכתב בוואטסאפ — היום או מחר\, לא ב
+ עוד שבוע.** הודעה כתובה עם שלושת הסעיפים 
+ ותאריך היא מה שיישאר לכם ביד.\n\n📋 **מה שנ
+ שאר:**\n1. **רמפה לחנייה**\n2. **אבני מדרך חסרו
+ ת בכניסה הראשית** — להשלים\n3. **לעגל את המ
+ דרגות** — זה הנושא שנופר אמורה הייתה לרא
+ ות בשטח *(n12)*\n\n📌 לצלם את שלושת המקומות ל
+ פני השיחה\, ולצרף להודעה. תמונה חוסכת וי
+ כוח על מה בדיוק סוכם.\n📌 בעודם בשטח — לס
+ גור גם את ההבדל בין הבטון המערבי למזרחי 
+ *(n13\n\nhttps://yaelavgil.github.io/avgil-board/
 BEGIN:VALARM
 TRIGGER:PT0S
 ACTION:DISPLAY
@@ -278,7 +278,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-classroom-1911@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261120T190000
 DTEND:20261120T191500
 SUMMARY:גור — להיכנס לקלאסרום וללחוץ ״שליח
@@ -311,7 +311,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-english-2311@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261123T090000
 DTEND:20261123T091500
 SUMMARY:🇬🇧 גור — מבחן מיפוי באנגלית\, שני 2
@@ -346,7 +346,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-english-prep@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261121T180000
 DTEND:20261121T181500
 SUMMARY:🇬🇧 לשבת עם גור על המבדק לדוגמה באנ
@@ -381,7 +381,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-madaim-2212@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261222T090000
 DTEND:20261222T091500
 SUMMARY:גור — מבחן מדעים (שלד\, מפרקים\, שריר
@@ -413,7 +413,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-math-0312@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261203T090000
 DTEND:20261203T091500
 SUMMARY:גור — מבחן מסכם מתמטיקה\, חמישי 3.12 [ש
@@ -451,7 +451,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-math-prep@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261129T180000
 DTEND:20261129T181500
 SUMMARY:להתחיל חזרה למתמטיקה — ארבעה ימים ל
@@ -487,7 +487,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-mivdak-1011@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261109T090000
 DTEND:20261109T091500
 SUMMARY:גור — ציוד למבדק השפה (שלישי 10.11\, שע
@@ -518,7 +518,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gur-weizmann-trip@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261216T090000
 DTEND:20261216T091500
 SUMMARY:גור · לחתום על אישור לטיול השנתי למכ
@@ -547,7 +547,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:h06@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261012T090000
 DTEND:20261012T091500
 SUMMARY:שקע הטלוויזיה בחדר אורחים נמוך מדי 
@@ -585,7 +585,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:h10@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261108T090000
 DTEND:20261108T091500
 SUMMARY:קמין פלט MCZ Decò — ממתינים להצעה ממוק
@@ -622,7 +622,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:h11@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261029T160000
 DTEND:20261029T161500
 SUMMARY:שוק תוצרת בת חפר — חמישי 29.10\, 16:00 [שנ
@@ -652,7 +652,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:h23@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261105T083000
 DTEND:20261105T084500
 SUMMARY:חמישי — לשכת התעסוקה בבוקר\, ואז קרן
@@ -689,7 +689,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:k03@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261126T090000
 DTEND:20261126T091500
 SUMMARY:שרשרת המטבח — פורמג׳ו ✅ · עכשיו השי
@@ -727,7 +727,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:k04@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261122T080000
 DTEND:20261122T081500
 SUMMARY:אנשי השיש חוזרים — ראשון 22.11\, 08:00–12:
@@ -765,7 +765,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:o01@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261013T090000
 DTEND:20261013T091500
 SUMMARY:להזמין אונליין — מיקרוגל\, טוחן\, פח 
@@ -795,7 +795,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:o02@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261015T090000
 DTEND:20261015T091500
 SUMMARY:שטיחים — למדוד ואז להזמין [שנינו]
@@ -816,7 +816,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:o03@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261020T090000
 DTEND:20261020T091500
 SUMMARY:פינת ישיבה לפינת משפחה — לשבת לפני 
@@ -841,7 +841,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:o04@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261020T090000
 DTEND:20261020T091500
 SUMMARY:אבטחה חכמה — מנעולים\, מצלמות וזיהו
@@ -869,7 +869,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:o05@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261025T090000
 DTEND:20261025T091500
 SUMMARY:עמדת טעינה לרכב חשמלי [שנינו]
@@ -891,7 +891,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:o06@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261015T090000
 DTEND:20261015T091500
 SUMMARY:בקר בית חכם — Nest Hub Max ירד מהמדף [שנינ
@@ -919,7 +919,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:o07@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261025T090000
 DTEND:20261025T091500
 SUMMARY:פילטר מים לבית [שנינו]
@@ -941,7 +941,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:p02@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261026T090000
 DTEND:20261026T091500
 SUMMARY:מתקין פורמג׳ו לסיום העבודה — אחרי ה
@@ -977,7 +977,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:p03@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261008T090000
 DTEND:20261008T091500
 SUMMARY:רועי — לוודא מול ברק לוח זמנים לסיו
@@ -1003,7 +1003,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:p04@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261008T090000
 DTEND:20261008T091500
 SUMMARY:לוודא מול אבישב את המזגן במטבח — לפ
@@ -1032,7 +1032,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:p05@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261022T090000
 DTEND:20261022T091500
 SUMMARY:עומרי — לסגור גם את תליית הטלוויזיו
@@ -1070,7 +1070,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r07@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261102T090000
 DTEND:20261102T091500
 SUMMARY:דלת פנימית לממ״ד — לקבל הצעת מחיר
@@ -1101,7 +1101,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r40@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261006T090000
 DTEND:20261006T091500
 SUMMARY:אבישב — שלטים למזגנים הגדולים (מטבח
@@ -1139,7 +1139,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r41@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261026T113600
 DTEND:20261026T115100
 SUMMARY:א.א קרמיקה כפר סבא — מוט מקלחון\, מאר
@@ -1176,7 +1176,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r42@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261026T161900
 DTEND:20261026T163400
 SUMMARY:טרלידור — מדידת מעקה המרפסת\, ואז דג
@@ -1184,20 +1184,21 @@ SUMMARY:טרלידור — מדידת מעקה המרפסת\, ואז דג
 DESCRIPTION:🟡 **2.11 — טרלידור הזמינו מודד. עדי
  ין אין תאריך.** ממתינים לעדכון מהם *(r43)*.\n\
  n✅ **22.10 — שולמו 5\,000 ₪ לטרלידור בע״מ.** אס
- מכתא **454567**\, 22/10/26 16:19\, מדיסקונט 187-4504889 לה
- פועלים 175-167001. **מטרת ההעברה הרשומה בבנק: 
- ״מעקה למרפסת״.**\n\n🗓 **הם מגיעים השבוע למ
- דוד** — היום המדויק עוד לא נקבע. **ורק אחר
- י המדידה מכריעים דגם וגוון.**\n\n⚠️ **המשמ
- עות ללו״ז: שעון מעקה המרפסת עוד לא התחיל
- .** אין מדידה\, אין דגם\, אין גוון — ולכן א
- ין תאריך אספקה. כל יום שהמדידה נדחית דוח
- ה את הכל.\n\n📌 **ההכרעה שנסגרה בפועל: מעקה
-  המרפסת הלך לטרלידור\, לא לדניאל אומנות 
- בברזל.** ההצעה של דניאל (1\,650 ₪/מ׳\, 11.10) לא 
- מומשה.\n📏 אורך מדוד מהתוכנית: **מרפסת 7.39 
- מ׳** (2.80 צפון + 4.60 מערב\, על הפרפט הבנוי).\n\n
- 🔀 **לא לבלבל עם\n\nhttps://yaelavgil.github.io/avgil-board/
+ מכתא **454567**\, 22/10/26 16:19\, מדיסקונט (מספר הוס
+ ר) להפועלים (מספר הוסר). **מטרת ההעברה הרש
+ ומה בבנק: ״מעקה למרפסת״.**\n\n🗓 **הם מגיעי
+ ם השבוע למדוד** — היום המדויק עוד לא נקב
+ ע. **ורק אחרי המדידה מכריעים דגם וגוון.**\n
+ \n⚠️ **המשמעות ללו״ז: שעון מעקה המרפסת ע
+ וד לא התחיל.** אין מדידה\, אין דגם\, אין גו
+ ון — ולכן אין תאריך אספקה. כל יום שהמדיד
+ ה נדחית דוחה את הכל.\n\n📌 **ההכרעה שנסגרה 
+ בפועל: מעקה המרפסת הלך לטרלידור\, לא לדנ
+ יאל אומנות בברזל.** ההצעה של דניאל (1\,650 ₪
+ /מ׳\, 11.10) לא מומשה.\n📏 אורך מדוד מהתוכנית
+ : **מרפסת 7.39 מ׳** (2.80 צפון + 4.60 מערב\, על הפר
+ פט הבנוי).\n\n🔀 **לא לבלבל ע\n\nhttps://yaelavgil.gith
+ ub.io/avgil-board/
 BEGIN:VALARM
 TRIGGER:PT0S
 ACTION:DISPLAY
@@ -1213,7 +1214,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r43@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261103T090000
 DTEND:20261103T091500
 SUMMARY:טרלידור — הזמינו מודד\, אין תאריך. ל
@@ -1251,7 +1252,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r44@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261031T090000
 DTEND:20261031T091500
 SUMMARY:להתקין את מפזר החום בחדר רחצה ילדים 
@@ -1283,7 +1284,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r45@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261031T090000
 DTEND:20261031T091500
 SUMMARY:חימום רצפתי — להפעיל בהקדם
@@ -1316,28 +1317,28 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:s13@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261020T102700
 DTEND:20261020T104200
 SUMMARY:מקלחון ההורים — הוזמן\, מקדמה שולמה
 DESCRIPTION:✅ **11.10: מקדמה 2\,041.50 ₪** · אסמכתה **060
- 005** · 10:27 · דיסקונט → מזרחי טפחות 574-288425 ·
-  לירן בן סימון.\n📁 האסמכתה ב-`שיפוץ/כספי
- ם/03 אסמכתאות תשלום`.\n\n🚿 **מה הוזמן:** מקל
- חון לחדר הורים — **קבוע גבוה שקוף עם מסג
- רת רוז גולד**.\n\n📌 **זה סוגר נושא שהיה פתו
- ח מ-17.9.** הצעה 1248 כיסתה את שאר המקלחונים (1
- 8\,160 ₪) ו**לא** את מקלחון ההורים\, שהיה תלו
- י בהחלטה על נגישות וגודל.\n💰 סה″כ ללירן
-  עד כה: **20\,201.50 ₪**.\n\n❓ **לוודא מולו:**\n• **
- מה הסכום הכולל** למקלחון ההורים ומה היתר
- ה\n• **מועד מדידה וייצור** — שאר המקלחוני
- ם כבר בהתקנה\n• **מוט ראש המקלחון** — ביק
- שנו קצר יותר\, ~20 ס״מ במקום 40 *(n15)*\n• **הזר
- וע ברוז גולד** נמצאת אצל ברק *(r23)* — לוודא
-  שהיא מגיעה ללירן\n\n✅ הרוז גולד עקבי עם 
- הפרזול של הקומה העל\n\nhttps://yaelavgil.github.io/avgil
- -board/
+ 005** · 10:27 · דיסקונט → מזרחי טפחות (מספר ה
+ וסר) · לירן בן סימון.\n📁 האסמכתה ב-`שיפוץ
+ /כספים/03 אסמכתאות תשלום`.\n\n🚿 **מה הוזמן:*
+ * מקלחון לחדר הורים — **קבוע גבוה שקוף עם
+  מסגרת רוז גולד**.\n\n📌 **זה סוגר נושא שהיה
+  פתוח מ-17.9.** הצעה 1248 כיסתה את שאר המקלחונ
+ ים (18\,160 ₪) ו**לא** את מקלחון ההורים\, שהיה 
+ תלוי בהחלטה על נגישות וגודל.\n💰 סה″כ לל
+ ירן עד כה: **20\,201.50 ₪**.\n\n❓ **לוודא מולו:**\n
+ • **מה הסכום הכולל** למקלחון ההורים ומה ה
+ יתרה\n• **מועד מדידה וייצור** — שאר המקלח
+ ונים כבר בהתקנה\n• **מוט ראש המקלחון** — 
+ ביקשנו קצר יותר\, ~20 ס״מ במקום 40 *(n15)*\n• **
+ הזרוע ברוז גולד** נמצאת אצל ברק *(r23)* — לו
+ ודא שהיא מגיעה ללירן\n\n✅ הרוז גולד עקבי 
+ עם הפרזול של הקומה הע\n\nhttps://yaelavgil.github.io/av
+ gil-board/
 BEGIN:VALARM
 TRIGGER:PT0S
 ACTION:DISPLAY
@@ -1353,7 +1354,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:t-hadbara-nahariya@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261115T090000
 DTEND:20261115T091500
 SUMMARY:הדברה — לדבר מחר עם רמי קלדרון (בת ח
@@ -1385,7 +1386,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:t-kamin-install@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261119T090000
 DTEND:20261119T091500
 SUMMARY:הקמין — לתאם התקנה אחרי קיר הלבנים (
@@ -1415,7 +1416,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:t-mattress-day@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261129T093000
 DTEND:20261129T094500
 SUMMARY:המזרן מגיע היום — שליח בין 10:30 ל־15:30 
@@ -1439,7 +1440,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:t-mattress-eve@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261128T200000
 DTEND:20261128T201500
 SUMMARY:מחר מגיע המזרן של לילי — לפנות מקום 
@@ -1465,7 +1466,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:t3@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261005T090000
 DTEND:20261005T091500
 SUMMARY:ארנונה — רועי מתקשר לסדר את החוב
@@ -1488,7 +1489,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:today-art@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261120T213000
 DTEND:20261120T214500
 SUMMARY:יצירות הילדים — מיון לשלושה יעדים [
@@ -1524,7 +1525,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:today-dinner@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261120T183000
 DTEND:20261120T184500
 SUMMARY:ארוחת ערב — פסטה בולונז ושניצלים [ש
@@ -1552,7 +1553,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:today-kitchen@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261120T200000
 DTEND:20261120T201500
 SUMMARY:המטבח — 3–4 ארונות אחרונים\, והשיש [ש
@@ -1584,7 +1585,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:today-roi@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261120T090000
 DTEND:20261120T091500
 SUMMARY:רועי — הערב
@@ -1608,7 +1609,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:today-suppliers@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261120T210000
 DTEND:20261120T211500
 SUMMARY:סיור ליקויים — לוודא שלא חסר כלום ב
@@ -1644,7 +1645,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:w01@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261027T090000
 DTEND:20261027T091500
 SUMMARY:רפאל — חוזר עם הארונית מעל האסלה וה
@@ -1681,7 +1682,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:w02@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261028T090000
 DTEND:20261028T091500
 SUMMARY:חדר ארונות — הנישה והקיר הגבוה: גבס\
@@ -1719,7 +1720,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ward-delivery@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261210T090000
 DTEND:20261210T091500
 SUMMARY:ארון ההזזה — אספקה והרכבה\, חמישי 10.1
@@ -1757,7 +1758,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ward-prep@avgil-board
-DTSTAMP:20261223T210553Z
+DTSTAMP:20261224T014135Z
 DTSTART:20261204T100000
 DTEND:20261204T101500
 SUMMARY:לפנות את החדר של דני והארון הישן — ל
