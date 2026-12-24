@@ -80,6 +80,20 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
 .gh.gb .cv{flex:0 0 auto;font-size:10px;opacity:.55;font-weight:400;width:10px}
 .gh.gb.shut{background:var(--card);border:1px solid var(--line);border-radius:11px;
  padding:11px 11px;margin:7px 0 0;color:var(--ink);font-size:13.5px}
+/* ───────── הוספה מהירה ─────────
+   שורה בתחתית כל קבוצה, כמו ברשימת משימות: כותבים כותרת, Enter מוסיף.
+   סגורה היא קו מקווקו שקט שלא מתחרה בסעיפים; פתוחה היא שדה אמיתי. */
+.qa{display:block;width:100%;margin:5px 2px 2px;padding:9px 12px;font-size:13px;
+ color:var(--muted);background:transparent;border:1px dashed var(--line);
+ border-radius:11px;text-align:right;cursor:pointer;font-family:inherit}
+.qa:hover{color:var(--ink);border-color:var(--muted)}
+.qa.open{display:flex;gap:4px;align-items:center;cursor:default;
+ border-style:solid;border-color:var(--ink);background:var(--card);padding:5px 7px}
+.qa.open input{flex:1 1 auto;min-width:0;border:0;background:transparent;
+ font:inherit;font-size:14.5px;color:var(--ink);padding:5px 5px;outline:none}
+.qb{flex:0 0 auto;border:0;background:transparent;font-size:15px;cursor:pointer;
+ padding:5px 8px;border-radius:8px;opacity:.7;line-height:1}
+.qb:hover{opacity:1;background:var(--soft)}
 .gh.gb.shut i{background:transparent}
 .gh.gb.shut u{color:var(--muted);font-size:11.5px}
 /* הפעולות שסוגרות תמונה — משניות, ולכן מתחת ל״סעיף חדש״ ולא לידו */
@@ -1016,7 +1030,12 @@ function vList(){
       h+='<button class="gh gb'+(shut?' shut':'')+'" onclick="togG('+JSON.stringify(g.key).replace(/"/g,'&quot;')+')">'
        +'<b class="cv">'+(shut?'⌄':'⌃')+'</b><span>'+esc(g.lbl)+'</span><i></i>'
        +'<u>'+cnt+'</u></button>';}
-    if(!shut)h+='<div class="card">'+g.a.map(rowHTML).join('')+'</div>';
+    if(!shut){
+      h+='<div class="card">'+g.a.map(rowHTML).join('')+'</div>';
+      /* ההוספה המהירה יושבת אחרי הסעיפים, במקום שבו העין כבר נמצאת
+         כשגמרת לקרוא את הקבוצה — ולא בראשה, שם היא דוחפת אותם למטה. */
+      h+=qaRow(g.key);
+    }
   });
   return h;
 }
@@ -2297,6 +2316,66 @@ function revealItem(id){
     :groupBy==='pro'?((i.pro||'').trim()||'~')
     :groupBy==='day'?i.day:'all';
   GOPEN[gKey(k)]=1; saveG();
+}
+/* ───────── הוספה מהירה בתוך הקבוצה ─────────
+   בקשת יעל, 24.12: ״כמו שמוסיפים לרשימת todo — פשוט להוסיף עוד שורה.״
+   הטופס המלא נשאר, אבל הוא כבר לא הדרך היחידה.
+
+   🔑 מה שהופך את זה למהיר הוא שהקבוצה כבר אומרת חצי מהתשובה:
+   עומדים ב״צבע ושפכטל״ ⟵ זו הקטגוריה. מקובץ לפי מיקום ⟵ זה המיקום.
+   לכן ממלאים מהקבוצה רק את המימד שלפיו מקובץ עכשיו, ולא מנחשים את השאר.
+
+   QAV נשמר בנפרד מה-DOM כי render() בונה את השורה מחדש בכל שינוי,
+   ובלי זה מה שהוקלד היה נמחק בכל רענון שמגיע מהרשת. */
+let QA=null, QAV='', QABUSY=false;
+const qaK=k=>JSON.stringify(String(k)).replace(/"/g,'&quot;');
+function qaRow(k){
+  if(QA!==String(k))
+    return '<button class="qa" onclick="qaOpen('+qaK(k)+')">➕ הוספה מהירה</button>';
+  return '<div class="qa open">'
+   +'<input id="qaIn" type="text" value="'+esc(QAV)+'" autocomplete="off"'
+   +' placeholder="מה הליקוי? Enter מוסיף" oninput="QAV=this.value"'
+   +' onkeydown="qaKey(event)">'
+   +'<button class="qb" onclick="qaAdd(false)" title="הוספה">✓</button>'
+   +'<button class="qb" onclick="qaAdd(true)" title="לפתוח את הטופס המלא">⋯</button>'
+   +'<button class="qb" onclick="qaClose()" title="סגירה">✕</button>'
+   +'</div>';
+}
+function qaOpen(k){ QA=String(k); QAV=''; render(); qaFocus(); }
+function qaClose(){ QA=null; QAV=''; render(); }
+function qaFocus(){ const e=$('#qaIn'); if(e){ e.focus(); const n=e.value.length; try{e.setSelectionRange(n,n);}catch(x){} } }
+function qaKey(ev){
+  if(ev.key==='Enter'){ ev.preventDefault(); qaAdd(false); }
+  else if(ev.key==='Escape'){ ev.preventDefault(); qaClose(); }
+}
+/* רק המימד שלפיו מקובץ עכשיו. ״~״ היא קבוצת החסרים (בלי מיקום / בלי בעל
+   מקצוע) ולכן אין ממנה מה לרשת. */
+function qaSeed(k){
+  const pre=proF&&proF!=='__none__'?proF:'';
+  let cat='e',loc='',pro='';
+  if(groupBy==='cat'&&catOf(k))cat=String(k);
+  else if(groupBy==='loc'&&k!=='~')loc=String(k);
+  else if(groupBy==='pro'&&k!=='~')pro=String(k);
+  return {cat,loc,pro:pro||pre||defPro(cat)};
+}
+async function qaAdd(full){
+  if(QA===null)return;
+  const t=String(QAV||'').trim(), s=qaSeed(QA);
+  if(full){ /* מה שכבר הוקלד עובר לטופס ולא נכתב שוב */
+    NEWD={title:t,cat:s.cat,loc:s.loc,pro:s.pro,hours:'',desc:''};
+    QA=null; QAV=''; paneNew(); return; }
+  if(!t){ qaClose(); return; }
+  if(QABUSY)return; QABUSY=true;
+  try{
+    let id='N1',n=1; while(ITEMS[id]){n++;id='N'+n;}
+    ITEMS[id]=normalize({id,origin:'new',title:t,cat:s.cat,day:'d0',kind:'unknown',
+      hours:0,who:'',pro:s.pro,loc:s.loc,src:'הוספה מהירה',desc:'',notes:'',done:false});
+    await saveItem(id);
+    toast('נוסף '+id+' ✓');
+  }finally{ QABUSY=false; }
+  /* התיבה נשארת פתוחה וריקה — כדי שאפשר יהיה לכתוב שורה אחרי שורה
+     בלי לחזור ולפתוח אותה בכל פעם. */
+  QAV=''; render(); qaFocus();
 }
 async function createItem(again){
   if(!NEWD)return;
