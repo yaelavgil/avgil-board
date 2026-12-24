@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ליקויים ועבודות שנשארו — אשל 57</title>
 <meta name="theme-color" content="#1c2733">
+<!-- כשהדף נוסף למסך הבית הוא נפתח בלי שורת הכתובת של ספארי.
+     זה חשוב לזרימת הצילום: אייקון ״ליקוי חדש״ אמור להיראות ולהתנהג
+     כמו אפליקציה, ולא כמו דף שנפתח בדפדפן. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ליקויים">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c2733'/%3E%3Cpath d='M41 14a9 9 0 0 0-11.6 11.6L14.8 40.2a4 4 0 1 0 5.6 5.6l14.6-14.6A9 9 0 0 0 46.6 19.6l-5 5-4.2-4.2 5-5A9 9 0 0 0 41 14z' fill='%23ffb547'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -94,6 +100,60 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
 .qb{flex:0 0 auto;border:0;background:transparent;font-size:15px;cursor:pointer;
  padding:5px 8px;border-radius:8px;opacity:.7;line-height:1}
 .qb:hover{opacity:1;background:var(--soft)}
+
+/* ───────── מסך הצילום ─────────
+   נפתח ב-?cam=1, שזה מה שאייקון מסך הבית מצביע עליו. מסך אחד, כפתור
+   אחד גדול, בלי שום דבר אחר שאפשר ללחוץ עליו בטעות ביד אחת מלוכלכת.
+
+   🔴 למה בכלל צריך מסך ביניים ולא ישר מצלמה: iOS פותח שדה קובץ רק
+   מתוך מחווה ישירה של אצבע. קליק תוכנתי בטעינת הדף לא פותח כלום —
+   ולכן הלחיצה הזאת היא התנאי, לא קישוט. */
+#cam{position:fixed;inset:0;z-index:300;background:var(--head);color:#fff;
+ display:none;flex-direction:column;align-items:center;justify-content:center;
+ padding:calc(24px + env(safe-area-inset-top,0px)) 22px
+         calc(24px + env(safe-area-inset-bottom,0px));text-align:center}
+#cam.on{display:flex}
+#cam h2{margin:0 0 6px;font-size:23px;font-weight:800;letter-spacing:-.3px}
+#cam .sub{font-size:14px;color:#aebccb;max-width:19em;line-height:1.55}
+#cam .shoot{margin:30px 0 0;width:min(78vw,250px);aspect-ratio:1;border-radius:50%;
+ border:0;background:var(--gold);color:#1c2733;font-size:20px;font-weight:800;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+ box-shadow:0 12px 34px rgba(0,0,0,.34)}
+#cam .shoot:active{transform:scale(.97)}
+#cam .shoot b{font-size:62px;line-height:1;font-weight:400}
+#cam .skip{margin-top:26px;background:transparent;border:1px solid #44566c;color:#aebccb;
+ border-radius:10px;padding:10px 18px;font-size:13.5px;font-weight:600}
+
+/* ───────── בורר קטגוריה בזרימת הצילום ─────────
+   משבצות גדולות מספיק לאגודל, ולא רשימה נפתחת — בחירה בדף הזה היא
+   הצעד היחיד שרועי חייב לעשות, וצריך שתהיה לחיצה אחת. */
+.cchips{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.cchip{display:flex;align-items:center;gap:7px;padding:12px 11px;font-size:14px;
+ font-weight:650;text-align:right;background:var(--card);border:1px solid var(--line);
+ border-radius:12px;line-height:1.25}
+.cchip:active{background:var(--soft)}
+.cchip.on{border-color:var(--ink);background:var(--bluebg);border-width:2px;padding:11px 10px}
+.cchip i{font-style:normal;font-size:19px;flex:0 0 auto}
+.cchip.wide{grid-column:1/-1;justify-content:center;color:var(--muted);font-weight:600}
+.camsum{background:var(--soft);border:1px solid var(--line);border-radius:12px;
+ padding:11px 12px;margin-top:10px;font-size:14px}
+.camsum .l{display:flex;gap:8px;align-items:center;padding:4px 0}
+.camsum .l b{flex:0 0 auto;color:var(--muted);font-weight:650;font-size:12.5px;min-width:5.4em}
+.camsum select,.camsum input{flex:1 1 auto;min-width:0;border:1px solid var(--line);
+ border-radius:9px;padding:8px 9px;font-size:14px;background:var(--card)}
+.camok{width:100%;margin-top:13px;border:0;border-radius:13px;padding:15px;
+ background:var(--green);color:#fff;font-size:16.5px;font-weight:800}
+.camok[disabled]{background:#c3ccd4;color:#fff}
+/* שורת ״לצרף לכאן״ שנפתחת מתחת לליקוי שנבחר. בחירה בטעות ברשימה
+   ארוכה על מסך טלפון היא לא תיאורטית — ולכן יש אישור, והוא בתוך
+   השורה עצמה כדי שלא יהיה מסך נוסף. */
+.pickbar{display:flex;gap:7px;padding:8px 11px 11px;background:var(--bluebg);
+ border-top:1px dashed var(--line)}
+.pickbar button{flex:1 1 auto;border:0;border-radius:10px;padding:11px;
+ font-size:14.5px;font-weight:750}
+.pickbar .y{background:var(--green);color:#fff}
+.pickbar .n{flex:0 0 auto;background:var(--card);color:var(--muted);
+ border:1px solid var(--line);padding:11px 16px}
 .gh.gb.shut i{background:transparent}
 .gh.gb.shut u{color:var(--muted);font-size:11.5px}
 /* הפעולות שסוגרות תמונה — משניות, ולכן מתחת ל״סעיף חדש״ ולא לידו */
@@ -371,6 +431,14 @@ footer a{color:var(--blue)}
 <div class="toast" id="toast"></div>
 <input type="file" id="fileIn" accept="image/*" multiple style="display:none">
 
+<!-- מסך הצילום. יושב מחוץ לכל שאר הדף ונפתח רק ב-?cam=1 -->
+<div id="cam">
+  <h2>📸 ליקוי חדש</h2>
+  <div class="sub">צלם את מה שצריך לתקן.<br>אחרי הצילום אפשר לצרף אותו לליקוי קיים או לפתוח חדש.</div>
+  <button class="shoot" onclick="camShoot()"><b>📷</b>צילום</button>
+  <button class="skip" onclick="camSkip()">לדלג לרשימת הליקויים</button>
+</div>
+
 <script>
 /* ══════════════════════════════════════════════════════════════════════
    עבודות שנשארו לברק — דף אחד, כתובת ציבורית, בלי חשבון.
@@ -437,7 +505,18 @@ const PRO0=['ברק','חשמלאי קרלוס','חשמלאי עומרי','גנן
    ב-18.12 נמדדו 114 סעיפים ולכולם כבר יש בעל מקצוע. */
 const PRO_BY_CAT={g:'חשמלאי קרלוס'};
 const PRO_DEF='ברק';
-const defPro=cat=>PRO_BY_CAT[cat]||PRO_DEF;
+/* קטגוריה חדשה שנפתחה מתוך הדף לא יכולה להיות בקוד, ולכן השיוך שלה
+   לבעל מקצוע נשמר במסד. מי שפותח קטגוריה חדשה בוחר ספק פעם אחת,
+   ומאותו רגע כל ליקוי בקטגוריה הזאת מקבל אותו לבד. */
+const CATPRO_NODE = DB+'/board/barak/catpro';
+let CATPRO={};
+const defPro=cat=>CATPRO[cat]||PRO_BY_CAT[cat]||PRO_DEF;
+function setCatPro(cat,pro){
+  cat=String(cat||''); pro=String(pro||'').trim();
+  if(!cat||!pro)return;
+  CATPRO[cat]=pro;
+  warnSave(put(CATPRO_NODE+'/'+cat+'.json',pro),'שיוך הקטגוריה לספק');
+}
 
 /* ───────── state ───────── */
 let ITEMS={};        /* id → item */
@@ -646,7 +725,7 @@ function matchLoc(s){
 }
 
 async function load(){
-  const [items,pros,locs,meta,sv,bt,killed,allFids,hid,pm,xcats,locsOld]=await Promise.all([
+  const [items,pros,locs,meta,sv,bt,killed,allFids,hid,pm,xcats,locsOld,catpro]=await Promise.all([
     getJSON(INODE+'.json'), getJSON(PRONODE+'.json'), getJSON(LOCNODE+'.json'),
     getJSON(FMETA+'.json'), getJSON(SEEDV+'.json'),
     getJSON(BNODE+'/items.json'), getJSON(DB+'/board/barak/killedK.json'),
@@ -655,7 +734,9 @@ async function load(){
     getJSON(FDATA+'.json?shallow=true'),
     getJSON(DB+'/board/barak/hiddenPics.json'),
     getJSON(PMNODE+'.json'), getJSON(CATNODE+'.json'),
-    getJSON(LOCOLD+'.json')]);
+    getJSON(LOCOLD+'.json'), getJSON(CATPRO_NODE+'.json')]);
+  CATPRO={};
+  Object.keys(catpro||{}).forEach(k=>{ if(catpro[k])CATPRO[k]=String(catpro[k]); });
   CATS=SEED.cats.slice();
   const xc=Array.isArray(xcats)?xcats:(xcats&&typeof xcats==='object'?Object.values(xcats):[]);
   xc.forEach(c=>{ if(c&&c.id&&c.name&&!CATS.some(x=>x.id===c.id))CATS.push(c); });
@@ -744,7 +825,13 @@ async function load(){
   if((+sv||0)<(SEED.seedV||0)) await put(SEEDV+'.json',SEED.seedV);
   if(PROS.length>PRO0.length) await put(PRONODE+'.json',PROS.filter(p=>PRO0.indexOf(p)<0));
   if(LOCS.length>LOC0.length) await put(LOCNODE+'.json',LOCS.filter(l=>LOC0.indexOf(l)<0));
+  /* בזרימת הצילום הטעינה והצילום רצים במקביל: רועי לוחץ על הכפתור
+     הצהוב לפני שהרשימה הגיעה, ואז מסך הבחירה נפתח ריק. כשהרשימה
+     נוחתת היא נכנסת לתוכו במקום לחכות לרענון ידני. */
+  LOADED=true;
+  if(CAM && CAM.mode!=='new' && document.getElementById('camList')) camList();
 }
+let LOADED=false;
 const dedupe=a=>{const s={};return a.filter(x=>{const k=String(x).trim();
   if(!k||s[k])return false;s[k]=1;return true;});};
 /* Firebase מחזיר מערך צפוף כמערך ומערך עם חורים כאובייקט ממופתח.
@@ -1403,7 +1490,10 @@ async function tagBatch(grp,fids,name){
   toast('תויגו על שם '+name);
 }
 let pickFor=null;
-function pickFiles(id){ pickFor=id; $('#fileIn').value=''; $('#fileIn').click(); }
+/* camRestore בכל כניסה לשדה הקובץ, ולא רק אחרי צילום מוצלח: מי
+   שפתח את המצלמה וביטל לא מגיע ל-onchange, ו-capture/multiple היו
+   נשארים עליו ושוברים את ההעלאה המרובה הבאה. */
+function pickFiles(id){ camRestore(); pickFor=id; $('#fileIn').value=''; $('#fileIn').click(); }
 
 /* ───────── העלאה מרובה — ישר לרשימת החוסרים ─────────
    זרימה נפרדת מ-pickFiles, שמעלה לתוך סעיף מסוים. כאן אין סעיף:
@@ -1443,6 +1533,7 @@ function bulkPane(){
    +'</div>');
 }
 function bulkStart(){
+  camRestore();
   pickFor='__bulk__'; $('#fileIn').value=''; $('#fileIn').click();
 }
 async function bulkUpload(files){
@@ -1512,6 +1603,7 @@ async function bulkUpload(files){
 
 $('#fileIn').onchange=async e=>{
   const files=[...e.target.files]; if(!files.length)return;
+  if(pickFor==='__cam__'){ pickFor=null; await camUpload(files[0]); return; }
   if(pickFor==='__bulk__'){ pickFor=null; await bulkUpload(files); return; }
   const id=pickFor; const i=ITEMS[id]; if(!i)return;
   openOv('<div class="ph"><div class="t">מעלה '+files.length+' תמונות · '+esc(i.id)+'</div></div>'
@@ -1572,6 +1664,230 @@ $('#fileIn').onchange=async e=>{
   if(bad.length)toast(bad.length+' לא עלו');
   render();
 };
+/* ═══════════════════════════════════════════════════════════════════
+   צילום ← ליקוי: הזרימה של רועי
+   בקשת יעל, 24.12: ״לעשות חיים קלים לרועי לצלם תמונה ומיד להעלות
+   אותה כליקוי חדש או קיים… ממש למלא כמה שפחות פרטים שאפשר.״
+
+   שלוש לחיצות מהמסך הנעול ועד שהתמונה יושבת על ליקוי:
+     ① אייקון ״ליקוי חדש״ במסך הבית  ➜  ② הכפתור הצהוב  ➜  ③ צילום
+   ואז מסך אחד שבו או בוחרים ליקוי קיים, או קטגוריה לליקוי חדש.
+
+   🔴 למה לא דרך שער השיתוף של אייפון, כפי שיעל שאלה: iOS לא מאפשר
+   לאתר להירשם כיעד שיתוף. רק אפליקציה נייטיב מופיעה שם; Web Share
+   Target קיים באנדרואיד ולא ב-iOS. לכן הסדר הפוך — נכנסים דרך
+   האפליקציה ומצלמים מתוכה, וזו גם לחיצה אחת פחות.
+
+   מה לא נשאל כאן בכוונה: כותרת, שעות, יום, סוג. התמונה היא התיאור,
+   והשדות האלה פתוחים מיד אחרי האישור במסך הסעיף. */
+let CAM=null;    /* {fid, img, sel, mode, cat, newCat, pro, loc} */
+
+function camShoot(){
+  /* השם נקרא כאן ולא רק ב-blur: באייפון הקשה על כפתור בזמן שהמקלדת
+     פתוחה עלולה להיבלע בסגירת המקלדת, וה-blur לבדו לא תמיד מספיק. */
+  const wi=document.getElementById('camWhoIn');
+  if(wi&&wi.value.trim())setWho(wi.value.trim());
+  /* capture מורה לאייפון לפתוח מצלמה ולא את גלריית התמונות.
+     הוא נוסף רק לזרימה הזאת ומוסר אחריה, כי ההעלאה המרובה דווקא
+     צריכה את הגלריה. multiple יורד — תמונה אחת, ליקוי אחד. */
+  const f=$('#fileIn');
+  f.setAttribute('capture','environment'); f.removeAttribute('multiple');
+  pickFor='__cam__'; f.value=''; f.click();
+}
+function camSkip(){
+  $('#cam').classList.remove('on');
+  try{ history.replaceState(null,'',location.pathname); }catch(e){}
+}
+function camRestore(){
+  const f=$('#fileIn');
+  f.removeAttribute('capture'); f.setAttribute('multiple','');
+}
+async function camUpload(file){
+  camRestore();
+  $('#cam').classList.remove('on');
+  openOv('<div class="ph"><div class="t">מעלה את התמונה…</div></div>'
+   +'<div class="pb"><div class="empty-s" id="camUp">מקטין…</div></div>');
+  const st=m=>{const e=document.getElementById('camUp'); if(e)e.textContent=m;};
+  let sh=await shrink(file);
+  if(!sh&&looksHeic(file)){ st('ממיר HEIC…'); const j=await heicToJpeg(file); if(j)sh=await shrink(j); }
+  if(!sh||!sh.full){
+    openOv(phHead('התמונה לא נפתחה')+'<div class="pb"><div class="hint">'
+     +(looksHeic(file)?'זה קובץ HEIC שההמרה שלו נכשלה.':'הקובץ לא נפתח כתמונה.')
+     +'</div><button class="addp cam" onclick="camShoot()">📷 לצלם שוב</button></div>');
+    return;
+  }
+  st('שומר…');
+  const fid='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  if(!await put(FDATA+'/'+fid+'.json',{data:sh.full})){
+    openOv(phHead('לא נשמר')+'<div class="pb"><div class="hint">אין חיבור למסד. '
+     +'התמונה עדיין בגלריה של הטלפון — אפשר לנסות שוב כשיש רשת.</div>'
+     +'<button class="addp cam" onclick="camShoot()">📷 לנסות שוב</button></div>');
+    return;
+  }
+  if(sh.thumb) await put(FTHUMB+'/'+fid+'.json',{data:sh.thumb});
+  if(FIDS.indexOf(fid)<0)FIDS.push(fid);
+  THCACHE[fid]=sh.thumb||sh.full;
+  recomputeOrphans();
+  CAM={fid:fid,img:sh.full,sel:null,mode:'',cat:'',newCat:'',pro:'',loc:''};
+  camQ=''; camPane();
+}
+
+let camQ='';
+function camPane(){
+  if(!CAM)return;
+  navGo('cam:'+CAM.fid,camPane);
+  openOv(phHead('📸 התמונה עלתה')+'<div class="pb" id="camBody"></div>');
+  camBody();
+}
+function camPhoto(){
+  return '<img src="'+CAM.img+'" alt="" style="width:100%;max-height:34vh;object-fit:contain;'
+   +'border-radius:11px;background:var(--soft);border:1px solid var(--line)">';
+}
+function camBody(){
+  const b=document.getElementById('camBody'); if(!b)return;
+  if(CAM.mode==='new')return camNewBody(b);
+  b.innerHTML=camPhoto()
+   +'<div class="blk"><label>זה ליקוי שכבר רשום?</label>'
+   +'<input type="text" id="camQ" placeholder="חיפוש לפי כותרת, מיקום או מזהה" '
+   +'value="'+esc(camQ)+'" autocomplete="off" '
+   +'style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:14px">'
+   +'<div id="camList"></div></div>'
+   +'<button class="addp" onclick="camNewStart()">➕ זה ליקוי חדש</button>'
+   +'<div class="hint">לצרף לליקוי קיים חוסך כפילות — אותו תיקון מופיע פעם אחת '
+   +'עם כל התמונות שלו.</div>';
+  const q=document.getElementById('camQ');
+  q.oninput=()=>{camQ=q.value;CAM.sel=null;camList();};
+  camList();
+}
+/* הרשימה מראה קודם כל את הפתוחות, כי תמונה חדשה כמעט תמיד שייכת
+   למשהו שעוד לא תוקן. חיפוש מפורש מחפש גם בבוצעו. */
+function camList(){
+  const box=document.getElementById('camList'); if(!box)return;
+  const t=camQ.trim().toLowerCase();
+  let a=Object.keys(ITEMS).map(k=>ITEMS[k]);
+  a = t ? a.filter(i=>(i.id+' '+i.title+' '+i.loc+' '+i.pro+' '+((catOf(i.cat)||{}).name||''))
+            .toLowerCase().indexOf(t)>=0)
+        : a.filter(i=>!i.done);
+  a.sort((x,y)=>natKey(x.id).localeCompare(natKey(y.id),'he'));
+  const show=a.slice(0,30);
+  if(!show.length){
+    box.innerHTML = LOADED
+      ? '<div class="hint">'+(t?'אין ליקוי שמתאים לחיפוש.':'אין ליקויים פתוחים.')
+        +' אפשר לפתוח חדש למטה.</div>'
+      : '<div class="empty-s">טוען את רשימת הליקויים…</div>';
+    return;
+  }
+  box.innerHTML='<div class="card" style="margin-top:7px">'+show.map(i=>{
+    const on=CAM.sel===i.id;
+    return '<div class="row" style="cursor:pointer" onclick="camPick(\''+i.id+'\')">'
+     +'<div class="bd"><div class="ttl"><span class="sid">'+esc(i.id)+'</span>'
+     +(esc(i.title)||'ללא כותרת')+'</div><div class="mt">'
+     +'<span>'+esc(((catOf(i.cat)||{}).icon||'')+' '+((catOf(i.cat)||{}).name||''))+'</span>'
+     +(i.loc?'<span>📍 '+esc(shortLoc(i.loc))+'</span>':'')
+     +(picsOf(i).length?'<span>📷 '+picsOf(i).length+'</span>':'')
+     +(i.done?'<span>✓ בוצע</span>':'')
+     +'</div></div><div style="align-self:center;color:#b7bfc8">'+(on?'●':'＋')+'</div></div>'
+     +(on?'<div class="pickbar"><button class="y" onclick="camAttach(\''+i.id+'\')">'
+          +'✓ לצרף ל-'+esc(i.id)+'</button>'
+          +'<button class="n" onclick="camPick(\'\')">ביטול</button></div>':'');
+  }).join('')+'</div>'
+   +(a.length>30?'<div class="hint">עוד '+(a.length-30)+' — אפשר לצמצם בחיפוש</div>':'');
+}
+function camPick(id){ if(!CAM)return; CAM.sel=(id&&CAM.sel!==id)?id:null; camList(); }
+async function camAttach(id){
+  const fid=CAM.fid;
+  CAM=null; camQ='';
+  await attachOrphan(fid,id);   /* מצרף, סוגר, ופותח את הסעיף עם התמונה עליו */
+}
+
+/* ───────── ליקוי חדש מהתמונה ─────────
+   קטגוריה היא השדה היחיד שחייבים. הספק נגזר ממנה לבד — ותמיד אפשר
+   לשנות. קטגוריה חדשה היא המקרה היחיד שבו אין ממה לגזור, ולכן שם
+   הספק הוא שדה חובה, מתוך הרשימה הקיימת בלבד: ספק חדש נפתח יחד עם
+   יעל, כי הוא צריך להתווסף רוחבית עם הפרטים שלו. */
+function camNewStart(){ if(!CAM)return; CAM.mode='new'; camBody(); }
+function camNewBody(b){
+  const newCat = CAM.cat==='__new__';
+  const chosen = newCat || !!CAM.cat;
+  const opt=(v,t,cur)=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(t)+'</option>';
+  let h=camPhoto()
+   +'<div class="blk"><label>איזו קטגוריה?</label><div class="cchips">'
+   +CATS.map(c=>'<button class="cchip'+(CAM.cat===c.id?' on':'')+'" '
+      +'onclick="camSetCat(\''+c.id+'\')"><i>'+esc(c.icon)+'</i>'+esc(c.name)+'</button>').join('')
+   +'<button class="cchip wide'+(newCat?' on':'')+'" onclick="camSetCat(\'__new__\')">'
+   +'➕ קטגוריה חדשה</button>'
+   +'</div></div>';
+  if(chosen){
+    h+='<div class="camsum">';
+    if(newCat){
+      h+='<div class="l"><b>שם הקטגוריה</b>'
+       +'<input type="text" id="camNC" placeholder="למשל: ריצוף חוץ" value="'+esc(CAM.newCat)+'" '
+       +'oninput="CAM.newCat=this.value;camOkState()"></div>';
+    }
+    h+='<div class="l"><b>בעל מקצוע</b><select onchange="camSet(\'pro\',this.value)">'
+     +(newCat&&!CAM.pro?opt('','— לבחור ספק —',''):'')
+     +PROS.map(p=>opt(p,p,CAM.pro)).join('')
+     +'</select></div>'
+     +'<div class="l"><b>מיקום</b><select onchange="camSet(\'loc\',this.value)">'
+     +opt('','— בלי מיקום —',CAM.loc)
+     +LOCS.map(l=>opt(l,l,CAM.loc)).join('')
+     +'</select></div>'
+     +'</div>'
+     +(newCat
+       ? '<div class="hint">קטגוריה חדשה חייבת ספק, כי אין ממה לגזור אותו. '
+         +'הבחירה נשמרת — כל ליקוי בקטגוריה הזאת יקבל אותו לבד מעכשיו.<br>'
+         +'<b>ספק שאינו ברשימה</b> נפתח יחד עם יעל, כי צריך להוסיף גם את הפרטים שלו.</div>'
+       : '<div class="hint">בעל המקצוע נבחר לפי הקטגוריה. אפשר לשנות.</div>')
+     +'<button class="camok" id="camOk" onclick="camConfirm()">✓ פתיחת הליקוי</button>'
+     +'<div class="hint">אחרי האישור נפתח הסעיף — שם אפשר להוסיף כותרת, הערות '
+     +'ולשנות כל שדה.</div>';
+  }else{
+    h+='<div class="hint">אחרי בחירת הקטגוריה בעל המקצוע ייבחר לבד.</div>';
+  }
+  h+='<div class="pfx"><button class="s" onclick="camBack()">‹ חזרה — זה ליקוי קיים</button></div>';
+  b.innerHTML=h;
+  camOkState();
+}
+function camBack(){ if(!CAM)return; CAM.mode=''; CAM.cat=''; CAM.newCat=''; CAM.pro=''; camBody(); }
+function camSetCat(c){
+  if(!CAM)return;
+  CAM.cat=c;
+  /* ספק נגזר מהקטגוריה רק אם המשתמש לא בחר ספק בעצמו קודם */
+  CAM.pro = c==='__new__' ? '' : defPro(c);
+  camBody();
+}
+function camSet(f,v){ if(!CAM)return; CAM[f]=v; camOkState(); }
+function camOkState(){
+  const btn=document.getElementById('camOk'); if(!btn||!CAM)return;
+  const ready = CAM.cat==='__new__'
+    ? (String(CAM.newCat||'').trim().length>0 && !!CAM.pro)
+    : !!CAM.cat;
+  btn.disabled=!ready;
+  btn.textContent = ready ? '✓ פתיחת הליקוי'
+    : (CAM.cat==='__new__' ? 'חסר שם קטגוריה או ספק' : 'לבחור קטגוריה');
+}
+async function camConfirm(){
+  if(!CAM)return;
+  let cat=CAM.cat;
+  if(cat==='__new__'){
+    const nm=String(CAM.newCat||'').trim();
+    if(!nm||!CAM.pro)return;
+    cat=addCatNow(nm);
+    if(!cat){ toast('⚠️ הקטגוריה לא נוספה'); return; }
+    setCatPro(cat,CAM.pro);
+  }
+  const fid=CAM.fid, loc=CAM.loc||'', pro=CAM.pro||defPro(cat);
+  let id='N1',n=1; while(ITEMS[id]){n++;id='N'+n;}
+  ITEMS[id]=normalize({id,origin:'new',title:'',cat:cat,day:'d0',kind:'unknown',
+    hours:0,who:'',pro:pro,loc:loc,src:'צילום מהשטח'+(whoAmI()?' · '+whoAmI():''),
+    desc:'',notes:'',done:false});
+  if(loc)addLocNow(loc);
+  CAM=null; camQ='';
+  await saveItem(id);
+  revealItem(id);
+  await attachOrphan(fid,id);   /* פותח את הסעיף, והתמונה כבר עליו */
+}
+
 async function namePic(fid,grp,name){
   const list=PICS[grp]||[]; const m=list.find(x=>x.fid===fid); if(!m)return;
   m.name=(name||'').trim();
@@ -2400,6 +2716,7 @@ $('#bGal').onclick=()=>{tab=tab==='gal'?'list':'gal';render();window.scrollTo(0,
 $('#bDays').onclick=()=>{tab=tab==='days'?'list':'days';render();window.scrollTo(0,0);};
 $('#bMenu').onclick=ev=>showMenu(ev,[
   {ic:'➕',t:'ליקוי או עבודה חדשה',fn:newItem},
+  {ic:'📸',t:'צילום ליקוי — תמונה אחת',fn:camGate},
   {ic:'📷',t:'העלאת כמה תמונות יחד',fn:bulkPane},
   {ic:'👷',t:'בעל מקצוע חדש',fn:askPro},
   {ic:'📍',t:'מיקום חדש',fn:()=>ask('מיקום חדש','למשל: מחסן','',v=>{
@@ -2450,6 +2767,36 @@ $('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').classList.remove('on');};
 /* לחיצה בחוץ לא סוגרת בשקט — אם יש שינוי, היא שואלת */
 $('#ov').onclick=e=>{if(e.target.id==='ov')askClose();};
 $('#ov2').onclick=e=>{if(e.target.id==='ov2')dlgClose();};
+
+/* ───────── כניסה ישירה למצלמה ─────────
+   likuyim.html?cam=1 — זו הכתובת שאייקון ״ליקוי חדש״ במסך הבית
+   מצביע עליה. המסך עולה מיד, בלי לחכות לרשת, כי הצילום לא תלוי
+   בנתונים: רשימת הליקויים נדרשת רק אחרי שהתמונה כבר עלתה.
+
+   ״מי מצלם?״ נשאל כאן פעם אחת בלבד ונשמר בטלפון. אחרי התמונה אין
+   מקום לשאלות — וכך כל תמונה של רועי נושאת את שמו בלי שיקליד כלום. */
+function camGate(){
+  const g=$('#cam'); if(!g)return;
+  const w=document.getElementById('camWho');
+  if(w)w.remove();
+  if(!whoAmI()){
+    const d=document.createElement('div');
+    d.id='camWho'; d.style.cssText='margin-top:20px;width:min(78vw,250px)';
+    d.innerHTML='<div style="font-size:12.5px;color:#aebccb;margin-bottom:5px">מי מצלם?</div>'
+     +'<input id="camWhoIn" type="text" placeholder="רועי / יעל" autocomplete="off" '
+     +'style="width:100%;border:1px solid #44566c;border-radius:10px;padding:10px;'
+     +'background:#2f3f52;color:#fff;font-size:14px;text-align:center">';
+    g.insertBefore(d,g.querySelector('.skip'));
+    const inp=d.querySelector('#camWhoIn');
+    inp.onblur=()=>{ const v=inp.value.trim(); if(v)setWho(v); };
+    inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); inp.blur(); } };
+  }
+  g.classList.add('on');
+  hideMenu();
+}
+try{
+  if(/[?&]cam=1(&|$)/.test(location.search))camGate();
+}catch(e){}
 
 load();
 </script>
