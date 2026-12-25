@@ -121,7 +121,14 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
  box-shadow:0 12px 34px rgba(0,0,0,.34)}
 #cam .shoot:active{transform:scale(.97)}
 #cam .shoot b{font-size:62px;line-height:1;font-weight:400}
-#cam .skip{margin-top:26px;background:transparent;border:1px solid #44566c;color:#aebccb;
+/* ״מהגלריה״ — לא כפתור משני ולא פריט בתפריט. רועי מצלם באפליקציית
+   המצלמה של האייפון ורק אחר כך נזכר להעלות, ואז התמונה כבר בגלריה
+   ואין טעם לצלם אותה שוב. שני המסלולים עומדים זה לצד זה. */
+#cam .gal{margin-top:22px;width:min(78vw,250px);background:#2b3a4b;border:1px solid #44566c;
+ color:#e6edf4;border-radius:13px;padding:13px 18px;font-size:15.5px;font-weight:700;
+ font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
+#cam .gal:active{background:#334556}
+#cam .skip{margin-top:20px;background:transparent;border:1px solid #44566c;color:#aebccb;
  border-radius:10px;padding:10px 18px;font-size:13.5px;font-weight:600}
 
 /* ───────── בורר קטגוריה בזרימת הצילום ─────────
@@ -434,8 +441,9 @@ footer a{color:var(--blue)}
 <!-- מסך הצילום. יושב מחוץ לכל שאר הדף ונפתח רק ב-?cam=1 -->
 <div id="cam">
   <h2>📸 ליקוי חדש</h2>
-  <div class="sub">צלם את מה שצריך לתקן.<br>אחרי הצילום אפשר לצרף אותו לליקוי קיים או לפתוח חדש.</div>
+  <div class="sub">צלם את מה שצריך לתקן, או בחר תמונה שכבר צילמת.<br>אחר כך אפשר לצרף אותה לליקוי קיים או לפתוח חדש.</div>
   <button class="shoot" onclick="camShoot()"><b>📷</b>צילום</button>
+  <button class="gal" onclick="camGallery()">🖼 מהגלריה</button>
   <button class="skip" onclick="camSkip()">לדלג לרשימת הליקויים</button>
 </div>
 
@@ -1604,6 +1612,15 @@ async function bulkUpload(files){
 $('#fileIn').onchange=async e=>{
   const files=[...e.target.files]; if(!files.length)return;
   if(pickFor==='__cam__'){ pickFor=null; await camUpload(files[0]); return; }
+  if(pickFor==='__camg__'){
+    pickFor=null;
+    if(files.length===1){ await camUpload(files[0]); return; }
+    /* השער נסגר כאן ולא ב-bulkUpload, כי זו הזרימה היחידה שמגיעה
+       אליו מתוך מסך הצילום. גם ?cam=1 יורד, אחרת רענון מחזיר אותו. */
+    $('#cam').classList.remove('on');
+    try{ history.replaceState(null,'',location.pathname); }catch(e){}
+    await bulkUpload(files); return;
+  }
   if(pickFor==='__bulk__'){ pickFor=null; await bulkUpload(files); return; }
   const id=pickFor; const i=ITEMS[id]; if(!i)return;
   openOv('<div class="ph"><div class="t">מעלה '+files.length+' תמונות · '+esc(i.id)+'</div></div>'
@@ -1694,6 +1711,17 @@ function camShoot(){
   f.setAttribute('capture','environment'); f.removeAttribute('multiple');
   pickFor='__cam__'; f.value=''; f.click();
 }
+/* תמונות שכבר בגלריה. אותו שדה קובץ, בלי capture ועם multiple —
+   וזה מה שגורם לאייפון לפתוח את בוחר התמונות עם סימון מרובה במקום
+   את המצלמה. ההמרה, ההקטנה והשמירה זהות לצילום; רק הדרך פנימה שונה.
+
+   תמונה אחת ➜ מסך ההכרעה של הצילום: לצרף לליקוי קיים או לפתוח חדש.
+   כמה תמונות ➜ ההעלאה המרובה, ואז מסך ההשלמה. אי אפשר לשאול ״לאיזה
+   ליקוי״ חמש פעמים ברצף ולקרוא לזה חיים קלים. */
+function camGallery(){
+  camRestore();
+  pickFor='__camg__'; const f=$('#fileIn'); f.value=''; f.click();
+}
 function camSkip(){
   $('#cam').classList.remove('on');
   try{ history.replaceState(null,'',location.pathname); }catch(e){}
@@ -1713,7 +1741,8 @@ async function camUpload(file){
   if(!sh||!sh.full){
     openOv(phHead('התמונה לא נפתחה')+'<div class="pb"><div class="hint">'
      +(looksHeic(file)?'זה קובץ HEIC שההמרה שלו נכשלה.':'הקובץ לא נפתח כתמונה.')
-     +'</div><button class="addp cam" onclick="camShoot()">📷 לצלם שוב</button></div>');
+     +'</div><button class="addp cam" onclick="camShoot()">📷 לצלם שוב</button>'
+     +'<button class="addp" onclick="camGallery()">🖼 לבחור מהגלריה</button></div>');
     return;
   }
   st('שומר…');
@@ -1721,7 +1750,8 @@ async function camUpload(file){
   if(!await put(FDATA+'/'+fid+'.json',{data:sh.full})){
     openOv(phHead('לא נשמר')+'<div class="pb"><div class="hint">אין חיבור למסד. '
      +'התמונה עדיין בגלריה של הטלפון — אפשר לנסות שוב כשיש רשת.</div>'
-     +'<button class="addp cam" onclick="camShoot()">📷 לנסות שוב</button></div>');
+     +'<button class="addp cam" onclick="camShoot()">📷 לנסות שוב</button>'
+     +'<button class="addp" onclick="camGallery()">🖼 לבחור מהגלריה</button></div>');
     return;
   }
   if(sh.thumb) await put(FTHUMB+'/'+fid+'.json',{data:sh.thumb});
