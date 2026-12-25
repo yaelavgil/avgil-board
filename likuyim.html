@@ -128,6 +128,8 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
  color:#e6edf4;border-radius:13px;padding:13px 18px;font-size:15.5px;font-weight:700;
  font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
 #cam .gal:active{background:#334556}
+#cam .gal.thin{margin-top:10px;background:transparent;font-size:14px;font-weight:600;
+ padding:11px 16px;color:#aebccb}
 #cam .skip{margin-top:20px;background:transparent;border:1px solid #44566c;color:#aebccb;
  border-radius:10px;padding:10px 18px;font-size:13.5px;font-weight:600}
 
@@ -444,6 +446,7 @@ footer a{color:var(--blue)}
   <div class="sub">צלם את מה שצריך לתקן, או בחר תמונה שכבר צילמת.<br>אחר כך אפשר לצרף אותה לליקוי קיים או לפתוח חדש.</div>
   <button class="shoot" onclick="camShoot()"><b>📷</b>צילום</button>
   <button class="gal" onclick="camGallery()">🖼 מהגלריה</button>
+  <button class="gal thin" onclick="camForm()">✍️ ליקוי בלי תמונה — כל השדות</button>
   <button class="skip" onclick="camSkip()">לדלג לרשימת הליקויים</button>
 </div>
 
@@ -539,7 +542,16 @@ let ORPHANS=[], FIDS=[];
 /* מתי התמונה עלתה. המזהה הוא 'f' + חותמת זמן בבסיס 36 + אקראי,
    ולכן אפשר לשחזר ממנו תאריך בלי שום רשומה. */
 function fidAt(f){
-  const n=parseInt(String(f).slice(1,-5),36);
+  const s=String(f).slice(1,-5);
+  /* קיצור הדרך של האייפון אינו יודע בסיס 36, ולכן הוא כותב את הזמן
+     כ-yyyyMMddHHmmss בשעון המקומי של הטלפון. בלי הענף הזה כל תמונה
+     שמגיעה מתפריט השיתוף היתה מופיעה בלי תאריך. */
+  if(/^\d{14}$/.test(s)){
+    const t=new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),
+                     +s.slice(8,10),+s.slice(10,12),+s.slice(12,14)).getTime();
+    return (t>16e11&&t<4e12)?t:0;
+  }
+  const n=parseInt(s,36);
   return (n>16e11&&n<4e12)?n:0;
 }
 const fidDate=f=>{const t=fidAt(f);
@@ -1783,8 +1795,11 @@ function camBody(){
    +'style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:14px">'
    +'<div id="camList"></div></div>'
    +'<button class="addp" onclick="camNewStart()">➕ זה ליקוי חדש</button>'
+   +'<button class="addp" onclick="camForm()">✍️ ליקוי חדש — כל השדות</button>'
    +'<div class="hint">לצרף לליקוי קיים חוסך כפילות — אותו תיקון מופיע פעם אחת '
-   +'עם כל התמונות שלו.</div>';
+   +'עם כל התמונות שלו.<br>'
+   +'״כל השדות״ פותח את הטופס המלא — והתמונה נוסעת איתו.</div>'
+   +camOutBar();
   const q=document.getElementById('camQ');
   q.oninput=()=>{camQ=q.value;CAM.sel=null;camList();};
   camList();
@@ -1822,6 +1837,18 @@ function camList(){
           +'<button class="n" onclick="camPick(\'\')">ביטול</button></div>':'');
   }).join('')+'</div>'
    +(a.length>30?'<div class="hint">עוד '+(a.length-30)+' — אפשר לצמצם בחיפוש</div>':'');
+}
+/* יציאה גלויה בכל שלב של מסך הצילום. בשלב הזה התמונה
+   כבר עלתה למסד, ולכן הכפתור אומר מה קרה לה במקום
+   להבטיח ״בלי להעלות כלום״ שאינו נכון. */
+const camOutBar=()=>'<div class="pfx"><button class="s" onclick="camLeave()">'
+  +'‹ לרשימת הליקויים — התמונה תמתין ב״ללא שיוך״</button></div>';
+function camLeave(){
+  CAM=null; camQ='';
+  closeOv(); $('#cam').classList.remove('on');
+  try{ history.replaceState(null,'',location.pathname); }catch(e){}
+  recomputeOrphans(); render();
+  toast('התמונה שמורה וממתינה ב״ללא שיוך״');
 }
 function camPick(id){ if(!CAM)return; CAM.sel=(id&&CAM.sel!==id)?id:null; camList(); }
 async function camAttach(id){
@@ -1874,7 +1901,8 @@ function camNewBody(b){
   }else{
     h+='<div class="hint">אחרי בחירת הקטגוריה בעל המקצוע ייבחר לבד.</div>';
   }
-  h+='<div class="pfx"><button class="s" onclick="camBack()">‹ חזרה — זה ליקוי קיים</button></div>';
+  h+='<div class="pfx"><button class="s" onclick="camBack()">‹ חזרה — זה ליקוי קיים</button>'
+   +'<button class="s" onclick="camLeave()">לרשימת הליקויים</button></div>';
   b.innerHTML=h;
   camOkState();
 }
@@ -2580,12 +2608,23 @@ function vInfo(){
    וצריך לפתוח אותו שוב. כאן כל מה שיודעים ברגע הזה נכנס במסך אחד. */
 let NEWD=null;
 const ndSet=(f,v)=>{ if(NEWD)NEWD[f]=v; };
-function newItem(){
+function newItem(fid,img){
   const pre=proF&&proF!=='__none__'?proF:'';
   const cat='e';
   /* מסונן לבעל מקצוע? הסעיף החדש נפתח משויך אליו, כי זה מי שעומד מולך. */
-  NEWD={title:'',cat:cat,loc:'',pro:pre||defPro(cat),hours:'',desc:''};
+  NEWD={title:'',cat:cat,loc:'',pro:pre||defPro(cat),hours:'',desc:'',
+        fid:fid||'',img:img||''};
   paneNew();
+}
+/* ״כל השדות״ ממסך הצילום. הפער שיעל תיארה: מסך הצילום שואל קטגוריה
+   בלבד, והטופס המלא יושב מאחורי הרשימה — שני מסכים שאי אפשר לעבור
+   ביניהם. מכאן הטופס נפתח ישירות, והתמונה (אם כבר צולמה) נוסעת איתו
+   ומוצמדת לסעיף ברגע ההוספה. */
+function camForm(){
+  const c=CAM; CAM=null; camQ='';
+  $('#cam').classList.remove('on');
+  try{ history.replaceState(null,'',location.pathname); }catch(e){}
+  newItem(c&&c.fid, c&&c.img);
 }
 /* ➕ ערך חדש מתוך אחד הבוררים של הטופס. הטיוטה שמורה ב-NEWD,
    ולכן אפשר לסגור את השאלה ולחזור לטופס בלי לאבד מה שהוקלד. */
@@ -2611,7 +2650,11 @@ function paneNew(){
     +(ph?'<option value=""'+(cur?'':' selected')+'>'+ph+'</option>':'')
     +opts.map(o=>'<option value="'+esc(o.v)+'"'+(String(o.v)===String(cur)?' selected':'')+'>'
       +esc(o.t)+'</option>').join('')+'</select>';
-  let h=phHead('➕ ליקוי או עבודה חדשה')+'<div class="pb">';
+  let h=phHead(d.fid?'➕ ליקוי חדש מהתמונה':'➕ ליקוי או עבודה חדשה')+'<div class="pb">';
+  /* התמונה שצולמה נוסעת עם הטופס ומוצמדת לסעיף ברגע ההוספה.
+     בלעדיה מי שעבר ל״כל השדות״ אחרי צילום היה מאבד את התמונה. */
+  if(d.img)h+='<img src="'+d.img+'" alt="" style="width:100%;max-height:26vh;object-fit:contain;'
+   +'border-radius:11px;background:var(--soft);border:1px solid var(--line);margin-bottom:11px">';
   h+='<div class="blk"><label>מה הליקוי</label>'
    +'<input id="ndT" type="text" value="'+esc(d.title)+'" '
    +'placeholder="למשל: שקע רופף מאחורי הטלוויזיה" '
@@ -2635,8 +2678,9 @@ function paneNew(){
   h+='<div class="blk"><label>פירוט</label><textarea id="ndD" '
    +'placeholder="מה בדיוק, ומה צריך לעשות" '
    +'oninput="ndSet(\'desc\',this.value)">'+esc(d.desc)+'</textarea></div>';
-  h+='<div class="hint">הסעיף נשמר ברגע הלחיצה ונפתח מיד, '
-   +'כדי שאפשר יהיה לצרף לו תמונה.<br>'
+  h+='<div class="hint">'
+   +(d.fid?'התמונה שלמעלה תוצמד לסעיף ברגע ההוספה.<br>'
+          :'הסעיף נשמר ברגע הלחיצה ונפתח מיד, כדי שאפשר יהיה לצרף לו תמונה.<br>')
    +'מה שלא מילאת יופיע עליו כ״חסר״ ואפשר להשלים אחר כך.</div>';
   h+='</div>';
   h+='<div class="pf">'
@@ -2731,21 +2775,27 @@ async function createItem(again){
   const cat=NEWD.cat||'e';
   ITEMS[id]=normalize({id,origin:'new',title:t,cat:cat,day:'d0',kind:'unknown',
     hours:+NEWD.hours||0,who:'',pro:NEWD.pro||defPro(cat),loc:NEWD.loc||'',
-    src:'נוסף מהדף',desc:String(NEWD.desc||'').trim(),notes:'',done:false});
+    src:NEWD.fid?'צילום מהשטח'+(whoAmI()?' · '+whoAmI():''):'נוסף מהדף',
+    desc:String(NEWD.desc||'').trim(),notes:'',done:false});
+  const carry=NEWD.fid||'';
   await saveItem(id);
   revealItem(id);
   toast('נוסף '+id+' ✓');
   if(again){
-    NEWD={title:'',cat:cat,loc:NEWD.loc,pro:NEWD.pro,hours:'',desc:''};
+    NEWD={title:'',cat:cat,loc:NEWD.loc,pro:NEWD.pro,hours:'',desc:'',fid:'',img:''};
     render(); paneNew(); return;
   }
-  NEWD=null; closeOv(); render(); paneItem(id);
+  NEWD=null;
+  /* attachOrphan סוגר לבד ופותח את הסעיף עם התמונה כבר עליו. */
+  if(carry){ render(); await attachOrphan(carry,id); return; }
+  closeOv(); render(); paneItem(id);
 }
-$('#bNew').onclick=newItem;
+/* בעטיפה: אחרת אובייקט האירוע של הלחיצה נכנס כמזהה התמונה. */
+$('#bNew').onclick=()=>newItem();
 $('#bGal').onclick=()=>{tab=tab==='gal'?'list':'gal';render();window.scrollTo(0,0);};
 $('#bDays').onclick=()=>{tab=tab==='days'?'list':'days';render();window.scrollTo(0,0);};
 $('#bMenu').onclick=ev=>showMenu(ev,[
-  {ic:'➕',t:'ליקוי או עבודה חדשה',fn:newItem},
+  {ic:'➕',t:'ליקוי או עבודה חדשה',fn:()=>newItem()},
   {ic:'📸',t:'צילום ליקוי — תמונה אחת',fn:camGate},
   {ic:'📷',t:'העלאת כמה תמונות יחד',fn:bulkPane},
   {ic:'👷',t:'בעל מקצוע חדש',fn:askPro},
