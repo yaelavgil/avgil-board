@@ -365,7 +365,12 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
 .lb .nav button{background:#2f3f52;color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px}
 
 /* ───── gallery tab ───── */
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:7px}
+/* ───── גלריה ─────
+   קודם זו היתה רשת של 1fr על רוחב מלא, וקבוצה של תמונה אחת קיבלה
+   שורה שלמה עם 760 פיקסל של ריק לידה. עכשיו רוחב קבוע לאריח
+   והקבוצה מתחילה מהצד — קבוצה של אחת נראית כמו אחת. */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,124px));
+ gap:8px;justify-content:start}
 .gal figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
 .gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--soft)}
 .gal figcaption{font-size:10px;color:var(--muted);padding:4px 5px;line-height:1.35;
@@ -382,6 +387,54 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
  align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;
  box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .gal figure.pk.on .tick{background:var(--red);border-color:#fff}
+
+/* קבוצת תמונות בתוך כרטיס, כמו קבוצת סעיפים ברשימה. בלי זה קבוצה
+   של תמונה אחת נראתה כפריט שנשכח על רקע ריק. */
+/* הכרטיס נצמד לרוחב התמונות שבו. כרטיס ברוחב מלא עם תמונה אחת
+   בתוכו הוא בדיוק הריק שיעל ראתה — רק עכשיו עם מסגרת סביבו.
+   הרוחב מחושב מספר התמונות (gcardW) ולא ב-fit-content: רשת
+   auto-fill בתוך fit-content מתכווצת לעמודה אחת, כי כל אחד
+   מהשניים מחכה שהשני יחליט. */
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:13px;
+ padding:9px 10px 11px;margin:8px 0;max-width:100%}
+.gcard .gh{margin:0 0 8px}
+/* בטלפון אין מקום לכרטיס ברוחב חלקי — הוא נראה כמו משהו שנדחף
+   הצידה. הכרטיס תופס את כל הרוחב, ו-auto-fit מותח את התמונות
+   שבקבוצה קטנה במקום להשאיר עמודות ריקות לידן. */
+@media(max-width:700px){
+  .gcard{width:auto!important}
+  .gcard .gal{grid-template-columns:repeat(auto-fit,minmax(98px,1fr))}
+}
+/* הכותרת, ואז המונה צמוד אליה. קודם המונה עמד לבדו בקצה השני של קו
+   באורך 860 פיקסל, ולא היה ברור למה הוא שייך. */
+.gh.gx u{text-decoration:none;font-weight:700;font-size:10.5px;opacity:1;color:var(--muted);
+ background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.gh.gx span{font-size:13px;color:var(--ink)}
+
+/* ───── פעולה מהירה על אריח ─────
+   בקשת יעל, 26.12: ״מחיקה או סימון בוצע מהירים לכל פריט גם ב-preview״.
+   במחשב מופיעות במעבר עכבר; במגע אין מעבר עכבר, ולכן הן פשוט שם,
+   חצי שקופות, ולא מתחרות בתמונה. */
+.gal figure{position:relative}
+.qact{position:absolute;top:5px;inset-inline-start:5px;display:flex;gap:4px;
+ opacity:0;transition:opacity .14s}
+.gal figure:hover .qact{opacity:1}
+@media(hover:none){.qact{opacity:.9}}
+.qact button{width:26px;height:26px;border:0;border-radius:8px;padding:0;
+ background:rgba(255,255,255,.94);box-shadow:0 1px 5px rgba(18,25,33,.32);
+ font-size:12.5px;line-height:1;display:flex;align-items:center;justify-content:center}
+.qact button:active{transform:scale(.9)}
+.qact .d{color:var(--red)}
+.qact .v{color:var(--green);font-weight:800}
+.qact .v.on{background:var(--green);color:#fff}
+
+/* 🗑 בשורת סעיף. שקט עד שנוגעים בו — מחיקה היא לא פעולה שצריכה
+   לקרוא לעצמך מכל שורה ושורה. */
+.rdel{flex:0 0 auto;width:24px;height:24px;margin-top:1px;border:0;padding:0;
+ background:transparent;color:#c3cad2;border-radius:7px;font-size:13px;line-height:1;
+ opacity:.45;transition:opacity .14s,color .14s}
+.row:hover .rdel{opacity:1}
+.rdel:hover,.rdel:active{color:var(--red);background:var(--redbg);opacity:1}
 .selbar.gsb{position:sticky;top:0;z-index:55}
 .selbar.gsb b{font-size:12px}
 
@@ -1219,6 +1272,10 @@ function rowHTML(i){
    +(i.hours?'<span>⏱ '+fmtH(i.hours)+'ש׳</span>':'')
    +((i.notes||'').trim()?'<span title="יש הערות מהשטח">🗒</span>':'')
    +'</div></div>';
+  /* מחיקה מהירה. במצב בחירה מרובה היא יורדת — שם מוחקים יחד.
+     delItem שואל ומפרט מה נמחק, ולכן לחיצה אחת כאן אינה מסוכנת. */
+  if(!selMode)h+='<button class="rdel" title="מחיקת הסעיף" aria-label="מחיקת הסעיף" '
+    +'onclick="qDelItem(\''+i.id+'\',event)">🗑</button>';
   if(ps.length)h+='<button class="th" title="פתיחת התמונה" onclick="lightbox(\''+i.id+'\',0)">'
     +'<img loading="lazy" data-thumb="'+ps[0].fid+'" alt="">'
     +(ps.length>1?'<span class="n">'+ps.length+'</span>':'')+'</button>';
@@ -2053,16 +2110,42 @@ async function delPic(id,ix){
 }
 
 /* ───────── lightbox ───────── */
-let lbList=[],lbIx=0;
+let lbList=[],lbIx=0,lbItem='';
 async function lightbox(id,ix){
-  const i=ITEMS[id]; lbList=picsOf(i); lbIx=ix||0;
+  const i=ITEMS[id]; lbList=picsOf(i); lbIx=ix||0; lbItem=id;
   $('#lb').classList.add('on'); await lbShow();
 }
 /* תמונה שתויקה ואינה שייכת לסעיף — אין לה רשימה לדפדף בה */
 async function lightboxFid(fid){
   const v=PM[fid]||PD[fid]||{};
-  lbList=[{fid:fid,name:v.title||'',by:v.by||''}]; lbIx=0;
+  lbList=[{fid:fid,name:v.title||'',by:v.by||''}]; lbIx=0; lbItem='';
   $('#lb').classList.add('on'); await lbShow();
+}
+function lbClose(){ $('#lb').classList.remove('on'); }
+/* הפעולות המהירות בתוך התצוגה המלאה. ✓ מסמן את הסעיף ומשאיר את
+   התמונה פתוחה (אפשר לבטל מיד); 🗑 מוחק את התמונה וסוגר, כי אין
+   יותר מה להראות. */
+function lbDone(){
+  if(!lbItem||!ITEMS[lbItem])return;
+  toggle(lbItem,null);
+  const done=ITEMS[lbItem].done;
+  /* מעדכנים את הכפתור בלבד ולא קוראים ל-lbShow: הוא מושך מחדש את
+     התמונה המלאה מהמסד, והמסך היה מהבהב ל״טוען…״ על כל סימון. */
+  const b=document.querySelector('#lb .nav button.lbv');
+  if(b){
+    b.textContent='✓ '+(done?'בוצע':'סמני בוצע');
+    b.title=done?'לבטל סימון בוצע':'סימון הסעיף כבוצע';
+    b.style.background=done?'#1e7a4a':'';
+    b.style.color=done?'#fff':'';
+  }
+  toast(done?'סומן כבוצע ✓':'הסימון בוטל');
+}
+async function lbKill(){
+  const p=lbList[lbIx]; if(!p)return;
+  const before=FIDS.length;
+  await killPic(p.fid);
+  /* רק אם באמת נמחקה — ביטול בשאלה משאיר את התמונה פתוחה */
+  if(FIDS.length<before)lbClose();
 }
 async function lbShow(){
   const p=lbList[lbIx]; if(!p)return;
@@ -2074,7 +2157,15 @@ async function lbShow(){
    +(lbList.length>1?' · '+(lbIx+1)+'/'+lbList.length:'')+'</div>'
    +'<div class="nav">'
    +(lbList.length>1?'<button title="הבאה" onclick="lbStep(1)">›</button>':'')
-   +'<button title="סגירה" onclick="document.getElementById(\'lb\').classList.remove(\'on\')" '
+   /* פעולה מהירה מתוך התמונה עצמה — בלי לסגור, לחפש את השורה ולפתוח אותה */
+   +(lbItem&&ITEMS[lbItem]
+     ? '<button class="lbv" title="'+(ITEMS[lbItem].done?'לבטל סימון בוצע':'סימון הסעיף כבוצע')+'" '
+       +'onclick="lbDone()" style="width:auto;border-radius:999px;padding:0 15px;font-size:14px;'
+       +(ITEMS[lbItem].done?'background:#1e7a4a;color:#fff':'')+'">✓ '
+       +(ITEMS[lbItem].done?'בוצע':'סמני בוצע')+'</button>' : '')
+   +'<button title="מחיקת התמונה" onclick="lbKill()" '
+   +'style="width:auto;border-radius:999px;padding:0 15px;font-size:14px;color:#ff8f82">🗑</button>'
+   +'<button title="סגירה" onclick="lbClose()" '
    +'style="width:auto;border-radius:999px;padding:0 18px;font-size:14px">סגירה</button>'
    +(lbList.length>1?'<button title="הקודמת" onclick="lbStep(-1)">‹</button>':'')
    +'</div>';
@@ -2103,14 +2194,30 @@ function gselBar(){
    +'<button class="s" onclick="toggleGsel()">ביטול</button></div>';
 }
 /* figure אחת, שיודעת גם להיבחר וגם להיפתח */
-function fig(fid,cap,onOpen,dim){
+/* act — פעולות מהירות על האריח. במצב בחירה מרובה הן יורדות, אחרת
+   לחיצה על 🗑 בזמן שמסמנים היתה מוחקת במקום לסמן. */
+function fig(fid,cap,onOpen,dim,act){
   const on=!!GSEL[fid];
   return '<figure class="'+(gsel?'pk':'')+(on?' on':'')+'" onclick="'
    +(gsel?'gpick(\''+fid+'\',event)':onOpen)+'">'
    +'<img loading="lazy" data-thumb="'+fid+'" alt=""'+(dim?' style="opacity:.55"':'')+'>'
-   +(gsel?'<b class="tick">'+(on?'✓':'')+'</b>':'')
+   +(gsel?'<b class="tick">'+(on?'✓':'')+'</b>':(act?'<div class="qact">'+act+'</div>':''))
    +'<figcaption>'+cap+'</figcaption></figure>';
 }
+/* הפעולות המהירות עצמן. שתיהן עוצרות את הלחיצה, אחרת היא ממשיכה
+   לאריח ופותחת את התמונה מאחורי השאלה. delItem ו-killPic כבר שואלים
+   לפני מחיקה ומפרטים מה נמחק — לכן אין כאן שאלה שנייה. */
+/* רוחב כרטיס לפי מספר התמונות: אריח 124 + רווח 8, ועוד 14 לריפוד
+   ולמסגרת. מתחת ל-290 הכותרת והמונה כבר לא נכנסים בשורה אחת. */
+const gcardW=n=>' style="width:min(100%,'+Math.max(290,n*132+14)+'px)"';
+function qDone(id,ev){ ev&&ev.stopPropagation(); toggle(id,ev); }
+function qDelItem(id,ev){ ev&&ev.stopPropagation(); delItem(id); }
+function qKillPic(fid,ev){ ev&&ev.stopPropagation(); killPic(fid); }
+/* ✓ מסמן את הסעיף שהתמונה שייכת לו · 🗑 מוחק את התמונה בלבד */
+const picAct=(id,fid)=>(id?'<button class="v'+(ITEMS[id]&&ITEMS[id].done?' on':'')
+   +'" title="'+(ITEMS[id]&&ITEMS[id].done?'לבטל סימון בוצע':'סימון הסעיף כבוצע')
+   +'" onclick="qDone(\''+id+'\',event)">✓</button>':'')
+ +'<button class="d" title="מחיקת התמונה" onclick="qKillPic(\''+fid+'\',event)">🗑</button>';
 
 /* שם קובץ גולמי הוא לא כותרת. IMG_0044.jpeg, 0C70A4CD-752F… ו-WhatsApp
    Image… הופיעו ברשת במקום הסעיף, ואז לא היה אפשר לדעת למה התמונה
@@ -2131,13 +2238,14 @@ function vGal(){
   h+=orphanBlock();
   if(!rows.length)return h+'<div class="empty-s">עדיין אין תמונות משויכות.<br>בסעיף עצמו יש כפתור צילום.</div>';
   rows.sort((a,b)=>String(b.p.at||'').localeCompare(String(a.p.at||'')));
-  return h+'<div class="gh"><span>📷 תמונות משויכות</span><i></i><u>'+rows.length+'</u></div>'
+  return h+'<div class="gcard"'+gcardW(rows.length)+'><div class="gh gx"><span>📷 תמונות משויכות</span>'
+   +'<u>'+rows.length+'</u><i></i></div>'
    +'<div class="gal">'+rows.map(r=>{
       const nm=realName(r.p.name);
       return fig(r.p.fid,
         '<b>'+esc(r.i.title||r.i.id)+'</b>'+(nm?'<span class="sub">'+esc(nm)+'</span>':''),
-        'lightbox(\''+r.i.id+'\','+r.ix+')');
-    }).join('')+'</div>';
+        'lightbox(\''+r.i.id+'\','+r.ix+')',0,picAct(r.i.id,r.p.fid));
+    }).join('')+'</div></div>';
 }
 
 /* ───────── תמונות שלא שויכו לאף סעיף ─────────
@@ -2305,21 +2413,22 @@ function filedBlock(){
   });
   const ks=Object.keys(g).sort((x,y)=>filedBy==='cat'
     ? catIx(x)-catIx(y) : LOCS.indexOf(x)-LOCS.indexOf(y));
-  let h='<div class="gh"><span>📂 תמונות מתויקות</span><i></i><u>'+a.length+'</u></div>'
+  let h='<div class="gh gx"><span>📂 תמונות מתויקות</span><u>'+a.length+'</u><i></i></div>'
    +'<div class="allg" style="margin:0 0 6px"><button onclick="filedBy=\''
    +(filedBy==='cat'?'loc':'cat')+'\';render()">'
    +(filedBy==='cat'?'⇄ לסדר לפי מיקום':'⇄ לסדר לפי קטגוריה')+'</button></div>';
   ks.forEach(k=>{
     const c=filedBy==='cat'?catOf(k):null;
-    h+='<div class="gh" style="margin-top:9px"><span>'
-     +esc(c?c.icon+' '+c.name:k)+'</span><i></i><u>'+g[k].length+'</u></div>'
+    h+='<div class="gcard"'+gcardW(g[k].length)+'><div class="gh gx"><span>'
+     +esc(c?c.icon+' '+c.name:k)+'</span><u>'+g[k].length+'</u><i></i></div>'
      +'<div class="gal">'+g[k].map(f=>{
         const v=PM[f]||{}, cc=catOf(v.cat);
         const sub=filedBy==='cat'
           ? (v.loc?'<br>📍 '+esc(shortLoc(v.loc)):'')
           : (cc?'<br>'+esc(cc.icon+' '+cc.name):'');
-        return fig(f,esc(v.title||'ללא כותרת')+sub,'lightboxFid(\''+f+'\')');
-      }).join('')+'</div>';
+        /* תמונה מתויקת אינה שייכת לסעיף, ולכן רק 🗑 — אין מה לסמן כבוצע */
+        return fig(f,esc(v.title||'ללא כותרת')+sub,'lightboxFid(\''+f+'\')',0,picAct('',f));
+      }).join('')+'</div></div>';
   });
   return h;
 }
