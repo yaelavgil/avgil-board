@@ -312,6 +312,34 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
 .menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
 .menu i{font-style:normal;flex:0 0 17px;text-align:center}
 
+/* ───── ה-+ המרחף ─────
+   הכפתור בשורה העליונה נגלל החוצה ברגע שהרשימה ארוכה, ואז אין מאיפה
+   להוסיף ליקוי בלי לחזור למעלה. העיגול יושב מעל הרשימה תמיד.
+   בפינה השמאלית התחתונה, כמו בכל אפליקציה בעברית — שם האגודל. */
+.fab{position:fixed;z-index:58;left:16px;
+ bottom:calc(16px + env(safe-area-inset-bottom,0px));
+ width:54px;height:54px;border:0;border-radius:50%;background:var(--gold);color:var(--ink);
+ font-size:31px;font-weight:300;line-height:1;padding:0 0 3px;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 6px 18px rgba(28,39,51,.3),0 1px 3px rgba(28,39,51,.22)}
+.fab:active{filter:brightness(.9);box-shadow:0 2px 8px rgba(28,39,51,.3)}
+@media(min-width:680px){.fab{width:58px;height:58px;left:24px;bottom:24px;font-size:33px}}
+
+/* הגיליון של ה-+ — שלוש הדרכים פנימה, לחיצה אחת כל אחת.
+   אותו תפריט של ⋯, רק נצמד לתחתית: כפתור קבוע אינו תפריט הקשר,
+   ולכן הוא לא מנחש מיקום לפי מקום הלחיצה אלא נפתח תמיד באותו מקום. */
+.menu.sheet .mb{inset:auto 0 0 0;max-width:640px;margin:0 auto;min-width:0;
+ border-radius:16px 16px 0 0;padding:6px 8px calc(10px + env(safe-area-inset-bottom,0px));
+ box-shadow:0 -8px 30px rgba(18,25,33,.26)}
+.menu.sheet .mb:before{content:'';display:block;width:38px;height:4px;border-radius:99px;
+ background:var(--line);margin:5px auto 8px}
+.menu.sheet button{padding:11px 10px;font-size:15px;font-weight:700;align-items:flex-start}
+.menu.sheet i{flex:0 0 27px;font-size:19px;line-height:1.25}
+.menu.sheet small{display:block;font-size:12px;font-weight:400;color:var(--muted);
+ margin-top:1px;line-height:1.45}
+@media(min-width:680px){.menu.sheet .mb{inset:auto auto 24px 24px;margin:0;width:340px;
+ border-radius:16px;box-shadow:0 10px 34px rgba(18,25,33,.3)}}
+
 /* ───── upload stage ───── */
 .up{display:flex;flex-direction:column;gap:8px}
 .ur{display:flex;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px}
@@ -407,7 +435,10 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
  background:var(--ink);color:#fff;padding:8px 15px;border-radius:999px;font-size:13px;z-index:400;
  opacity:0;pointer-events:none;transition:opacity .2s;max-width:86vw;text-align:center}
 .toast.on{opacity:1}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:14px 10px 24px}
+/* מקום ל-+ המרחף. בלי זה הוא יושב על השורה האחרונה של הרשימה
+   ועל הקרדיט שמתחתיה, ובאייפון גם על פס הניווט התחתון. */
+footer{text-align:center;color:var(--muted);font-size:11px;
+ padding:14px 10px calc(82px + env(safe-area-inset-bottom,0px))}
 footer a{color:var(--blue)}
 .hint{font-size:11.5px;color:var(--muted);background:var(--soft);border-radius:8px;
  padding:6px 9px;margin-top:9px;line-height:1.55}
@@ -432,6 +463,11 @@ footer a{color:var(--blue)}
 
 <main id="app"><div class="empty-s">טוען…</div></main>
 <footer id="foot"></footer>
+
+<!-- ההוספה שלא נעלמת בגלילה. פותח את הגיליון, לא את הטופס:
+     שלוש דרכים פנימה ובחירה אחת, במקום לנחש מה היא רוצה. -->
+<button class="fab" id="bFab" title="הוספת ליקוי או עבודה"
+        aria-label="הוספת ליקוי או עבודה">+</button>
 
 <div class="ov" id="ov"><div class="pane" id="pane"></div></div>
 <div class="ov mid" id="ov2"><div class="pane" id="pane2"></div></div>
@@ -1433,20 +1469,40 @@ function itemMenu(ev,id){
     {ic:'🗑',t:'מחיקת הסעיף',danger:1,fn:()=>delItem(id)}
   ]);
 }
-function showMenu(ev,rows){
+/* sheet=true ➜ נצמד לתחתית המסך כגיליון במקום להיפתח ליד הלחיצה.
+   אותו רקע, אותה סגירה בלחיצה בחוץ ואותו Esc — ולכן אין כאן שכבה
+   שנייה של תפריט שצריך לתחזק פעמיים. */
+function showMenu(ev,rows,sheet){
   ev&&ev.stopPropagation();
   const m=$('#menu');
+  m.className='menu'+(sheet?' sheet':'');
   m.innerHTML='<div class="sc" onclick="hideMenu()"></div><div class="mb" id="mb">'
    +rows.map((r,ix)=>r.hr?'<hr>':'<button class="'+(r.danger?'danger':'')+'" data-ix="'+ix+'">'
-     +'<i>'+(r.ic||'')+'</i><span>'+esc(r.t)+'</span></button>').join('')+'</div>';
+     +'<i>'+(r.ic||'')+'</i><span>'+esc(r.t)
+     +(r.sub?'<small>'+esc(r.sub)+'</small>':'')+'</span></button>').join('')+'</div>';
   m.classList.add('on');
   const mb=$('#mb');
-  const r=ev&&ev.currentTarget?ev.currentTarget.getBoundingClientRect():{top:60,left:20,bottom:90};
-  const w=mb.offsetWidth||200, h=mb.offsetHeight||150;
-  mb.style.top=Math.min(r.bottom+6,innerHeight-h-10)+'px';
-  mb.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+  if(!sheet){
+    const r=ev&&ev.currentTarget?ev.currentTarget.getBoundingClientRect():{top:60,left:20,bottom:90};
+    const w=mb.offsetWidth||200, h=mb.offsetHeight||150;
+    mb.style.top=Math.min(r.bottom+6,innerHeight-h-10)+'px';
+    mb.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+  }
   mb.querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const row=rows[+b.dataset.ix]; hideMenu(); row&&row.fn&&row.fn();});
+}
+
+/* שלוש הדרכים להוסיף ליקוי, מה-+ המרחף ומהכפתור שבשורה העליונה.
+   כולן נשענות על הזרימות שכבר בנויות — camGallery, camShoot והטופס
+   המלא — ולכן אין כאן שום העתק של לוגיקת העלאה או של הטופס.
+   הסדר לפי מה שקורה בפועל: רועי מצלם באפליקציית המצלמה ורק אחר כך
+   נזכר להעלות, ולכן ״מהגלריה״ ראשון ולא הצילום. */
+function addSheet(ev){
+  showMenu(ev,[
+    {ic:'🖼',t:'העלאה מהגלריה',sub:'תמונה שכבר צולמה · אפשר כמה ביחד',fn:()=>camGallery()},
+    {ic:'📷',t:'צילום עכשיו',sub:'נפתחת המצלמה',fn:()=>camShoot()},
+    {ic:'✍️',t:'ליקוי בלי תמונה',sub:'הטופס המלא — כל השדות',fn:()=>newItem()}
+  ],true);
 }
 function hideMenu(){$('#menu').classList.remove('on');}
 
@@ -2791,7 +2847,11 @@ async function createItem(again){
   closeOv(); render(); paneItem(id);
 }
 /* בעטיפה: אחרת אובייקט האירוע של הלחיצה נכנס כמזהה התמונה. */
-$('#bNew').onclick=()=>newItem();
+/* שני הכפתורים פותחים את אותו גיליון. הכפתור העליון נשאר — הוא
+   מסביר במילים שאפשר להוסיף, וה-+ הוא זה שנשאר על המסך בגלילה.
+   שניהם מתנהגים אותו דבר, כדי שלא יהיו שתי דרכים שונות להוסיף. */
+$('#bNew').onclick=ev=>addSheet(ev);
+$('#bFab').onclick=ev=>addSheet(ev);
 $('#bGal').onclick=()=>{tab=tab==='gal'?'list':'gal';render();window.scrollTo(0,0);};
 $('#bDays').onclick=()=>{tab=tab==='days'?'list':'days';render();window.scrollTo(0,0);};
 $('#bMenu').onclick=ev=>showMenu(ev,[
