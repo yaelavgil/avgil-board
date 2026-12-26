@@ -3112,10 +3112,11 @@ const impHours=line=>{
 function importPane(){
   IMPD=IMPD||{pre:{cat:'',loc:'',pro:''},rows:null,raw:''};
   navGo('import',importPane);
-  const sel=(f,opts,cur,ph)=>'<select onchange="impPre(\''+f+'\',this.value)">'
+  const sel=(f,opts,cur,ph,nw)=>'<select onchange="impPreSel(\''+f+'\',this)">'
     +'<option value="">'+ph+'</option>'
     +opts.map(o=>'<option value="'+esc(o.v)+'"'+(String(o.v)===String(cur)?' selected':'')+'>'
-      +esc(o.t)+'</option>').join('')+'</select>';
+      +esc(o.t)+'</option>').join('')
+    +'<option value="__new__">'+nw+'</option></select>';
   openOv(phHead('📋 רשימה שלמה — כמה ליקויים יחד')+'<div class="pb">'
    +'<textarea id="impTA" placeholder="להדביק כאן את הרשימה.&#10;&#10;'
      +'כל שורה — ליקוי אחד:&#10;· סדק בתקרה בסלון&#10;· שקע רופף במטבח — קרלוס&#10;'
@@ -3124,9 +3125,9 @@ function importPane(){
      +'📎 או לצרף קובץ — Word, טקסט או Markdown</button>'
    +'<div class="blk" style="margin-top:13px"><label>למלא מראש בכל השורות (לא חובה)</label>'
    +'<div class="ipre">'
-     +sel('cat',CATS.map(c=>({v:c.id,t:c.icon+' '+c.name})),IMPD.pre.cat,'🗂 קטגוריה — לפי השורה')
-     +sel('loc',LOCS.map(l=>({v:l,t:l})),IMPD.pre.loc,'📍 מיקום — לפי השורה')
-     +sel('pro',PROS.map(p=>({v:p,t:p})),IMPD.pre.pro,'👷 בעל מקצוע — לפי השורה')
+     +sel('cat',CATS.map(c=>({v:c.id,t:c.icon+' '+c.name})),IMPD.pre.cat,'🗂 קטגוריה — לפי השורה','➕ קטגוריה חדשה…')
+     +sel('loc',LOCS.map(l=>({v:l,t:l})),IMPD.pre.loc,'📍 מיקום — לפי השורה','➕ מיקום חדש…')
+     +sel('pro',PROS.map(p=>({v:p,t:p})),IMPD.pre.pro,'👷 בעל מקצוע — לפי השורה','➕ בעל מקצוע חדש…')
    +'</div></div>'
    +'<div class="hint">מה שתבחרי כאן ייכנס לכל השורות.<br>'
      +'מה שלא תבחרי — אנסה להסיק מהשורה עצמה: מיקום, בעל מקצוע, קטגוריה ושעות.<br>'
@@ -3136,6 +3137,25 @@ function importPane(){
    +'<button class="p" onclick="impParse()">לנתח את הרשימה ›</button></div>');
 }
 function impPre(f,v){ if(IMPD){IMPD.pre[f]=v;} }
+/* לפני כל ציור מחדש של מסך ההדבקה — לשמור את מה שכבר הודבק,
+   אחרת הוספת קטגוריה באמצע מוחקת את הרשימה. */
+function impGrab(){ const t=document.getElementById('impTA'); if(t&&IMPD)IMPD.raw=t.value; }
+function impPreSel(f,el){
+  if(!IMPD)return;
+  if(el.value!=='__new__'){ impPre(f,el.value); return; }
+  impGrab();
+  const q=IMPNEW[f]||['ערך חדש',''];
+  ask(q[0],q[1],'',v=>{
+    v=String(v||'').trim();
+    if(v){
+      if(f==='cat'){ const cid=addCatNow(v); if(cid)IMPD.pre.cat=cid; }
+      else if(f==='loc') IMPD.pre.loc=addLocNow(v);
+      else IMPD.pre.pro=addProNow(v);
+      toast('נוסף: '+v);
+    }
+    importPane();
+  },'יתווסף לרשימה ויהיה זמין גם לשאר השורות ולכל הסעיפים.');
+}
 
 /* צירוף קובץ. טקסט ו-Markdown נקראים ישירות; docx הוא zip, ומתוכו
    נשלף word/document.xml ומומר לשורות. אם הדפדפן לא יודע לפרוס zip
@@ -3256,6 +3276,7 @@ function impParse(){
     if(best){ r.dup=best; r.act=best.kind==='row'?'skip':'new'; }
   });
   IMPD.rows=rows;
+  impScroll=0;    /* רשימה חדשה — מתחילים מלמעלה */
   impPane();
 }
 
@@ -3267,10 +3288,11 @@ function impPane(){
   const nOn=rows.filter(r=>r.on&&r.act!=='skip').length;
   const nDup=rows.filter(r=>r.dup).length;
   const nMerge=rows.filter(r=>r.on&&r.act==='merge').length;
-  const sel=(ix,f,opts,cur,ph)=>'<select onchange="impSet('+ix+',\''+f+'\',this.value)">'
+  const sel=(ix,f,opts,cur,ph,nw)=>'<select onchange="impSel('+ix+',\''+f+'\',this)">'
     +'<option value="">'+ph+'</option>'
     +opts.map(o=>'<option value="'+esc(o.v)+'"'+(String(o.v)===String(cur)?' selected':'')+'>'
-      +esc(o.t)+'</option>').join('')+'</select>';
+      +esc(o.t)+'</option>').join('')
+    +'<option value="__new__">'+nw+'</option></select>';
   let h=phHead('📋 '+rows.length+' שורות — מה להוסיף')+'<div class="pb">'
    +'<div class="hint" style="margin:0 0 9px">כל שורה פתוחה לעריכה, ומה שלא רוצים — מורידים את ה-✓.'
    +(nDup?'<br><b>'+nDup+' שורות דומות למשהו שכבר ברשימה</b> — מסומנות בצהוב, ואת בוחרת מה לעשות איתן.':'')
@@ -3286,9 +3308,9 @@ function impPane(){
      +'<input class="it" type="text" value="'+esc(r.title)+'" '
        +'oninput="impSet('+ix+',\'title\',this.value)">'
      +'<div class="ifl">'
-       +sel(ix,'cat',CATS.map(c=>({v:c.id,t:c.icon+' '+c.name})),r.cat,'🗂 קטגוריה')
-       +sel(ix,'loc',LOCS.map(l=>({v:l,t:shortLoc(l)})),r.loc,'📍 מיקום')
-       +sel(ix,'pro',PROS.map(p=>({v:p,t:p})),r.pro,'👷 בעל מקצוע')
+       +sel(ix,'cat',CATS.map(c=>({v:c.id,t:c.icon+' '+c.name})),r.cat,'🗂 קטגוריה','➕ קטגוריה חדשה…')
+       +sel(ix,'loc',LOCS.map(l=>({v:l,t:shortLoc(l)})),r.loc,'📍 מיקום','➕ מיקום חדש…')
+       +sel(ix,'pro',PROS.map(p=>({v:p,t:p})),r.pro,'👷 בעל מקצוע','➕ בעל מקצוע חדש…')
        +'<input class="hr" type="number" step="0.5" min="0" placeholder="⏱" value="'+esc(r.hours)+'" '
          +'onchange="impSet('+ix+',\'hours\',this.value)">'
      +'</div>';
@@ -3311,14 +3333,50 @@ function impPane(){
   h+='</div><div class="pf">'
    +'<button class="s" onclick="importPane()">‹ חזרה לטקסט</button>'
    +'<button class="p" onclick="impCreate()">➕ להוסיף '+nOn+(nMerge?' · לאחד '+nMerge:'')+'</button></div>';
+  /* הגלילה נשמרת לפני הציור ומוחזרת אחריו — רק כשהמסך שהיה על
+     המסך הוא אותו מסך אישור, ולא כניסה ראשונה אליו. */
+  const was=document.querySelector('#pane .irow')?document.querySelector('#pane .pb'):null;
+  if(was)impScroll=was.scrollTop;
   openOv(h);
+  const pb=document.querySelector('#pane .pb');
+  if(pb&&impScroll)pb.scrollTop=impScroll;
 }
+let impScroll=0;
+/* 🔴 יעל, 26.12: ״אחרי כל שינוי זה מקפיץ למעלה וצריך לגלול חזרה.״
+   ציור מחדש בונה את הפאנל מאפס, והגלילה חוזרת לראש. שתי תשובות:
+
+   ① בורר או שדה שעות לא דורשים ציור מחדש בכלל — הם כבר מציגים
+      את הערך החדש בעצמם, ושום דבר אחר על המסך לא תלוי בהם.
+   ② סימון ובחירת פעולה כן משנים מראה ומונה, ולכן מציירים מחדש
+      ומחזירים את הגלילה למקום שבו היא היתה. */
 function impSet(ix,f,v){
   const r=IMPD&&IMPD.rows&&IMPD.rows[ix]; if(!r)return;
   r[f]=v;
-  /* הכותרת מתעדכנת תוך כדי הקלדה — ציור מחדש היה מוציא את הפוקוס
-     מהשדה באמצע מילה. שאר השדות הם בוררים, ושם ציור מחדש בסדר. */
-  if(f!=='title')impPane();
+}
+/* 🔴 יעל, 26.12: ״לא נותן להוסיף קטגוריה חדשה אם אין אותה בשלב זה.״
+   מסך האישור הוא בדיוק הרגע שבו מגלים שחסרה קטגוריה — הרשימה
+   הודבקה והיא מול העיניים. שלושת הבוררים מקבלים ״➕ חדש…״, ואותן
+   פונקציות הוספה שכבר קיימות בטופס הבודד. */
+const IMPNEW={cat:['קטגוריה חדשה','למשל: ריצוף חוץ'],
+              loc:['מיקום חדש','למשל: מחסן'],
+              pro:['בעל מקצוע חדש','למשל: אבי — גבס']};
+function impSel(ix,f,el){
+  const r=IMPD&&IMPD.rows&&IMPD.rows[ix]; if(!r)return;
+  if(el.value!=='__new__'){ impSet(ix,f,el.value); return; }
+  /* השאלה מחליפה את הפאנל, ולכן תופסים את הגלילה עכשיו — אחרת
+     היא תחזור למקום שבו היתה לפני השינוי הקודם. */
+  const pb0=document.querySelector('#pane .pb'); if(pb0)impScroll=pb0.scrollTop;
+  const q=IMPNEW[f]||['ערך חדש',''];
+  ask(q[0],q[1],'',v=>{
+    v=String(v||'').trim();
+    if(v){
+      if(f==='cat'){ const cid=addCatNow(v); if(cid)r.cat=cid; }
+      else if(f==='loc') r.loc=addLocNow(v);
+      else r.pro=addProNow(v);
+      toast('נוסף: '+v);
+    }
+    impPane();   /* גם בביטול — כדי להחזיר את הבורר לערך שלו */
+  },'יתווסף לרשימה ויהיה זמין גם לשאר השורות ולכל הסעיפים.');
 }
 function impToggle(ix){
   const r=IMPD&&IMPD.rows&&IMPD.rows[ix]; if(!r)return;
