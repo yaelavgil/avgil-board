@@ -428,6 +428,38 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
 .qact .v{color:var(--green);font-weight:800}
 .qact .v.on{background:var(--green);color:#fff}
 
+/* ───── רשימה מהמסמך: מסך האישור ─────
+   שורה לכל ליקוי שזוהה, הכל פתוח לעריכה לפני ההוספה. */
+.irow{background:var(--card);border:1px solid var(--line);border-radius:12px;
+ padding:8px 9px;margin-bottom:7px;display:flex;gap:8px;align-items:flex-start}
+.irow.off{opacity:.48;background:var(--soft)}
+.irow.dup{border-color:#b9cde3;background:#fbfdff}
+.irow>.ck{margin-top:3px}
+.irow .ib2{flex:1 1 auto;min-width:0}
+.irow input.it{width:100%;border:0;border-bottom:1px solid transparent;background:transparent;
+ font:inherit;font-size:14.5px;font-weight:600;padding:2px 0;color:var(--ink)}
+.irow input.it:focus{outline:none;border-bottom-color:var(--ink)}
+.irow .ifl{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.irow .ifl select,.irow .ifl input{border:1px solid var(--line);border-radius:8px;
+ background:var(--soft);font:inherit;font-size:11.5px;padding:3px 6px;color:var(--ink);max-width:48%}
+.irow .ifl input.hr{width:58px}
+/* 🔴 לא חום ולא זהב-חום: יעל ביקשה להוריד את המשפחה הזאת מכל
+   מקום בדף (24.12). ההתראה בכחול של הדף עצמו. */
+.idup{margin-top:7px;font-size:11.5px;color:var(--blue);background:var(--bluebg);
+ border:1px solid #c4d7ea;border-radius:9px;padding:6px 8px;line-height:1.5}
+.idup b{display:block;color:var(--ink);font-weight:700;margin:1px 0 5px}
+.idup .ch{display:flex;gap:5px;flex-wrap:wrap}
+.idup .ch button{border:1px solid #c4d7ea;background:#fff;border-radius:999px;
+ padding:3px 10px;font-size:11.5px;font-family:inherit;color:var(--ink)}
+.idup .ch button.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.ipre{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.ipre select{flex:1 1 30%;min-width:116px;border:1px solid var(--line);border-radius:9px;
+ background:var(--card);font:inherit;font-size:13px;padding:7px 8px;color:var(--ink)}
+#impTA{width:100%;min-height:34vh;border:1px solid var(--line);border-radius:11px;
+ padding:10px 11px;font:inherit;font-size:14.5px;line-height:1.65;background:var(--card);
+ color:var(--ink);resize:vertical}
+#impTA:focus{outline:none;border-color:var(--ink)}
+
 /* 🗑 בשורת סעיף. שקט עד שנוגעים בו — מחיקה היא לא פעולה שצריכה
    לקרוא לעצמך מכל שורה ושורה. */
 .rdel{flex:0 0 auto;width:24px;height:24px;margin-top:1px;border:0;padding:0;
@@ -528,6 +560,7 @@ footer a{color:var(--blue)}
 <div class="lb" id="lb"></div>
 <div class="toast" id="toast"></div>
 <input type="file" id="fileIn" accept="image/*" multiple style="display:none">
+<input type="file" id="docIn" accept=".txt,.md,.csv,.rtf,.docx,text/plain" style="display:none">
 
 <!-- מסך הצילום. יושב מחוץ לכל שאר הדף ונפתח רק ב-?cam=1 -->
 <div id="cam">
@@ -1558,7 +1591,8 @@ function addSheet(ev){
   showMenu(ev,[
     {ic:'🖼',t:'העלאה מהגלריה',sub:'תמונה שכבר צולמה · אפשר כמה ביחד',fn:()=>camGallery()},
     {ic:'📷',t:'צילום עכשיו',sub:'נפתחת המצלמה',fn:()=>camShoot()},
-    {ic:'✍️',t:'ליקוי בלי תמונה',sub:'הטופס המלא — כל השדות',fn:()=>newItem()}
+    {ic:'✍️',t:'ליקוי בלי תמונה',sub:'הטופס המלא — כל השדות',fn:()=>newItem()},
+    {ic:'📋',t:'רשימה שלמה',sub:'להדביק או לצרף מסמך · שורה = ליקוי',fn:()=>importPane()}
   ],true);
 }
 function hideMenu(){$('#menu').classList.remove('on');}
@@ -2847,6 +2881,10 @@ function paneNew(){
    +(d.fid?'התמונה שלמעלה תוצמד לסעיף ברגע ההוספה.<br>'
           :'הסעיף נשמר ברגע הלחיצה ונפתח מיד, כדי שאפשר יהיה לצרף לו תמונה.<br>')
    +'מה שלא מילאת יופיע עליו כ״חסר״ ואפשר להשלים אחר כך.</div>';
+  /* הדרך מהטופס הבודד לרשימה שלמה. מי שהתחיל להקליד ליקוי אחד
+     ומבין שיש לו עשרה — לא צריך לסגור, לחפש ולהתחיל מחדש. */
+  h+='<button class="addp" onclick="importPane()" style="margin-top:9px">'
+   +'📋 יש לי רשימה שלמה — להדביק כמה ליקויים יחד</button>';
   h+='</div>';
   h+='<div class="pf">'
    +'<button class="s" onclick="createItem(1)">➕ ועוד אחד</button>'
@@ -2955,6 +2993,382 @@ async function createItem(again){
   if(carry){ render(); await attachOrphan(carry,id); return; }
   closeOv(); render(); paneItem(id);
 }
+/* ═══════════════════════════════════════════════════════════════════
+   רשימה מהמסמך ← כמה ליקויים בבת אחת
+   בקשת יעל, 26.12: ״כל בולט או כל שורה חדשה מהווה משימה חדשה…
+   אם יש חשד לכפילות מציג את הכפילות ומאפשר לבחור בינהם או לאחד…
+   תסיק את הכותרת ואם אתה מצליח להסיק גם מיקום וספק אז תמלא גם את זה.״
+
+   🔴 הפענוח כאן הוא חוקים בעברית בתוך הדף, לא מודל שפה. דף סטטי
+   בלי שרת ובלי מפתח לא יכול לשלוח שום דבר לשום מקום, וגם לא צריך:
+   הרשימות של יעל ורועי כתובות בשורות קצרות, עם שם חדר ולפעמים שם
+   בעל מקצוע — וזה בדיוק מה שהחוקים מחפשים. מה שלא זוהה נשאר ריק
+   ומסומן, ולא מנוחש.
+
+   כלל שמנחה את כל המסך: שום דבר לא נשמר עד שלוחצים ״להוסיף״.
+   ═══════════════════════════════════════════════════════════════════ */
+let IMPD=null;   /* {pre:{cat,loc,pro}, rows:[…], raw} */
+
+/* מילות מפתח לכל קטגוריה. הניקוד הוא מספר הפגיעות, והגבוה זוכה —
+   שורה שמזכירה גם ״מטבח״ וגם ״שקע״ תלך לחשמל אם יש בה שתי מילות
+   חשמל. בלי פגיעות בכלל: ״גמר כללי״, שהיא ברירת המחדל ממילא. */
+const CATKEY={
+  a:['איטום','נזיל','רטיבות','דליפ','עובש','ביטומן','מים חודר'],
+  b:['שליכט','טיח חיצוני','פיגום','רשת שליכט'],
+  c:['צבע','צביע','סיוד','שפכטל','כתם','סדק','גבס','לכלוך','מריחה','שיוף'],
+  d:['מקלח','ניקוז','מחיצת זכוכית','~רחצה'],
+  p:['ריצוף','בלטה','בלטות','שיפול','מישק','פוגה','פרקט','אריח'],
+  f:['~מטבח','שיש','ארון מטבח','כיור מטבח'],
+  g:['חשמל','שקע','מפסק','נקודת','גוף תאורה','תאורה','לוח חשמל','כבל','ספוט','מתג'],
+  h:['אינסטלצ','צנרת','ברז','ביוב','מחסום','דוד','סיפון','כיור'],
+  i:['אלומיניום','חלון','תריס','ויטרינה','רשת יתוש','זכוכית'],
+  e:['משקוף','דלת','מסגרת','פירוק','בליטה','ידית','צירים','ארון','מדף','סף']
+};
+/* תווי פתיח של פריט ברשימה: מקף, כוכבית, נקודה, תיבת סימון, מספור */
+const BULLET=/^\s*(?:[-–—*•·▪▫◦○●✓✔☑☐►▶>]+|\[[ xX✓]?\]|\(?\d{1,3}[.)\]]|\d{1,3}\s*[-–])\s*/;
+const impClean=s=>String(s||'').replace(BULLET,'')
+  .replace(/^\s*[:\-–—]\s*/,'').replace(/\s+/g,' ').trim();
+/* להשוואה בלבד: בלי ניקוד, בלי פיסוק, בלי ה״א הידיעה ומילות קישור */
+const IMPSTOP=new Set(['של','את','עם','על','יש','לא','זה','או','גם','כל','אני','הוא','היא',
+  'צריך','צריכה','לעשות','לתקן','תיקון','בבית','בתוך','ליד','אחרי','לפני','כדי','כמו','מה']);
+function impNorm(s){
+  return String(s||'').replace(/[\u0591-\u05C7]/g,'')
+    .replace(/[^\u0590-\u05FFa-zA-Z0-9]+/g,' ').trim().toLowerCase();
+}
+const impToks=s=>impNorm(s).split(' ')
+  .map(w=>w.replace(/^[והבכלמש](?=.{3,})/,''))     /* אותיות שימוש */
+  .filter(w=>w.length>1&&!IMPSTOP.has(w));
+/* 0.5 סימן חצי מרשימת בדיקה כחשוד, כולל שורות שאין ביניהן ולבין
+   הסעיף הקיים שום קשר מלבד ״תיקון״ ו״קיר״. 0.6 השאיר רק את שתי
+   הכפילויות האמיתיות. */
+const DUPMIN=.6;
+/* מקדם Dice על קבוצות המילים. מעל הסף = חשד, לא הכרעה —
+   ההכרעה היא של יעל, והיא רואה את שתי הגרסאות זו מול זו. */
+function impSim(a,b){
+  const A=new Set(impToks(a)), B=new Set(impToks(b));
+  if(A.size<2||B.size<2)return 0;
+  let hit=0; A.forEach(w=>{ if(B.has(w))hit++; });
+  return 2*hit/(A.size+B.size);
+}
+/* מיקום: מחפשים את המפתח הארוך ביותר שמופיע בשורה. המפתחות הם
+   המיקומים עצמם וגם הזנב שלהם — ״קומה תחתונה - כניסה״ לא ייכתב
+   ברשימה, אבל ״כניסה״ כן. */
+function impLocKeys(){
+  const m=[];
+  LOCS.forEach(l=>{
+    m.push([l,l]);
+    const tail=String(l).split(/\s*-\s*/).pop().trim();
+    if(tail&&tail!==l&&tail.length>2)m.push([tail,l]);
+  });
+  return m.sort((x,y)=>y[0].length-x[0].length);
+}
+function impGuessLoc(line,keys){
+  const n=' '+impNorm(line)+' ';
+  for(const [k,v] of keys){ if(n.indexOf(impNorm(k))>=0)return v; }
+  return '';
+}
+/* תפקיד אינו שם. ״חשמלאי קרלוס״ מתחיל ב״חשמלאי״, וחיפוש המילה
+   הראשונה בלבד לא מצא אף אחד — זה מה שקרה בבדיקה הראשונה. */
+const PROROLE=new Set(['חשמלאי','נגר','מסגריית','מסגריה','ספק','השיש','שיש','מוקד',
+  'חום','דרך','מטעם','קרמיקה','גנן','אינסטלטור','קבלן','חברת']);
+function impGuessPro(line){
+  const lt=new Set(impToks(line));
+  let best='', bn=0;
+  PROS.forEach(p=>{
+    const names=impToks(p).filter(w=>!PROROLE.has(w));
+    const hit=names.filter(w=>lt.has(w)).length;
+    if(hit>bn){bn=hit;best=p;}
+  });
+  return best;
+}
+/* ‎~ = מילה חלשה: היא גם שם חדר, ולכן היא כבר נתפסה כמיקום.
+   ״שקע רופף במטבח״ הלך לקטגוריית מטבח רק כי שתיהן קלעו פגיעה
+   אחת — עכשיו ״שקע״ שוקל יותר מ״מטבח״, וזה הולך לחשמל. */
+function impGuessCat(line){
+  const n=impNorm(line); let bi='', bs=0;
+  Object.keys(CATKEY).forEach(c=>{
+    if(!catOf(c))return;
+    let sc=0;
+    CATKEY[c].forEach(k=>{
+      const weak=k.charAt(0)==='~';
+      const w=weak?k.slice(1):k;
+      if(n.indexOf(impNorm(w))>=0)sc+=weak?.4:1;
+    });
+    if(sc>bs){bs=sc;bi=c;}
+  });
+  return bs>0?bi:'';
+}
+/* 🔴 ‎\b ב-JS מוגדר על אותיות לטיניות בלבד, ולכן אחרי ״שעות״ הוא
+   לעולם לא נסגר ו-״2 שעות״ לא נתפס. במקומו: ״לא אות עברית אחרי״. */
+const impHours=line=>{
+  const t=String(line);
+  if(/שעתיים/.test(t))return 2;
+  if(/חצי\s+שעה/.test(t))return .5;
+  const m=t.match(/(\d+(?:[.,]\d+)?)\s*(?:ש(?:עות|עה|׳|')?|hours?|hrs?)(?![\u0590-\u05FFa-zA-Z])/i);
+  return m?parseFloat(m[1].replace(',','.')):0;
+};
+
+/* ───── מסך ① — להדביק או לצרף ───── */
+function importPane(){
+  IMPD=IMPD||{pre:{cat:'',loc:'',pro:''},rows:null,raw:''};
+  navGo('import',importPane);
+  const sel=(f,opts,cur,ph)=>'<select onchange="impPre(\''+f+'\',this.value)">'
+    +'<option value="">'+ph+'</option>'
+    +opts.map(o=>'<option value="'+esc(o.v)+'"'+(String(o.v)===String(cur)?' selected':'')+'>'
+      +esc(o.t)+'</option>').join('')+'</select>';
+  openOv(phHead('📋 רשימה שלמה — כמה ליקויים יחד')+'<div class="pb">'
+   +'<textarea id="impTA" placeholder="להדביק כאן את הרשימה.&#10;&#10;'
+     +'כל שורה — ליקוי אחד:&#10;· סדק בתקרה בסלון&#10;· שקע רופף במטבח — קרלוס&#10;'
+     +'· החלפת בלטה שבורה במקלחת, שעתיים">'+esc(IMPD.raw||'')+'</textarea>'
+   +'<button class="addp" style="margin-top:8px" onclick="impFile()">'
+     +'📎 או לצרף קובץ — Word, טקסט או Markdown</button>'
+   +'<div class="blk" style="margin-top:13px"><label>למלא מראש בכל השורות (לא חובה)</label>'
+   +'<div class="ipre">'
+     +sel('cat',CATS.map(c=>({v:c.id,t:c.icon+' '+c.name})),IMPD.pre.cat,'🗂 קטגוריה — לפי השורה')
+     +sel('loc',LOCS.map(l=>({v:l,t:l})),IMPD.pre.loc,'📍 מיקום — לפי השורה')
+     +sel('pro',PROS.map(p=>({v:p,t:p})),IMPD.pre.pro,'👷 בעל מקצוע — לפי השורה')
+   +'</div></div>'
+   +'<div class="hint">מה שתבחרי כאן ייכנס לכל השורות.<br>'
+     +'מה שלא תבחרי — אנסה להסיק מהשורה עצמה: מיקום, בעל מקצוע, קטגוריה ושעות.<br>'
+     +'<b>שום דבר לא נשמר בשלב הזה</b> — במסך הבא רואים את הכל ואפשר לשנות.</div>'
+   +'</div><div class="pf">'
+   +'<button class="s" onclick="closeOv()">ביטול</button>'
+   +'<button class="p" onclick="impParse()">לנתח את הרשימה ›</button></div>');
+}
+function impPre(f,v){ if(IMPD){IMPD.pre[f]=v;} }
+
+/* צירוף קובץ. טקסט ו-Markdown נקראים ישירות; docx הוא zip, ומתוכו
+   נשלף word/document.xml ומומר לשורות. אם הדפדפן לא יודע לפרוס zip
+   או שהקובץ לא נקרא — אומרים את זה ומבקשים להדביק, ולא ממציאים. */
+function impFile(){
+  const f=$('#docIn'); f.value=''; f.click();
+}
+$('#docIn').onchange=async e=>{
+  const file=e.target.files&&e.target.files[0]; if(!file)return;
+  const ta=document.getElementById('impTA');
+  const put2=t=>{ if(ta){ta.value=t;} if(IMPD)IMPD.raw=t; };
+  try{
+    let txt='';
+    if(/\.docx$/i.test(file.name)) txt=await docxText(file);
+    else txt=await file.text();
+    txt=String(txt||'').trim();
+    if(!txt){ toast('הקובץ ריק או שלא הצלחתי לקרוא אותו'); return; }
+    put2(txt); toast('נקרא: '+(txt.split(/\n/).length)+' שורות');
+  }catch(err){
+    toast('לא הצלחתי לקרוא את הקובץ — אפשר להדביק את הטקסט');
+  }
+};
+/* קורא zip מינימלי: רק הרשומה word/document.xml, רק deflate או
+   מאוחסן ללא דחיסה. DecompressionStream קיים בספארי 16.4 ומעלה
+   ובכרום; בלעדיו זורקים ונותנים להדביק. */
+async function docxText(file){
+  const buf=new Uint8Array(await file.arrayBuffer());
+  const dv=new DataView(buf.buffer);
+  /* סוף הספרייה המרכזית */
+  let eo=-1;
+  for(let i=buf.length-22;i>=0&&i>buf.length-66000;i--){ if(dv.getUint32(i,true)===0x06054b50){eo=i;break;} }
+  if(eo<0)throw new Error('zip');
+  let n=dv.getUint16(eo+10,true), off=dv.getUint32(eo+16,true);
+  let target=null;
+  for(let k=0;k<n;k++){
+    if(dv.getUint32(off,true)!==0x02014b50)break;
+    const nl=dv.getUint16(off+28,true), el=dv.getUint16(off+30,true), cl=dv.getUint16(off+32,true);
+    const name=new TextDecoder().decode(buf.subarray(off+46,off+46+nl));
+    if(name==='word/document.xml'){
+      target={method:dv.getUint16(off+10,true),csize:dv.getUint32(off+20,true),
+              lho:dv.getUint32(off+42,true)};
+      break;
+    }
+    off+=46+nl+el+cl;
+  }
+  if(!target)throw new Error('no document.xml');
+  const l=target.lho;
+  if(dv.getUint32(l,true)!==0x04034b50)throw new Error('lfh');
+  const start=l+30+dv.getUint16(l+26,true)+dv.getUint16(l+28,true);
+  const raw=buf.subarray(start,start+target.csize);
+  let xml;
+  if(target.method===0) xml=new TextDecoder().decode(raw);
+  else{
+    if(typeof DecompressionStream==='undefined')throw new Error('no inflate');
+    const ds=new DecompressionStream('deflate-raw');
+    const out=new Response(new Blob([raw]).stream().pipeThrough(ds));
+    xml=new TextDecoder().decode(new Uint8Array(await out.arrayBuffer()));
+  }
+  /* פסקה ושבירת שורה הופכות לשורה חדשה; כל שאר התגיות יורדות */
+  return xml.replace(/<w:br[^>]*\/?>/g,'\n')
+    .replace(/<\/w:p>/g,'\n').replace(/<[^>]+>/g,'')
+    .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')
+    .replace(/&quot;/g,'"').replace(/&#39;/g,"'")
+    .replace(/\n{3,}/g,'\n\n');
+}
+
+/* ───── הפענוח ───── */
+function impParse(){
+  const ta=document.getElementById('impTA');
+  const raw=ta?ta.value:(IMPD&&IMPD.raw)||'';
+  IMPD.raw=raw;
+  const keys=impLocKeys();
+  const lines=String(raw).split(/\r?\n/);
+  const rows=[]; let ctxLoc='';
+  lines.forEach(ln=>{
+    const t=impClean(ln);
+    if(!t)return;
+    /* כותרת־חדר: שורה קצרה שכולה שם מיקום, עם נקודתיים או בלי.
+       היא לא ליקוי — היא ההקשר של השורות שאחריה. */
+    const bare=t.replace(/[:：]\s*$/,'').trim();
+    const asLoc=impGuessLoc(bare,keys);
+    if(asLoc&&bare.length<=24&&impToks(bare).length<=3&&/[:：]\s*$/.test(t)){
+      ctxLoc=asLoc; return;
+    }
+    /* ״חדר ארונות: החלפת ידית״ — שם החדר בראש השורה הוא המיקום,
+       ולא חלק מהכותרת. בלי זה הוא נשאר בתוך הכותרת וחוזר על עצמו. */
+    let t2=t, pre='';
+    const mh=t.match(/^([^:：]{2,24})[:：]\s*(.+)$/);
+    if(mh){
+      const L=impGuessLoc(mh[1],keys);
+      if(L&&impToks(mh[1]).length<=3){ pre=L; t2=mh[2].trim(); }
+    }
+    const hrs=impHours(t2);
+    rows.push({
+      on:true, act:'new',
+      title:t2.length>120?t2.slice(0,118).trim()+'…':t2,
+      desc:t2.length>120?t2:'',
+      cat:IMPD.pre.cat||impGuessCat(t2)||'',
+      loc:IMPD.pre.loc||pre||impGuessLoc(t2,keys)||ctxLoc||'',
+      pro:IMPD.pre.pro||impGuessPro(t2)||'',
+      hours:hrs||'',
+      dup:null
+    });
+  });
+  if(!rows.length){ toast('לא מצאתי אף שורה'); return; }
+  /* חשד לכפילות — מול הסעיפים הקיימים ומול השורות שלפניה ברשימה */
+  const exist=Object.keys(ITEMS).map(k=>({id:k,t:ITEMS[k].title||''}));
+  rows.forEach((r,ix)=>{
+    let best=null;
+    exist.forEach(e=>{
+      const s=impSim(r.title,e.t);
+      if(s>=DUPMIN&&(!best||s>best.score))best={kind:'item',id:e.id,t:e.t,score:s};
+    });
+    for(let j=0;j<ix;j++){
+      const s=impSim(r.title,rows[j].title);
+      if(s>=DUPMIN&&(!best||s>best.score))best={kind:'row',ix:j,t:rows[j].title,score:s};
+    }
+    if(best){ r.dup=best; r.act=best.kind==='row'?'skip':'new'; }
+  });
+  IMPD.rows=rows;
+  impPane();
+}
+
+/* ───── מסך ② — אישור ───── */
+function impPane(){
+  if(!IMPD||!IMPD.rows)return importPane();
+  navGo('impRev',impPane);
+  const rows=IMPD.rows;
+  const nOn=rows.filter(r=>r.on&&r.act!=='skip').length;
+  const nDup=rows.filter(r=>r.dup).length;
+  const nMerge=rows.filter(r=>r.on&&r.act==='merge').length;
+  const sel=(ix,f,opts,cur,ph)=>'<select onchange="impSet('+ix+',\''+f+'\',this.value)">'
+    +'<option value="">'+ph+'</option>'
+    +opts.map(o=>'<option value="'+esc(o.v)+'"'+(String(o.v)===String(cur)?' selected':'')+'>'
+      +esc(o.t)+'</option>').join('')+'</select>';
+  let h=phHead('📋 '+rows.length+' שורות — מה להוסיף')+'<div class="pb">'
+   +'<div class="hint" style="margin:0 0 9px">כל שורה פתוחה לעריכה, ומה שלא רוצים — מורידים את ה-✓.'
+   +(nDup?'<br><b>'+nDup+' שורות דומות למשהו שכבר ברשימה</b> — מסומנות בצהוב, ואת בוחרת מה לעשות איתן.':'')
+   +'</div>';
+  rows.forEach((r,ix)=>{
+    const skipped=!r.on||r.act==='skip';
+    h+='<div class="irow'+(skipped?' off':'')+(r.dup?' dup':'')+'">'
+     +'<button class="ck'+(skipped?'':' on')+'" title="להוסיף או לא" '
+       +'onclick="impToggle('+ix+')" style="'+(skipped?'':'background:var(--green);border-color:var(--green)')+'">'
+       +(skipped?'':'<span style="color:#fff;font-size:12px;font-weight:800;position:absolute;inset:0;display:flex;align-items:center;justify-content:center">✓</span>')
+       +'</button>'
+     +'<div class="ib2">'
+     +'<input class="it" type="text" value="'+esc(r.title)+'" '
+       +'oninput="impSet('+ix+',\'title\',this.value)">'
+     +'<div class="ifl">'
+       +sel(ix,'cat',CATS.map(c=>({v:c.id,t:c.icon+' '+c.name})),r.cat,'🗂 קטגוריה')
+       +sel(ix,'loc',LOCS.map(l=>({v:l,t:shortLoc(l)})),r.loc,'📍 מיקום')
+       +sel(ix,'pro',PROS.map(p=>({v:p,t:p})),r.pro,'👷 בעל מקצוע')
+       +'<input class="hr" type="number" step="0.5" min="0" placeholder="⏱" value="'+esc(r.hours)+'" '
+         +'onchange="impSet('+ix+',\'hours\',this.value)">'
+     +'</div>';
+    if(r.dup){
+      const who=r.dup.kind==='item'
+        ? '<b>'+esc(r.dup.id)+' · '+esc(r.dup.t)+'</b>'
+        : '<b>שורה '+(r.dup.ix+1)+' ברשימה הזאת · '+esc(r.dup.t)+'</b>';
+      h+='<div class="idup">דומה ל'+(r.dup.kind==='item'?'סעיף קיים':'שורה קודמת')
+       +' · '+Math.round(r.dup.score*100)+'% מילים משותפות'+who
+       +'<div class="ch">'
+       +'<button class="'+(r.act==='new'?'on':'')+'" onclick="impAct('+ix+',\'new\')">להוסיף בכל זאת</button>'
+       +'<button class="'+(r.act==='skip'?'on':'')+'" onclick="impAct('+ix+',\'skip\')">לא להוסיף</button>'
+       +(r.dup.kind==='item'
+         ? '<button class="'+(r.act==='merge'?'on':'')+'" onclick="impAct('+ix+',\'merge\')">לאחד לתוך '+esc(r.dup.id)+'</button>'
+         : '')
+       +'</div></div>';
+    }
+    h+='</div></div>';
+  });
+  h+='</div><div class="pf">'
+   +'<button class="s" onclick="importPane()">‹ חזרה לטקסט</button>'
+   +'<button class="p" onclick="impCreate()">➕ להוסיף '+nOn+(nMerge?' · לאחד '+nMerge:'')+'</button></div>';
+  openOv(h);
+}
+function impSet(ix,f,v){
+  const r=IMPD&&IMPD.rows&&IMPD.rows[ix]; if(!r)return;
+  r[f]=v;
+  /* הכותרת מתעדכנת תוך כדי הקלדה — ציור מחדש היה מוציא את הפוקוס
+     מהשדה באמצע מילה. שאר השדות הם בוררים, ושם ציור מחדש בסדר. */
+  if(f!=='title')impPane();
+}
+function impToggle(ix){
+  const r=IMPD&&IMPD.rows&&IMPD.rows[ix]; if(!r)return;
+  r.on=!r.on; if(r.on&&r.act==='skip')r.act='new';
+  impPane();
+}
+function impAct(ix,a){
+  const r=IMPD&&IMPD.rows&&IMPD.rows[ix]; if(!r)return;
+  r.act=a; if(a!=='skip')r.on=true;
+  impPane();
+}
+
+/* ───── ההוספה בפועל ───── */
+async function impCreate(){
+  if(!IMPD||!IMPD.rows)return;
+  const use=IMPD.rows.filter(r=>r.on&&r.act!=='skip'&&String(r.title||'').trim());
+  if(!use.length){ toast('לא נבחרה אף שורה'); return; }
+  openOv(phHead('מוסיף '+use.length+' סעיפים…')
+   +'<div class="pb"><div class="empty-s" id="impSt">מתחיל…</div></div>');
+  const st=m=>{const e=document.getElementById('impSt'); if(e)e.textContent=m;};
+  let made=0,merged=0,first='';
+  /* מזהים מוקצים מראש לכל האצווה. לחשב N הבא בתוך הלולאה היה נותן
+     לשתי שורות את אותו מזהה, כי ITEMS מתעדכן רק אחרי השמירה. */
+  let n=1; const nextN=()=>{ while(ITEMS['N'+n])n++; return 'N'+(n++); };
+  for(let k=0;k<use.length;k++){
+    const r=use[k];
+    st('('+(k+1)+'/'+use.length+') '+r.title.slice(0,40));
+    if(r.act==='merge'&&r.dup&&r.dup.kind==='item'&&ITEMS[r.dup.id]){
+      const it=ITEMS[r.dup.id];
+      const add=String(r.title).trim();
+      it.desc=(String(it.desc||'').trim()+(it.desc?'\n':'')+'• '+add).trim();
+      if(!it.loc&&r.loc)it.loc=r.loc;
+      if(!it.pro&&r.pro)it.pro=r.pro;
+      await saveItem(it.id); merged++; first=first||it.id; continue;
+    }
+    const id=nextN();
+    const cat=r.cat||'e';
+    ITEMS[id]=normalize({id,origin:'new',title:String(r.title).trim(),cat:cat,day:'d0',
+      kind:'unknown',hours:+r.hours||0,who:'',pro:r.pro||defPro(cat),loc:r.loc||'',
+      src:'מרשימה שהודבקה'+(whoAmI()?' · '+whoAmI():''),
+      desc:String(r.desc||'').trim(),notes:'',done:false});
+    await saveItem(id); made++; first=first||id;
+  }
+  IMPD=null;
+  closeOv();
+  if(first)revealItem(first);
+  render();
+  toast('נוספו '+made+(merged?' · אוחדו '+merged:'')+' ✓');
+}
+
 /* בעטיפה: אחרת אובייקט האירוע של הלחיצה נכנס כמזהה התמונה. */
 /* שני הכפתורים פותחים את אותו גיליון. הכפתור העליון נשאר — הוא
    מסביר במילים שאפשר להוסיף, וה-+ הוא זה שנשאר על המסך בגלילה.
