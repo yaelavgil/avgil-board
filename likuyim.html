@@ -428,6 +428,28 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
 .qact .v{color:var(--green);font-weight:800}
 .qact .v.on{background:var(--green);color:#fff}
 
+/* ───── + של קבוצה ─────
+   בקשת יעל, 26.12: ״גם תחת כל קטגוריה תציע כפתור + כזה שברור
+   שהוא שייך לקטגוריה מסוימת.״ קטן יותר מה-+ המרחף, צמוד לכותרת
+   שהוא שייך לה, ובצבע הכותרת ולא בצהוב — כדי שיהיה ברור שהוא
+   הוספה *לכאן* ולא ההוספה הכללית. */
+.ghw{display:flex;align-items:center;gap:6px}
+.ghw .gh{flex:1 1 auto;min-width:0}
+.gadd{flex:0 0 auto;width:28px;height:28px;border:1px solid var(--line);
+ background:var(--card);color:var(--muted);border-radius:50%;padding:0;
+ font-size:17px;font-weight:400;line-height:1;display:flex;
+ align-items:center;justify-content:center}
+.gadd:hover{border-color:var(--ink);color:var(--ink)}
+.gadd:active{background:var(--ink);color:#fff;border-color:var(--ink);transform:scale(.92)}
+/* כשהקבוצה סגורה הכותרת היא כרטיס, ואז ה-+ מיושר לגובה שלו */
+.ghw.shut{margin:7px 0 0}
+.ghw.shut .gh.gb{margin:0}
+
+/* כותרת הגיליון — ״הוספה ל: 💧 איטום ונזילות״ */
+.menu.sheet .mh{font-size:12.5px;font-weight:700;color:var(--muted);
+ padding:1px 10px 7px;border-bottom:1px solid var(--line);margin-bottom:5px}
+.menu.sheet .mh b{color:var(--ink)}
+
 /* ───── רשימה מהמסמך: מסך האישור ─────
    שורה לכל ליקוי שזוהה, הכל פתוח לעריכה לפני ההוספה. */
 .irow{background:var(--card);border:1px solid var(--line);border-radius:12px;
@@ -467,6 +489,9 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
  opacity:.45;transition:opacity .14s,color .14s}
 .row:hover .rdel{opacity:1}
 .rdel:hover,.rdel:active{color:var(--red);background:var(--redbg);opacity:1}
+/* במגע אין מעבר עכבר, ובשקיפות .45 הסל נראה כמו ריבוע ריק ולא
+   כמו כפתור. מספיק בהיר כדי לא להתחרות בשורה. */
+@media(hover:none){.rdel{opacity:.62}}
 .selbar.gsb{position:sticky;top:0;z-index:55}
 .selbar.gsb b{font-size:12px}
 
@@ -687,7 +712,7 @@ let HIDDEN={}, showHid=false;
    הכלל שיעל קבעה: תמונה יוצאת מרשימת החוסרים רק כשיש לה את שלושתם.
    חסר אחד מהם — היא נשארת שם, עם מה שכבר הוקלד ועם מה שחסר כתוב עליה. */
 let PM={}, PD={};
-const pmOf=fid=>Object.assign({cat:'',loc:'',title:''},PM[fid]||{},PD[fid]||{});
+const pmOf=fid=>Object.assign({cat:'',loc:'',title:'',pro:''},PM[fid]||{},PD[fid]||{});
 const pmFull=v=>!!(v&&v.cat&&v.loc&&String(v.title||'').trim());
 const isFiled=fid=>pmFull(PM[fid]);
 function recomputeOrphans(){
@@ -1256,9 +1281,18 @@ function vList(){
     if(g.lbl){const open=g.a.filter(i=>!i.done).length;
       /* ב״פתוחות״ שני המספרים זהים תמיד, ואז ״4 פתוחות · 4״ הוא רעש. */
       const cnt=open===g.a.length?g.a.length+' פתוחות':open+' מתוך '+g.a.length;
-      h+='<button class="gh gb'+(shut?' shut':'')+'" onclick="togG('+JSON.stringify(g.key).replace(/"/g,'&quot;')+')">'
+      /* ה-+ יושב בתוך עוטף ולא בתוך הכותרת: כפתור בתוך כפתור אינו
+         HTML חוקי, והדפדפן היה שובר את אחד מהשניים. */
+      const k=JSON.stringify(g.key).replace(/"/g,'&quot;');
+      h+='<div class="ghw'+(shut?' shut':'')+'">'
+       +'<button class="gh gb'+(shut?' shut':'')+'" onclick="togG('+k+')">'
        +'<b class="cv">'+(shut?'⌄':'⌃')+'</b><span>'+esc(g.lbl)+'</span><i></i>'
-       +'<u>'+cnt+'</u></button>';}
+       +'<u>'+cnt+'</u></button>'
+       +(addCtxOK(g.key)
+         ? '<button class="gadd" title="הוספה ל'+esc(g.lbl)+'" '
+           +'aria-label="הוספת ליקוי ל'+esc(g.lbl)+'" onclick="addSheet(event,'+k+')">+</button>'
+         : '')
+       +'</div>';}
     if(!shut){
       h+='<div class="card">'+g.a.map(rowHTML).join('')+'</div>';
       /* ההוספה המהירה יושבת אחרי הסעיפים, במקום שבו העין כבר נמצאת
@@ -1562,11 +1596,12 @@ function itemMenu(ev,id){
 /* sheet=true ➜ נצמד לתחתית המסך כגיליון במקום להיפתח ליד הלחיצה.
    אותו רקע, אותה סגירה בלחיצה בחוץ ואותו Esc — ולכן אין כאן שכבה
    שנייה של תפריט שצריך לתחזק פעמיים. */
-function showMenu(ev,rows,sheet){
+function showMenu(ev,rows,sheet,head){
   ev&&ev.stopPropagation();
   const m=$('#menu');
   m.className='menu'+(sheet?' sheet':'');
   m.innerHTML='<div class="sc" onclick="hideMenu()"></div><div class="mb" id="mb">'
+   +(head?'<div class="mh">'+head+'</div>':'')
    +rows.map((r,ix)=>r.hr?'<hr>':'<button class="'+(r.danger?'danger':'')+'" data-ix="'+ix+'">'
      +'<i>'+(r.ic||'')+'</i><span>'+esc(r.t)
      +(r.sub?'<small>'+esc(r.sub)+'</small>':'')+'</span></button>').join('')+'</div>';
@@ -1587,13 +1622,44 @@ function showMenu(ev,rows,sheet){
    המלא — ולכן אין כאן שום העתק של לוגיקת העלאה או של הטופס.
    הסדר לפי מה שקורה בפועל: רועי מצלם באפליקציית המצלמה ורק אחר כך
    נזכר להעלות, ולכן ״מהגלריה״ ראשון ולא הצילום. */
-function addSheet(ev){
+/* ההקשר שממנו נפתח הגיליון. null = ה-+ המרחף, בלי שיוך מראש.
+   אחרת — הקבוצה שלחצו על ה-+ שלה, וכל מה שייווצר מהפעולה הזאת
+   נולד כבר משויך אליה: תמונה אחת, כמה תמונות, והטופס המלא. */
+let ADDCTX=null;
+/* רק המימד שלפיו מקובץ עכשיו. ״~״ היא קבוצת החסרים ואין ממנה
+   מה לרשת. קטגוריה גוררת איתה גם את בעל המקצוע שלה, כי זה מה
+   שהדף עושה ממילא בכל סעיף חדש. */
+function addSeed(k){
+  const s={cat:'',loc:'',pro:''};
+  if(k==null||k==='~')return s;
+  if(groupBy==='cat'&&catOf(k)){ s.cat=String(k); s.pro=defPro(s.cat)||''; }
+  else if(groupBy==='loc') s.loc=String(k);
+  else if(groupBy==='pro') s.pro=String(k);
+  return s;
+}
+function addLabel(k){
+  if(k==null||k==='~')return '';
+  if(groupBy==='cat'){ const c=catOf(k); return c?c.icon+' '+c.name:''; }
+  if(groupBy==='loc'||groupBy==='pro')return String(k);
+  return '';
+}
+const addCtxOK=k=>k!=null&&k!=='~'&&['cat','loc','pro'].indexOf(groupBy)>=0&&!!addLabel(k);
+function addSheet(ev,key){
+  const lbl=key===undefined?'':addLabel(key);
+  ADDCTX = lbl ? Object.assign({label:lbl},addSeed(key)) : null;
+  /* ההעלאה המרובה כבר יודעת לכתוב קטגוריה ומיקום משותפים לכל
+     התמונות — מזינים אותה מההקשר במקום לבנות מנגנון שני.
+     מתאפסת גם כשאין הקשר, אחרת בחירה ישנה מהפאנל המרובה
+     היתה נדבקת בשקט לתמונות הבאות. */
+  bulkCat=ADDCTX?ADDCTX.cat||'':'';
+  bulkLoc=ADDCTX?ADDCTX.loc||'':'';
+  bulkPro=ADDCTX?ADDCTX.pro||'':'';
   showMenu(ev,[
     {ic:'🖼',t:'העלאה מהגלריה',sub:'תמונה שכבר צולמה · אפשר כמה ביחד',fn:()=>camGallery()},
     {ic:'📷',t:'צילום עכשיו',sub:'נפתחת המצלמה',fn:()=>camShoot()},
     {ic:'✍️',t:'ליקוי בלי תמונה',sub:'הטופס המלא — כל השדות',fn:()=>newItem()},
     {ic:'📋',t:'רשימה שלמה',sub:'להדביק או לצרף מסמך · שורה = ליקוי',fn:()=>importPane()}
-  ],true);
+  ],true, ADDCTX?'הוספה ל: <b>'+esc(ADDCTX.label)+'</b>':'');
 }
 function hideMenu(){$('#menu').classList.remove('on');}
 
@@ -1674,13 +1740,13 @@ function pickFiles(id){ camRestore(); pickFor=id; $('#fileIn').value=''; $('#fil
 
    הבחירה המשותפת היא קטגוריה ו/או מיקום, ואפשר גם לא לבחור כלום.
    כותרת לא נשאלת כאן בכוונה: היא שונה לכל תמונה. */
-let bulkCat='', bulkLoc='';
+let bulkCat='', bulkLoc='', bulkPro='';
 function bulkPane(){
   navGo('bulk',bulkPane);
   const opt=(v,t,cur)=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(t)+'</option>';
   openOv(phHead('העלאת כמה תמונות יחד')
    +'<div class="pb">'
-   +'<div class="hint">אפשר לבחור מיקום וקטגוריה שיחולו על <b>כל</b> התמונות שיעלו עכשיו — '
+   +'<div class="hint">אפשר לבחור קטגוריה, מיקום ובעל מקצוע שיחולו על <b>כל</b> התמונות שיעלו עכשיו — '
    +'או לא לבחור כלום ולמלא לכל אחת בנפרד אחר כך.<br>'
    +'הכותרת תמיד נכתבת לכל תמונה לחוד, כי היא שונה בכל אחת.</div>'
    +'<div class="fields">'
@@ -1694,6 +1760,11 @@ function bulkPane(){
    +opt('','— בלי מיקום —',bulkLoc)
    +LOCS.map(l=>opt(l,l,bulkLoc)).join('')
    +'</select></div></div>'
+   +'<div class="f"><i>👷</i><label>בעל מקצוע</label><div class="v">'
+   +'<select id="bkPro" onchange="bulkPro=this.value">'
+   +opt('','— בלי שיוך —',bulkPro)
+   +PROS.map(pp=>opt(pp,pp,bulkPro)).join('')
+   +'</select></div></div>'
    +'</div>'
    +'<button class="addp cam" onclick="bulkStart()">📷 בחירת תמונות</button>'
    +'<div class="hint">אפשר לסמן כמה תמונות יחד בגלריה של הטלפון, או לצלם חדשה.</div>'
@@ -1704,8 +1775,8 @@ function bulkStart(){
   pickFor='__bulk__'; $('#fileIn').value=''; $('#fileIn').click();
 }
 async function bulkUpload(files){
-  const cat=bulkCat, loc=bulkLoc;
-  const shared=[(cat&&(catOf(cat)||{}).name)||'',loc].filter(Boolean).join(' · ');
+  const cat=bulkCat, loc=bulkLoc, pro=bulkPro;
+  const shared=[(cat&&(catOf(cat)||{}).name)||'',loc,pro].filter(Boolean).join(' · ');
   openOv('<div class="ph"><div class="t">מעלה '+files.length+' תמונות</div></div>'
    +'<div class="pb">'
    +(shared?'<div class="hint">כולן מקבלות: <b>'+esc(shared)+'</b></div>':'')
@@ -1738,8 +1809,8 @@ async function bulkUpload(files){
     /* הבחירה המשותפת נשמרת כתיוק התמונה, בלי כותרת. התמונה נשארת
        ברשימת החוסרים עם ״חסר: כותרת״ — וזה בדיוק מה שצריך, כי
        תמונה יוצאת מהרשימה רק כשיש לה קטגוריה, מיקום וכותרת. */
-    if(cat||loc){
-      const rec={cat:cat||'',loc:loc||'',title:'',
+    if(cat||loc||pro){
+      const rec={cat:cat||'',loc:loc||'',pro:pro||'',title:'',
         by:whoAmI(),at:new Date().toISOString()};
       if(await put(PMNODE+'/'+fid+'.json',rec))PM[fid]=rec;
     }
@@ -1917,7 +1988,11 @@ async function camUpload(file){
   if(FIDS.indexOf(fid)<0)FIDS.push(fid);
   THCACHE[fid]=sh.thumb||sh.full;
   recomputeOrphans();
-  CAM={fid:fid,img:sh.full,sel:null,mode:'',cat:'',newCat:'',pro:'',loc:''};
+  /* ההקשר נכנס כבר כאן: כשלוחצים ״זה ליקוי חדש״ הקטגוריה כבר
+     מסומנת, בעל המקצוע והמיקום כבר מלאים, ואין מה למלא שוב. */
+  const c=ADDCTX||{};
+  CAM={fid:fid,img:sh.full,sel:null,mode:'',cat:c.cat||'',newCat:'',
+       pro:c.pro||'',loc:c.loc||''};
   camQ=''; camPane();
 }
 
@@ -2053,7 +2128,14 @@ function camNewBody(b){
   b.innerHTML=h;
   camOkState();
 }
-function camBack(){ if(!CAM)return; CAM.mode=''; CAM.cat=''; CAM.newCat=''; CAM.pro=''; camBody(); }
+/* חזרה למסך ההכרעה מאפסת את הבחירה — אבל לא את ההקשר שממנו
+   נכנסנו. מי שנכנס מה-+ של ״צבע ושפכטל״ עדיין שם. */
+function camBack(){
+  if(!CAM)return;
+  const c=ADDCTX||{};
+  CAM.mode=''; CAM.cat=c.cat||''; CAM.newCat=''; CAM.pro=c.pro||'';
+  camBody();
+}
 function camSetCat(c){
   if(!CAM)return;
   CAM.cat=c;
@@ -2347,6 +2429,17 @@ function catSel(fid,el){
   }
   pdSet(fid,'cat',el.value);
 }
+function proSel(fid,el){
+  if(el.value==='__new'){
+    ask('בעל מקצוע חדש','למשל: אבי — גבס','',v=>{
+      v=String(v||'').trim();
+      if(v)PD[fid]=Object.assign({},PD[fid]||{},{pro:addProNow(v)});
+      render();
+    },'יצטרף לרשימה ויהיה זמין גם לסעיפים ולתמונות אחרות.');
+    return;
+  }
+  pdSet(fid,'pro',el.value);
+}
 function locSel(fid,el){
   if(el.value==='__new'){
     ask('מיקום חדש','למשל: מחסן','',async v=>{
@@ -2385,6 +2478,15 @@ function orphanRow(fid){
    +(v.loc&&LOCS.indexOf(v.loc)<0?'<option selected>'+esc(v.loc)+'</option>':'')
    +LOCS.map(l=>'<option'+(v.loc===l?' selected':'')+'>'+esc(l)+'</option>').join('')
    +'<option value="__new">➕ מיקום חדש…</option>'
+   +'</select>'
+   /* בעל מקצוע על התמונה: בקשת יעל, 26.12 — כשנכנסים מה-+ של
+      ספק, גם הוא מגיע ממולא. הוא אינו תנאי לתיוק (קטגוריה,
+      מיקום וכותרת הם התנאי), והוא עובר לסעיף שנפתח מהתמונה. */
+   +'<select onchange="proSel(&#39;'+fid+'&#39;,this)">'
+   +'<option value="">בעל מקצוע…</option>'
+   +(v.pro&&PROS.indexOf(v.pro)<0?'<option selected>'+esc(v.pro)+'</option>':'')
+   +PROS.map(pp=>'<option'+(v.pro===pp?' selected':'')+'>'+esc(pp)+'</option>').join('')
+   +'<option value="__new">➕ בעל מקצוע חדש…</option>'
    +'</select></div>'
    +'<div class="oac"><span id="st_'+fid+'">'+rowStat(fid)+'</span>'
    +'<button title="לשייך לסעיף קיים" onclick="orphanPane(&#39;'+fid+'&#39;)">📌 לסעיף</button>'
@@ -2395,9 +2497,9 @@ function orphanRow(fid){
 }
 async function savePic(fid,quiet){
   const v=pmOf(fid);
-  const rec={cat:v.cat||'',loc:v.loc||'',title:String(v.title||'').trim(),
+  const rec={cat:v.cat||'',loc:v.loc||'',pro:v.pro||'',title:String(v.title||'').trim(),
     by:whoAmI(),at:new Date().toISOString()};
-  if(!rec.cat&&!rec.loc&&!rec.title){
+  if(!rec.cat&&!rec.loc&&!rec.title&&!rec.pro){
     if(!quiet)toast('אין מה לאשר — מלאי לפחות שדה אחד');
     return false;
   }
@@ -2754,7 +2856,7 @@ async function newFromOrphan(fid){
      ומיקום שמולאו בשורה הלכו לאיבוד ברגע הלחיצה. */
   const v=pmOf(fid), cat=v.cat||'e';
   ITEMS[id]=normalize({id,origin:'new',title:String(v.title||'').trim(),cat:cat,
-    day:'d0',kind:'unknown',hours:0,who:'',pro:pre||defPro(cat),loc:v.loc||'',
+    day:'d0',kind:'unknown',hours:0,who:'',pro:v.pro||pre||defPro(cat),loc:v.loc||'',
     src:'מתמונה שלא שויכה',desc:'',notes:'',done:false});
   await saveItem(id);
   revealItem(id);
@@ -2809,9 +2911,11 @@ let NEWD=null;
 const ndSet=(f,v)=>{ if(NEWD)NEWD[f]=v; };
 function newItem(fid,img){
   const pre=proF&&proF!=='__none__'?proF:'';
-  const cat='e';
-  /* מסונן לבעל מקצוע? הסעיף החדש נפתח משויך אליו, כי זה מי שעומד מולך. */
-  NEWD={title:'',cat:cat,loc:'',pro:pre||defPro(cat),hours:'',desc:'',
+  const c=ADDCTX||{};
+  const cat=c.cat||'e';
+  /* מסונן לבעל מקצוע? הסעיף החדש נפתח משויך אליו, כי זה מי שעומד מולך.
+     נפתח מה-+ של קבוצה? אותו דבר, רק שההקשר הוא הקבוצה עצמה. */
+  NEWD={title:'',cat:cat,loc:c.loc||'',pro:c.pro||pre||defPro(cat),hours:'',desc:'',
         fid:fid||'',img:img||''};
   paneNew();
 }
@@ -3435,10 +3539,14 @@ $('#bNew').onclick=ev=>addSheet(ev);
 $('#bFab').onclick=ev=>addSheet(ev);
 $('#bGal').onclick=()=>{tab=tab==='gal'?'list':'gal';render();window.scrollTo(0,0);};
 $('#bDays').onclick=()=>{tab=tab==='days'?'list':'days';render();window.scrollTo(0,0);};
+/* 🔴 ADDCTX הוא הקשר של פעולה אחת. כל כניסה שאינה מה-+ של קבוצה
+   מאפסת אותו, אחרת הקטגוריה של הקבוצה שנגעת בה קודם נדבקת בשקט
+   לתמונה הבאה — וזו בדיוק תקלה שאי אפשר לראות על המסך. */
+const noCtx=fn=>()=>{ ADDCTX=null; bulkCat=''; bulkLoc=''; bulkPro=''; fn(); };
 $('#bMenu').onclick=ev=>showMenu(ev,[
-  {ic:'➕',t:'ליקוי או עבודה חדשה',fn:()=>newItem()},
-  {ic:'📸',t:'צילום ליקוי — תמונה אחת',fn:camGate},
-  {ic:'📷',t:'העלאת כמה תמונות יחד',fn:bulkPane},
+  {ic:'➕',t:'ליקוי או עבודה חדשה',fn:noCtx(()=>newItem())},
+  {ic:'📸',t:'צילום ליקוי — תמונה אחת',fn:noCtx(camGate)},
+  {ic:'📷',t:'העלאת כמה תמונות יחד',fn:noCtx(bulkPane)},
   {ic:'👷',t:'בעל מקצוע חדש',fn:askPro},
   {ic:'📍',t:'מיקום חדש',fn:()=>ask('מיקום חדש','למשל: מחסן','',v=>{
       if(!v)return; addLocNow(v);
@@ -3498,6 +3606,7 @@ $('#ov2').onclick=e=>{if(e.target.id==='ov2')dlgClose();};
    מקום לשאלות — וכך כל תמונה של רועי נושאת את שמו בלי שיקליד כלום. */
 function camGate(){
   const g=$('#cam'); if(!g)return;
+  ADDCTX=null;
   const w=document.getElementById('camWho');
   if(w)w.remove();
   if(!whoAmI()){
