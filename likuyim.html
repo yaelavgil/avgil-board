@@ -86,6 +86,46 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
 .gh.gb .cv{flex:0 0 auto;font-size:10px;opacity:.55;font-weight:400;width:10px}
 .gh.gb.shut{background:var(--card);border:1px solid var(--line);border-radius:11px;
  padding:11px 11px;margin:7px 0 0;color:var(--ink);font-size:13.5px}
+/* ───────── דחיפות, אזור הדחופים וגרירה ─────────
+   🔴 אין כאן גרירת HTML5 (draggable/dragstart). ספארי באייפון לא
+   מפעילה אותה כלל, ורוב הגרירות כאן נעשות מהטלפון בשטח. הכול
+   רץ על Pointer Events, ולכן touch-action:none על הידית — בלעדיו
+   הדפדפן גולל את הדף במקום לגרור. */
+.uzl{display:flex;align-items:center;gap:6px;margin:8px 3px 4px;
+ font-size:11px;font-weight:800;color:var(--red);letter-spacing:.2px}
+.uzl i{flex:1 1 auto;height:1px;background:var(--red);opacity:.25;font-style:normal}
+.urgz{background:var(--card);border:1px solid var(--red);border-radius:12px;
+ overflow:hidden;box-shadow:inset 3px 0 0 var(--red)}
+.urgz.empty{border-style:dashed;opacity:.75;box-shadow:none}
+.uzmt{padding:10px 12px;font-size:12px;color:var(--muted);text-align:center}
+.drop-on{outline:2px solid var(--red);outline-offset:1px}
+.grip{flex:0 0 auto;width:26px;align-self:stretch;border:0;background:transparent;
+ color:var(--muted);font-size:14px;cursor:grab;padding:0;line-height:1;
+ touch-action:none;opacity:.45;border-radius:7px}
+.grip:hover{opacity:1;background:var(--soft)}
+.grip:active{cursor:grabbing}
+.row.dragsrc{opacity:.28}
+.dragghost{position:fixed;top:0;inset-inline-start:0;z-index:95;pointer-events:none;
+ background:var(--card);border:1px solid var(--ink);border-radius:10px;
+ box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:.96}
+.dragghost .grip,.dragghost .rdel{visibility:hidden}
+.dropmark{height:3px;margin:0;background:var(--red);border-radius:2px}
+body.dragging{user-select:none;-webkit-user-select:none}
+.u1{background:var(--redbg);color:var(--red);font-weight:800}
+.unurge{flex:0 0 auto;border:0;background:transparent;color:var(--muted);
+ font-size:11px;cursor:pointer;padding:3px 6px;border-radius:7px;align-self:center}
+.unurge:hover{background:var(--soft);color:var(--ink)}
+/* שם הקטגוריה נערך במקום. הוא לא contenteditable בתוך הכפתור —
+   כפתור בולע את הסמן ברוב הדפדפנים — אלא שדה אמיתי שמחליף את
+   הכותרת לרגע העריכה. */
+.gname{cursor:text;border-radius:6px;padding:1px 3px;margin:0 -3px}
+.gname:hover{background:var(--soft);box-shadow:inset 0 -1px 0 var(--muted)}
+.ced{display:flex;align-items:center;gap:6px;margin:13px 2px 4px}
+.ced input{flex:1 1 auto;min-width:0;font:inherit;font-size:13.5px;font-weight:800;
+ color:var(--ink);background:var(--card);border:1px solid var(--ink);
+ border-radius:9px;padding:7px 9px;outline:none}
+.ced b{flex:0 0 auto;font-size:11px;color:var(--muted);font-weight:600}
+
 /* ───────── הוספה מהירה ─────────
    שורה בתחתית כל קבוצה, כמו ברשימת משימות: כותבים כותרת, Enter מוסיף.
    סגורה היא קו מקווקו שקט שלא מתחרה בסעיפים; פתוחה היא שדה אמיתי. */
@@ -246,6 +286,7 @@ main{padding:8px 9px 80px;max-width:860px;margin:0 auto}
  padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px}
 .ph .t{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700;overflow:hidden;
  text-overflow:ellipsis;white-space:nowrap}
+.ph .t .sid{font-size:10.5px;font-weight:800;opacity:.6;letter-spacing:.4px}
 .pb{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:11px 12px
  calc(16px + env(safe-area-inset-bottom,0px))}
 .pf{flex:0 0 auto;background:var(--card);border-top:1px solid var(--line);display:flex;gap:7px;
@@ -851,6 +892,11 @@ function normalize(i){
   i.loc=i.loc||''; i.pro=i.pro||''; i.desc=i.desc||''; i.notes=i.notes||'';
   i.kind=i.kind||'unknown'; i.day=i.day||'d0'; i.hours=+i.hours||0;
   i.title=i.title||''; i.cat=i.cat||'e'; i.done=!!i.done;
+  /* lv הוא אותו שדה שבלוח המשימות: 1 דחוף · 2 רגיל · 3 בהמשך.
+     order הוא הסדר הידני בתוך הרצועה (דחופים או רגילים) של הקבוצה.
+     ברירת המחדל 0 לכולם, ולכן עד הגרירה הראשונה הסדר נשאר לפי מזהה
+     בדיוק כמו קודם — אף סעיף קיים לא זז. */
+  i.lv=+i.lv||2; i.order=+i.order||0;
   return i;
 }
 
@@ -906,7 +952,14 @@ async function load(){
   Object.keys(catpro||{}).forEach(k=>{ if(catpro[k])CATPRO[k]=String(catpro[k]); });
   CATS=SEED.cats.slice();
   const xc=Array.isArray(xcats)?xcats:(xcats&&typeof xcats==='object'?Object.values(xcats):[]);
-  xc.forEach(c=>{ if(c&&c.id&&c.name&&!CATS.some(x=>x.id===c.id))CATS.push(c); });
+  /* 🔴 מסד גובר על הזרע לפי מזהה, ולא רק מוסיף.
+     בלי זה אי אפשר לשנות שם של קטגוריה מהזרע: השם היה נקרא מהקוד
+     בכל טעינה והשינוי היה נעלם. ה-note של הזרע נשמר. */
+  xc.forEach(c=>{ if(!c||!c.id||!c.name)return;
+    const at=CATS.findIndex(x=>x.id===c.id);
+    if(at<0)CATS.push(c);
+    else CATS[at]=Object.assign({},CATS[at],{name:c.name,icon:c.icon||CATS[at].icon});
+  });
   FIDS=Object.keys(allFids||{});
   HIDDEN=hid||{};
   PM={}; Object.keys(pm||{}).forEach(f=>{ if(pm[f])PM[f]=pm[f]; });
@@ -1045,7 +1098,10 @@ function toggle(id,ev){
 }
 function setField(id,f,v){
   const i=ITEMS[id]; if(!i)return;
-  i[f]=f==='hours'?(parseFloat(v)||0):v;
+  /* lv ו-order חייבים להישמר כמספרים. select מחזיר מחרוזת, ו-"1"
+     במסד נראה זהה אבל שובר כל השוואה שאינה מכריחה המרה. */
+  i[f]=f==='hours'?(parseFloat(v)||0)
+      :(f==='lv'||f==='order')?(parseFloat(v)||(f==='lv'?2:0)):v;
   saveItem(id); render();
 }
 
@@ -1127,7 +1183,19 @@ function grouped(a){
   });
   return Object.keys(keys).map(k=>keys[k])
     .sort((x,y)=>(x.ord<0?998:x.ord)-(y.ord<0?998:y.ord))
-    .map(g=>{g.a.sort((x,y)=>natKey(x.id).localeCompare(natKey(y.id),'he'));return g;});
+    .map(g=>{g.a.sort(bandSort);return g;});
+}
+/* 🔴 המיון כאן רק קורא מה שכתוב על הסעיף — הוא לא ממציא סדר.
+   דחופים לפני רגילים, ובתוך כל רצועה לפי order שנכתב בזמן הגרירה.
+   כשה-order שווה (וכך זה אצל כל הסעיפים שמעולם לא נגררו) הנפילה
+   היא למזהה, כלומר בדיוק הסדר שהיה בדף עד היום. */
+const isU=i=>(+i.lv||2)===1;
+function bandSort(x,y){
+  const bx=isU(x)?0:1, by=isU(y)?0:1;
+  if(bx!==by)return bx-by;
+  const d=(+x.order||0)-(+y.order||0);
+  if(d)return d;
+  return natKey(x.id).localeCompare(natKey(y.id),'he');
 }
 
 /* ───────── render ───────── */
@@ -1284,17 +1352,41 @@ function vList(){
       /* ה-+ יושב בתוך עוטף ולא בתוך הכותרת: כפתור בתוך כפתור אינו
          HTML חוקי, והדפדפן היה שובר את אחד מהשניים. */
       const k=JSON.stringify(g.key).replace(/"/g,'&quot;');
-      h+='<div class="ghw'+(shut?' shut':'')+'">'
-       +'<button class="gh gb'+(shut?' shut':'')+'" onclick="togG('+k+')">'
-       +'<b class="cv">'+(shut?'⌄':'⌃')+'</b><span>'+esc(g.lbl)+'</span><i></i>'
-       +'<u>'+cnt+'</u></button>'
-       +(addCtxOK(g.key)
-         ? '<button class="gadd" title="הוספה ל'+esc(g.lbl)+'" '
-           +'aria-label="הוספת ליקוי ל'+esc(g.lbl)+'" onclick="addSheet(event,'+k+')">+</button>'
-         : '')
-       +'</div>';}
+      const nameEd = groupBy==='cat' && !!catOf(g.key);
+      if(nameEd && CEDIT===String(g.key)){
+        const c=catOf(g.key);
+        h+='<div class="ced"><b>'+esc(c.icon||'🏷')+'</b>'
+         +'<input id="cedIn" value="'+esc(c.name)+'" maxlength="40" '
+         +'onkeydown="cedKey(event)" onblur="cedSave(this.value)">'
+         +'<b>Enter לשמירה · Esc לביטול</b></div>';
+      } else {
+        h+='<div class="ghw'+(shut?' shut':'')+'">'
+         +'<button class="gh gb'+(shut?' shut':'')+'" onclick="togG('+k+')">'
+         +'<b class="cv">'+(shut?'⌄':'⌃')+'</b>'
+         +(nameEd
+           ? '<span class="gname" title="לחיצה לשינוי שם הקטגוריה" '
+             +'onclick="cedStart('+k+',event)">'+esc(g.lbl)+'</span>'
+           : '<span>'+esc(g.lbl)+'</span>')
+         +'<i></i><u>'+cnt+'</u></button>'
+         +(addCtxOK(g.key)
+           ? '<button class="gadd" title="הוספה ל'+esc(g.lbl)+'" '
+             +'aria-label="הוספת ליקוי ל'+esc(g.lbl)+'" onclick="addSheet(event,'+k+')">+</button>'
+           : '')
+         +'</div>';
+      }}
     if(!shut){
-      h+='<div class="card">'+g.a.map(rowHTML).join('')+'</div>';
+      /* אזור הדחופים הוא גם מה שרואים וגם יעד הגרירה, ולכן הוא קיים
+         בכל קבוצה פתוחה — גם ריק. בלי מסגרת קבועה אין לאן לגרור. */
+      const ga=esc(String(g.key));
+      const U=g.a.filter(isU), R=g.a.filter(i=>!isU(i));
+      h+='<div class="uzl">🔴 דחופים<i></i></div>'
+       +'<div class="urgz'+(U.length?'':' empty')+'" data-drop="1" data-g="'+ga+'" data-u="1">'
+       +(U.length?U.map(rowHTML).join('')
+          :'<div class="uzmt">גררי לכאן סעיף מהידית ⠿ כדי לסמן אותו דחוף</div>')
+       +'</div>';
+      h+='<div class="card" data-drop="1" data-g="'+ga+'" data-u="0">'
+       +(R.length?R.map(rowHTML).join(''):'<div class="uzmt">הכול כאן דחוף.</div>')
+       +'</div>';
       /* ההוספה המהירה יושבת אחרי הסעיפים, במקום שבו העין כבר נמצאת
          כשגמרת לקרוא את הקבוצה — ולא בראשה, שם היא דוחפת אותם למטה. */
       h+=qaRow(g.key);
@@ -1318,7 +1410,11 @@ function saveG(){ try{localStorage.setItem('barak_gopen',JSON.stringify(GOPEN));
 function rowHTML(i){
   const ps=picsOf(i), g=gaps(i), d=dayOf(i.day);
   let h='<div class="row'+(i.done?' done':'')+(g.length&&!i.done?' lack':'')
-   +(selMode&&SEL[i.id]?' sel':'')+'">'
+   +(selMode&&SEL[i.id]?' sel':'')+(isU(i)?' urg':'')+'" data-id="'+esc(i.id)+'">'
+   /* הידית היא היחידה שתופסת את האצבע. אילו כל השורה הייתה נגררת,
+      כל גלילה באייפון הייתה הופכת לגרירה בטעות. */
+   +(selMode?'':'<button class="grip" title="גרירה לסידור ולדחיפות" '
+     +'aria-label="גרירה" onpointerdown="gripDown(event,\''+i.id+'\')">⠿</button>')
    +(selMode
      ? '<button class="ck pick'+(SEL[i.id]?' on':'')+'" title="בחירה" aria-label="בחירה" '
        +'onclick="selOne(\''+i.id+'\',event)"></button>'
@@ -1331,6 +1427,10 @@ function rowHTML(i){
       ריבוע מקווקו = אין תמונה, ואין 📍 = אין מיקום. צ׳יפ לכל חוסר
       הוסיף שתי שורות לכל שורה, ועל 114 סעיפים זה דף שאי אפשר לסרוק. */
    +'<div class="mt">'
+   /* הצ׳יפ הזה קיים גם כשאין קיבוץ ואין אזור דחופים — בחיפוש,
+      בסינון לבעל מקצוע, וב״בלי קיבוץ״. בלעדיו הדחיפות הייתה נראית
+      רק דרך המסגרת של האזור, ונעלמת ברגע שמסננים. */
+   +(isU(i)&&!i.done?'<span class="pill u1">🔴 דחוף</span>':'')
    +(i.loc?'<span title="'+esc(i.loc)+'">📍 '+esc(shortLoc(i.loc))+'</span>':'')
    /* כשמסננים לבעל מקצוע אחד, שמו על כל שורה הוא רעש — הוא כבר כתוב
       על הכפתור למעלה. */
@@ -1341,6 +1441,10 @@ function rowHTML(i){
    +'</div></div>';
   /* מחיקה מהירה. במצב בחירה מרובה היא יורדת — שם מוחקים יחד.
      delItem שואל ומפרט מה נמחק, ולכן לחיצה אחת כאן אינה מסוכנת. */
+  /* דרך בלי גרירה לבטל דחיפות. לפי ההחלטה של יעל הסעיף נוחת
+     בראש הרגילים ולא בסופם — הוא הדחוף ביותר מבין מה שנשאר. */
+  if(!selMode&&isU(i))h+='<button class="unurge" title="ביטול דחיפות — יעבור לראש הרגילים" '
+    +'aria-label="ביטול דחיפות" onclick="unurge(\''+i.id+'\',event)">בטל דחוף</button>';
   if(!selMode)h+='<button class="rdel" title="מחיקת הסעיף" aria-label="מחיקת הסעיף" '
     +'onclick="qDelItem(\''+i.id+'\',event)">🗑</button>';
   if(ps.length)h+='<button class="th" title="פתיחת התמונה" onclick="lightbox(\''+i.id+'\',0)">'
@@ -1349,6 +1453,186 @@ function rowHTML(i){
   else h+='<button class="th empty" title="צילום לסעיף הזה" aria-label="צילום לסעיף הזה" '
     +'onclick="pickFiles(\''+i.id+'\')">＋</button>';
   return h+'</div>';
+}
+
+/* ═════════ דחיפות, סדר ידני וגרירה ═════════
+   ① השדות: lv (1 דחוף / 2 רגיל) ו-order בתוך הרצועה.
+   ② הסדר נכתב פעם אחת, ברגע השחרור — ולא מחושב מחדש בכל ציור.
+   ③ כתיבה אחת לכל שחרור: PATCH אחד על items עם האובייקטים המלאים
+      של הרצועה. PATCH עם אובייקט חלקי כמו {order:3} היה *מחליף* את
+      הסעיף כולו ומוחק את שאר השדות — זו הייתה המלכודת. */
+async function saveMany(ids){
+  const body={}; ids.forEach(id=>{ if(ITEMS[id])body[id]=ITEMS[id]; });
+  const n=Object.keys(body).length; if(!n)return true;
+  const ok=await put(INODE+'.json',body,'PATCH');
+  if(!ok)toast('⚠️ הסדר לא נשמר — אין רשת. נסי שוב');
+  return ok;
+}
+/* כל הסעיפים ברצועה אחת של קבוצה — גם אלה שהסינון מסתיר כרגע.
+   בלי זה סעיף ״בוצע״ שמוסתר היה נשאר עם order ישן וקופץ לראש
+   ברגע שעוברים ל״הכל״. */
+const groupField=()=>groupBy==='cat'?'cat':groupBy==='loc'?'loc'
+  :groupBy==='pro'?'pro':groupBy==='day'?'day':null;
+function bandOf(gkey,urgent){
+  const f=groupField();
+  return Object.keys(ITEMS).map(k=>ITEMS[k])
+    .filter(i=>isU(i)===!!urgent&&(!f||String(i[f]||'')===String(gkey)))
+    .sort(bandSort);
+}
+/* מספור מחדש בקפיצות של 10: משאיר אוויר להכנסה עתידית בלי לגעת
+   בכל הרצועה שוב. */
+function renumber(list){
+  const dirty=[];
+  list.forEach((i,ix)=>{ const v=ix*10; if((+i.order||0)!==v){i.order=v;dirty.push(i.id);} });
+  return dirty;
+}
+
+let DRG=null;
+function gripDown(ev,id){
+  if(ev.pointerType==='mouse'&&ev.button!==0)return;
+  if(!ITEMS[id])return;
+  const row=ev.target.closest('.row'); if(!row)return;
+  ev.preventDefault(); ev.stopPropagation();
+  const r=row.getBoundingClientRect();
+  DRG={id:id,row:row,dx:ev.clientX-r.left,dy:ev.clientY-r.top,w:r.width,
+       ghost:null,mark:null,moved:false};
+  try{ ev.target.setPointerCapture(ev.pointerId); }catch(e){}
+  window.addEventListener('pointermove',gripMove,{passive:false});
+  window.addEventListener('pointerup',gripUp);
+  window.addEventListener('pointercancel',gripUp);
+}
+function gripMove(ev){
+  if(!DRG)return;
+  ev.preventDefault();
+  if(!DRG.moved){
+    /* סף קטן: נגיעה שלא זזה היא לחיצה, לא גרירה. */
+    if(Math.abs(ev.clientY-(DRG.row.getBoundingClientRect().top+DRG.dy))<4
+       &&Math.abs(ev.clientX-(DRG.row.getBoundingClientRect().left+DRG.dx))<4)return;
+    DRG.moved=true;
+    document.body.classList.add('dragging');
+    const g=DRG.row.cloneNode(true);
+    g.className='row dragghost'; g.style.width=DRG.w+'px';
+    document.body.appendChild(g); DRG.ghost=g;
+    DRG.row.classList.add('dragsrc');
+    DRG.mark=document.createElement('div'); DRG.mark.className='dropmark';
+  }
+  DRG.ghost.style.transform='translate('+(ev.clientX-DRG.dx)+'px,'+(ev.clientY-DRG.dy)+'px)';
+  edgeScroll(ev.clientY);
+  placeMark(ev.clientX,ev.clientY);
+}
+/* גלילה כשמגיעים לקצה המסך — בלי זה אי אפשר לגרור סעיף מקטגוריה
+   לקטגוריה בטלפון, כי שתיהן לא נכנסות למסך אחד. */
+function edgeScroll(y){
+  const h=window.innerHeight, pad=90;
+  if(y<pad)window.scrollBy(0,-Math.ceil((pad-y)/5));
+  else if(y>h-pad)window.scrollBy(0,Math.ceil((y-(h-pad))/5));
+}
+function placeMark(x,y){
+  const el=document.elementFromPoint(x,y);
+  const box=el&&el.closest?el.closest('[data-drop]'):null;
+  if(!box){ return; }
+  if(DRG.box&&DRG.box!==box)DRG.box.classList.remove('drop-on');
+  DRG.box=box; box.classList.add('drop-on');
+  const rows=Array.prototype.filter.call(box.children,c=>c.classList&&c.classList.contains('row')&&c!==DRG.row);
+  let before=null;
+  for(const r of rows){
+    const b=r.getBoundingClientRect();
+    if(y < b.top+b.height/2){ before=r; break; }
+  }
+  if(before)box.insertBefore(DRG.mark,before); else box.appendChild(DRG.mark);
+}
+async function gripUp(){
+  window.removeEventListener('pointermove',gripMove);
+  window.removeEventListener('pointerup',gripUp);
+  window.removeEventListener('pointercancel',gripUp);
+  const d=DRG; DRG=null;
+  if(!d)return;
+  document.body.classList.remove('dragging');
+  if(d.ghost)d.ghost.remove();
+  if(d.row)d.row.classList.remove('dragsrc');
+  if(d.box)d.box.classList.remove('drop-on');
+  if(!d.moved||!d.mark||!d.mark.parentNode){ if(d.mark)d.mark.remove(); return; }
+  const box=d.mark.parentNode;
+  const gkey=box.getAttribute('data-g');
+  const urgent=box.getAttribute('data-u')==='1';
+  /* האינדקס נקרא מהסימן עצמו, אחרי שהוא כבר במקומו בעץ — כך אין
+     פער בין מה שהיא רואה לבין מה שנשמר. */
+  const seq=Array.prototype.filter.call(box.children,
+     c=>c.classList&&(c.classList.contains('row')||c===d.mark))
+    .map(c=>c===d.mark?'__here__':c.getAttribute('data-id'))
+    .filter(k=>k&&k!==d.id);
+  d.mark.remove();
+  await applyDrop(d.id,gkey,urgent,seq);
+}
+async function applyDrop(id,gkey,urgent,seq){
+  const i=ITEMS[id]; if(!i)return;
+  const f=groupField();
+  const before=(+i.lv||2);
+  const beforeG=f?String(i[f]||''):null;
+  /* ① שיוך לקבוצה שאליה שוחרר */
+  if(f&&gkey!==null&&gkey!=='~'&&String(i[f]||'')!==String(gkey)){
+    i[f]=gkey;
+    if(f==='loc')addLocNow(gkey); if(f==='pro')addProNow(gkey);
+  }
+  /* ② דחיפות לפי האזור */
+  i.lv=urgent?1:2;
+  /* ③ סדר: הרצף שהיא רואה קובע, והשאר שברצועה נדחקים אחריו.
+     בקבוצת ה״בלי מיקום״ (~) לא משנים שיוך, ולכן הרצועה נמדדת לפי
+     הערך שכבר על הסעיף ולא לפי מפתח הקבוצה. */
+  const gk=(f&&gkey!=='~')?gkey:(f?String(i[f]||''):'all');
+  const band=bandOf(gk,urgent).filter(x=>x.id!==id);
+  const byId={}; band.forEach(x=>byId[x.id]=x);
+  const ordered=[];
+  seq.forEach(k=>{ if(k==='__here__')ordered.push(i); else if(byId[k]){ordered.push(byId[k]);delete byId[k];} });
+  if(ordered.indexOf(i)<0)ordered.push(i);
+  band.forEach(x=>{ if(byId[x.id])ordered.push(x); });
+  const dirty=renumber(ordered);
+  if(dirty.indexOf(id)<0)dirty.push(id);
+  render();
+  await saveMany(dirty);
+  const moved = before!==i.lv || (f&&beforeG!==String(i[f]||''));
+  if(moved)toast(urgent?'🔴 סומן דחוף':'הדחיפות בוטלה');
+}
+/* ביטול דחיפות בלי גרירה. יעל הכריעה: לראש הרגילים, לא לסוף. */
+async function unurge(id,ev){
+  ev&&ev.stopPropagation();
+  const i=ITEMS[id]; if(!i||!isU(i))return;
+  const f=groupField();
+  const gkey=f?String(i[f]||''):'all';
+  i.lv=2;
+  const band=bandOf(gkey,false).filter(x=>x.id!==id);
+  const dirty=renumber([i].concat(band));
+  if(dirty.indexOf(id)<0)dirty.push(id);
+  render();
+  await saveMany(dirty);
+  toast('הדחיפות בוטלה — הסעיף בראש הרגילים');
+}
+
+/* ───────── שינוי שם קטגוריה במקום ─────────
+   הסעיפים מצביעים על הקטגוריה לפי מזהה (cat:'c'), ולא לפי שם —
+   ולכן שינוי שם לא נוגע באף סעיף ואי אפשר לשבור את הקישור.
+   זו הסיבה שמזהה קטגוריה נולד כ-c1/c2 ולא נגזר מהשם. */
+let CEDIT=null, CEDSKIP=false;
+function cedStart(key,ev){
+  ev&&ev.stopPropagation(); ev&&ev.preventDefault();
+  if(groupBy!=='cat'||!catOf(key))return;
+  CEDIT=String(key); render();
+  const e=$('#cedIn'); if(e){ e.focus(); try{e.select();}catch(x){} }
+}
+function cedKey(ev){
+  if(ev.key==='Enter'){ ev.preventDefault(); ev.target.blur(); }
+  else if(ev.key==='Escape'){ ev.preventDefault(); CEDSKIP=true; CEDIT=null; render();
+    setTimeout(()=>{CEDSKIP=false;},0); }
+}
+function cedSave(v){
+  if(CEDSKIP)return;
+  const id=CEDIT; CEDIT=null;
+  const c=id?catOf(id):null;
+  const name=String(v||'').trim();
+  if(!c||!name||name===c.name){ render(); return; }
+  c.name=name;
+  warnSave(put(CATNODE+'/'+id+'.json',{id:c.id,name:c.name,icon:c.icon||'🏷'}),'שם הקטגוריה');
+  render(); toast('✓ השם עודכן בכל הסעיפים');
 }
 
 /* הממוזערות נמשכות אחרי הציור, אחת-אחת, כדי שהרשימה תופיע מיד גם
@@ -1527,7 +1811,12 @@ function paneItem(id){
     +(ph?'<option value=""'+(cur?'':' selected')+'>'+ph+'</option>':'')
     +opts.map(o=>'<option value="'+esc(o.v)+'"'+(String(o.v)===String(cur)?' selected':'')+'>'
       +esc(o.t)+'</option>').join('')+'</select>';
-  let h=phHead(esc(i.id)+' · '+esc(c?c.name:''),
+  /* 🔴 יעל, 30.12: ״תשאירי את הכותרת ללא שינוי כשפותחים את הפריטים״.
+     עד כאן הכותרת למעלה הייתה ״N96 · חשמל — קרלוס״, כלומר מזהה ושם
+     הקטגוריה — ולא מה שהיה כתוב בשורה שנלחצה. הקטגוריה ממילא מופיעה
+     בשדה שלה למטה, ולכן למעלה נשארת הכותרת עצמה, כלשונה. */
+  let h=phHead('<span class="sid">'+esc(i.id)+'</span> '
+    +(esc(i.title)||'<span style="color:var(--red)">ללא כותרת</span>'),
     '<button class="ib" title="פעולות נוספות" aria-label="פעולות נוספות" '
     +'onclick="itemMenu(event,\''+id+'\')">⋯</button>')
    +'<div class="pb">';
@@ -1549,6 +1838,8 @@ function paneItem(id){
    +'<div class="f"><i>🗂</i><label>קטגוריה</label><div class="v">'
      +sel('cat',CATS.map(c=>({v:c.id,t:c.icon+' '+c.name}))
        .concat([{v:'__new__',t:'➕ קטגוריה חדשה…'}]),i.cat)+'</div></div>'
+   +'<div class="f"><i>🔴</i><label>דחיפות</label><div class="v">'
+     +sel('lv',[{v:'1',t:'🔴 דחוף'},{v:'2',t:'רגיל'},{v:'3',t:'בהמשך'}],String(+i.lv||2))+'</div></div>'
    +'<div class="f"><i>🏷</i><label>סוג</label><div class="v">'
      +sel('kind',Object.keys(KINDS).map(k=>({v:k,t:KINDS[k]})),i.kind)+'</div></div>'
    +'<div class="f"><i>📅</i><label>יום עבודה</label><div class="v">'
