@@ -9,6 +9,35 @@ FEED = {'רועי': 'roi-8f3a.ics', 'יעל': 'yael-2c71.ics'}
 EMO  = re.compile(r'^[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F\s]+')
 TIME = re.compile(r'\b([01]?\d|2[0-3]):([0-5]\d)\b')
 
+# הערה של משימה נכתבת לקובץ .ics שיושב בריפו ציבורי. ב-24.12.2026
+# נמצאו שני מספרי חשבון בנק של ספקים שהגיעו לשם בדיוק כך, והם נשארו
+# בהיסטוריה של גיט חודשיים. הקבצים החיים נוקו, ההיסטוריה שוכתבה ב-31.12 —
+# וזה חוסם את הצינור עצמו, כדי שזה לא יקרה שוב.
+#
+# שני כללים, ומספרי טלפון חייבים לשרוד את שניהם — יעל צריכה אותם באירוע.
+#
+# ① הצורה עצמה. חשבון ישראלי נכתב סניף-מספר, והסניף לעולם לא מתחיל ב-0
+#    בעוד שכל טלפון בארץ כן. זה מפריד ביניהם בלי להסתמך על מילה שלידם —
+#    וזה הכלל שבאמת תופס, כי ארבעת המספרים שדלפו ישבו ליד *שם הבנק*
+#    (״מדיסקונט 187-…״, ״מזרחי טפחות 574-…״) ולא ליד המילה ״חשבון״.
+ACCT = re.compile(r'\b(?!0)\d{2,4}-\d{6,9}\b')
+# ② רצף ספרות ארוך או IBAN, רק כשיש לידו מילה שמעידה על חשבון.
+BANKCTX = re.compile(
+    r'((?:חשבון|חשב[\'׳"״]|ח[\'׳"״]?-?ן|בנק|סניף|מוטב|IBAN|iban|'
+    r'דיסקונט|הפועלים|לאומי|מזרחי|טפחות|מרכנתיל|יהב|ירושלים|פאג[\'׳]י)'
+    r'[^\n]{0,40}?)'
+    r'(\bIL\d{2}[\d\s-]{15,27}\b|\b\d{6,12}\b)')
+HIDDEN = '(מספר הוסר)'
+
+def redact(v):
+    """מסתיר מספרי חשבון בנק לפני שהטקסט יוצא לקובץ ציבורי."""
+    s = ACCT.sub(HIDDEN, str(v or ''))
+    for _ in range(6):                       # כמה מספרים באותה הערה
+        s2 = BANKCTX.sub(r'\1' + HIDDEN, s)
+        if s2 == s: break
+        s = s2
+    return s
+
 def esc(v):
     return (str(v or '').replace('\\', '\\\\').replace(',', '\\,')
             .replace(';', '\\;').replace('\r\n', '\n').replace('\n', '\\n'))
@@ -38,9 +67,9 @@ def events_for(who, tasks):
         st = datetime(y, m, d, int(hm.group(1)) if hm else 9, int(hm.group(2)) if hm else 0)
         en = st + timedelta(minutes=15)
         f  = lambda x: x.strftime('%Y%m%dT%H%M00')
-        title = EMO.sub('', t.get('title', '')).strip()
+        title = redact(EMO.sub('', t.get('title', '')).strip())
         if owner == 'שנינו': title += ' [שנינו]'
-        body = re.sub(r'<[^>]*>', '', t.get('notes') or '')[:700]
+        body = redact(re.sub(r'<[^>]*>', '', t.get('notes') or ''))[:700]
         ev += ['BEGIN:VEVENT', f'UID:{t["id"]}@avgil-board',
                'DTSTAMP:' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'),
                f'DTSTART:{f(st)}', f'DTEND:{f(en)}',
